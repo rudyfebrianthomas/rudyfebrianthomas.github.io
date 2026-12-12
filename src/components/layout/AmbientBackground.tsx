@@ -5,31 +5,31 @@ import { useEffect, useRef } from "react";
 type WavePalette = {
   fillStrong: string;
   fillMid: string;
-  fillSoft: string;
-  strokePrimary: string;
-  strokeSecondary: string;
+  fillFade: string;
+  strokePeak: string;
+  strokeMid: string;
+  strokeFade: string;
   strokeGlow: string;
-  particle: string;
 };
 
 const DARK_PALETTE: WavePalette = {
-  fillStrong: "rgba(249, 138, 16, 0.16)",
-  fillMid: "rgba(251, 160, 44, 0.08)",
-  fillSoft: "rgba(234, 88, 12, 0.02)",
-  strokePrimary: "rgba(251, 160, 44, 0.55)",
-  strokeSecondary: "rgba(249, 138, 16, 0.36)",
-  strokeGlow: "rgba(249, 138, 16, 0.14)",
-  particle: "rgba(251, 178, 72, 0.38)",
+  fillStrong: "rgba(249, 138, 16, 0.14)",
+  fillMid: "rgba(251, 160, 44, 0.06)",
+  fillFade: "rgba(234, 88, 12, 0)",
+  strokePeak: "rgba(251, 160, 44, 0.56)",
+  strokeMid: "rgba(249, 138, 16, 0.28)",
+  strokeFade: "rgba(249, 138, 16, 0)",
+  strokeGlow: "rgba(249, 138, 16, 0.12)",
 };
 
 const LIGHT_PALETTE: WavePalette = {
-  fillStrong: "rgba(217, 107, 6, 0.18)",
-  fillMid: "rgba(194, 88, 0, 0.09)",
-  fillSoft: "rgba(217, 107, 6, 0.02)",
-  strokePrimary: "rgba(194, 88, 0, 0.52)",
-  strokeSecondary: "rgba(217, 107, 6, 0.35)",
-  strokeGlow: "rgba(217, 107, 6, 0.14)",
-  particle: "rgba(194, 88, 0, 0.34)",
+  fillStrong: "rgba(217, 107, 6, 0.16)",
+  fillMid: "rgba(194, 88, 0, 0.07)",
+  fillFade: "rgba(217, 107, 6, 0)",
+  strokePeak: "rgba(194, 88, 0, 0.5)",
+  strokeMid: "rgba(217, 107, 6, 0.25)",
+  strokeFade: "rgba(217, 107, 6, 0)",
+  strokeGlow: "rgba(217, 107, 6, 0.11)",
 };
 
 type RibbonConfig = {
@@ -41,56 +41,53 @@ type RibbonConfig = {
   phase: number;
   thicknessFactor: number;
   strokeWidth: number;
-  primaryStroke: boolean;
+  tilt: number;
+  alpha: number;
 };
 
 const RIBBONS: readonly RibbonConfig[] = [
   {
-    freqA: 0.0022,
-    freqB: 0.0041,
-    speedA: 0.42,
-    speedB: -0.28,
-    ampFactor: 0.075,
-    phase: 0,
-    thicknessFactor: 0.06,
+    freqA: 0.0021,
+    freqB: 0.0039,
+    speedA: 0.4,
+    speedB: -0.26,
+    ampFactor: 0.072,
+    phase: 0.4,
+    thicknessFactor: 0.058,
     strokeWidth: 1.6,
-    primaryStroke: true,
+    tilt: -0.14,
+    alpha: 1,
   },
   {
-    freqA: 0.0018,
-    freqB: 0.0034,
-    speedA: -0.34,
-    speedB: 0.24,
-    ampFactor: 0.065,
-    phase: 2.1,
-    thicknessFactor: 0.045,
+    freqA: 0.0017,
+    freqB: 0.0032,
+    speedA: -0.32,
+    speedB: 0.22,
+    ampFactor: 0.062,
+    phase: 2.35,
+    thicknessFactor: 0.044,
     strokeWidth: 1.25,
-    primaryStroke: false,
+    tilt: 0.08,
+    alpha: 0.78,
   },
   {
-    freqA: 0.0028,
-    freqB: 0.0014,
-    speedA: 0.31,
-    speedB: 0.19,
-    ampFactor: 0.052,
-    phase: 4.2,
-    thicknessFactor: 0.028,
+    freqA: 0.0027,
+    freqB: 0.0015,
+    speedA: 0.29,
+    speedB: 0.18,
+    ampFactor: 0.048,
+    phase: 4.1,
+    thicknessFactor: 0.024,
     strokeWidth: 1,
-    primaryStroke: false,
+    tilt: -0.05,
+    alpha: 0.56,
   },
 ];
 
-// Deterministic ember motes around the vertical center band (no Math.random SSR mismatch).
-const MOTES = Array.from({ length: 14 }, (_, i) => ({
-  xFrac: ((i * 73 + 19) % 100) / 100,
-  yOffset: (((i * 41) % 100) / 100 - 0.5) * 0.28,
-  speed: 0.012 + (i % 5) * 0.004,
-  driftPhase: i * 1.37,
-  radius: 1 + (i % 3) * 0.45,
-}));
-
 function sampleRibbonY(
   x: number,
+  width: number,
+  height: number,
   t: number,
   centerY: number,
   amp: number,
@@ -98,23 +95,24 @@ function sampleRibbonY(
   r: RibbonConfig,
   isBottom: boolean,
 ) {
+  const baseline = centerY + (x / width - 0.5) * height * r.tilt;
   const wave1 = Math.sin(x * r.freqA + t * r.speedA + r.phase);
-  const wave2 = Math.sin(x * r.freqB + t * r.speedB + r.phase * 1.4) * 0.55;
+  const wave2 = Math.sin(x * r.freqB + t * r.speedB + r.phase * 1.35) * 0.52;
   if (!isBottom) {
-    return centerY + (wave1 + wave2) * amp;
+    return baseline + (wave1 + wave2) * amp;
   }
   const twist = Math.cos(
-    x * (r.freqA * 0.85) - t * (r.speedA * 0.8) + r.phase,
+    x * (r.freqA * 0.85) - t * (r.speedA * 0.78) + r.phase,
   );
-  const spread = (wave1 * 0.72 + twist * 0.85) * amp;
+  const spread = (wave1 * 0.7 + twist * 0.85) * amp;
   return (
-    centerY +
+    baseline +
     spread +
-    Math.sin(x * 0.0016 + t * 0.25 + r.phase) * thicknessAmp
+    Math.sin(x * 0.0016 + t * 0.24 + r.phase) * thicknessAmp
   );
 }
 
-/** Ambient canvas with centered PS3/PSP XMB-inspired amber-orange silk wave. */
+/** Ambient canvas with diagonal amber-orange dual-edge silk wave ribbons. */
 export function AmbientBackground() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -145,7 +143,7 @@ export function AmbientBackground() {
     }
 
     function drawFrame(now: number) {
-      if (!ctx) return;
+      if (!ctx || !width || !height) return;
       const t = reduceMotion ? 12 : (now - startTime) * 0.001;
       const palette = isDark ? DARK_PALETTE : LIGHT_PALETTE;
       const centerY = height * 0.5;
@@ -153,68 +151,116 @@ export function AmbientBackground() {
 
       ctx.clearRect(0, 0, width, height);
 
+      const edgeStroke = ctx.createLinearGradient(0, 0, width, 0);
+      edgeStroke.addColorStop(0, palette.strokeFade);
+      edgeStroke.addColorStop(0.14, palette.strokeMid);
+      edgeStroke.addColorStop(0.5, palette.strokePeak);
+      edgeStroke.addColorStop(0.86, palette.strokeMid);
+      edgeStroke.addColorStop(1, palette.strokeFade);
+
       for (const ribbon of RIBBONS) {
-        const amp = Math.min(Math.max(height * ribbon.ampFactor, 36), 88);
+        const amp = Math.min(Math.max(height * ribbon.ampFactor, 34), 84);
         const thicknessAmp = height * ribbon.thicknessFactor;
 
-        const grad = ctx.createLinearGradient(
+        const fillGrad = ctx.createLinearGradient(
           0,
-          centerY - amp * 1.8,
+          centerY - amp * 2.2,
           0,
-          centerY + amp * 1.8,
+          centerY + amp * 2.2,
         );
-        grad.addColorStop(0, palette.fillSoft);
-        grad.addColorStop(0.3, palette.fillMid);
-        grad.addColorStop(0.5, palette.fillStrong);
-        grad.addColorStop(0.7, palette.fillMid);
-        grad.addColorStop(1, palette.fillSoft);
+        fillGrad.addColorStop(0, palette.fillFade);
+        fillGrad.addColorStop(0.32, palette.fillMid);
+        fillGrad.addColorStop(0.5, palette.fillStrong);
+        fillGrad.addColorStop(0.68, palette.fillMid);
+        fillGrad.addColorStop(1, palette.fillFade);
+
+        ctx.globalAlpha = ribbon.alpha;
 
         // Filled twisting silk body between top and bottom harmonic curves.
         ctx.beginPath();
         for (let x = -step; x <= width + step; x += step) {
-          const y = sampleRibbonY(x, t, centerY, amp, thicknessAmp, ribbon, false);
+          const y = sampleRibbonY(
+            x,
+            width,
+            height,
+            t,
+            centerY,
+            amp,
+            thicknessAmp,
+            ribbon,
+            false,
+          );
           if (x === -step) ctx.moveTo(x, y);
           else ctx.lineTo(x, y);
         }
         for (let x = width + step; x >= -step; x -= step) {
-          const y = sampleRibbonY(x, t, centerY, amp, thicknessAmp, ribbon, true);
+          const y = sampleRibbonY(
+            x,
+            width,
+            height,
+            t,
+            centerY,
+            amp,
+            thicknessAmp,
+            ribbon,
+            true,
+          );
           ctx.lineTo(x, y);
         }
         ctx.closePath();
-        ctx.fillStyle = grad;
+        ctx.fillStyle = fillGrad;
         ctx.fill();
 
-        // Soft outer halo stroke along the upper crest (cheaper than shadowBlur).
+        // Subtle secondary lower edge for folded-ribbon depth.
         ctx.beginPath();
         for (let x = -step; x <= width + step; x += step) {
-          const y = sampleRibbonY(x, t, centerY, amp, thicknessAmp, ribbon, false);
+          const y = sampleRibbonY(
+            x,
+            width,
+            height,
+            t,
+            centerY,
+            amp,
+            thicknessAmp,
+            ribbon,
+            true,
+          );
           if (x === -step) ctx.moveTo(x, y);
           else ctx.lineTo(x, y);
         }
+        ctx.strokeStyle = edgeStroke;
+        ctx.globalAlpha = ribbon.alpha * 0.45;
+        ctx.lineWidth = Math.max(0.8, ribbon.strokeWidth * 0.72);
+        ctx.stroke();
+
+        // Soft outer halo + crisp luminous upper crest edge.
+        ctx.beginPath();
+        for (let x = -step; x <= width + step; x += step) {
+          const y = sampleRibbonY(
+            x,
+            width,
+            height,
+            t,
+            centerY,
+            amp,
+            thicknessAmp,
+            ribbon,
+            false,
+          );
+          if (x === -step) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.globalAlpha = ribbon.alpha;
         ctx.strokeStyle = palette.strokeGlow;
         ctx.lineWidth = ribbon.strokeWidth * 3.5;
         ctx.stroke();
 
-        // Crisp glowing silk crest edge.
-        ctx.strokeStyle = ribbon.primaryStroke
-          ? palette.strokePrimary
-          : palette.strokeSecondary;
+        ctx.strokeStyle = edgeStroke;
         ctx.lineWidth = ribbon.strokeWidth;
         ctx.stroke();
       }
 
-      // Faint floating XMB dust motes in the center ribbon zone.
-      ctx.fillStyle = palette.particle;
-      for (const mote of MOTES) {
-        const mx = ((mote.xFrac + t * mote.speed) % 1) * (width + 40) - 20;
-        const my =
-          centerY +
-          mote.yOffset * height +
-          Math.sin(t * 0.7 + mote.driftPhase) * 14;
-        ctx.beginPath();
-        ctx.arc(mx, my, mote.radius, 0, Math.PI * 2);
-        ctx.fill();
-      }
+      ctx.globalAlpha = 1;
     }
 
     function stopLoop() {
