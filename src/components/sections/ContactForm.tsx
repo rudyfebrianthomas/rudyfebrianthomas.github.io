@@ -6,7 +6,7 @@ import { profile } from "@/lib/data";
 import { getPortfolioContent, useLocale } from "@/lib/i18n";
 
 const fieldClass =
-  "min-w-0 rounded-lg border border-border-subtle bg-surface-container px-3.5 py-2.5 text-base text-on-surface transition-colors duration-150 placeholder:text-on-surface-variant/75 focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/25 focus-visible:outline-hidden md:text-body-sm";
+  "min-w-0 rounded-xl border border-border-subtle bg-surface-container/70 px-3.5 py-2.5 text-base text-on-surface transition-colors duration-150 placeholder:text-on-surface-variant/75 focus-visible:border-border-strong focus-visible:bg-surface-container-lowest focus-visible:ring-2 focus-visible:ring-on-surface/15 focus-visible:outline-hidden md:text-body-sm";
 
 function FormField({
   id,
@@ -104,11 +104,11 @@ export function ContactForm() {
       {sent && (
         <p
           role="status"
-          className="flex items-start gap-2 rounded-lg border border-primary/25 bg-primary-soft p-3 font-mono text-label-sm text-on-surface"
+          className="flex items-start gap-2 rounded-xl border border-border-strong bg-surface-container p-3 font-mono text-label-sm text-on-surface"
         >
           <Icon
             name="done_all"
-            className="mt-0.5 shrink-0 text-[18px] text-primary"
+            className="mt-0.5 shrink-0 text-[18px] text-status-available"
           />
           <span>{form.sentBanner}</span>
         </p>
@@ -116,7 +116,7 @@ export function ContactForm() {
       <div className="flex flex-col gap-2 pt-1">
         <button
           type="submit"
-          className="inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-body-sm font-semibold text-primary-foreground transition-opacity duration-150 hover:opacity-90"
+          className="inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-full bg-primary px-5 py-2.5 text-body-sm font-semibold text-primary-foreground transition-[transform,opacity] duration-150 hover:opacity-90 active:scale-[0.985]"
         >
           <Icon name="send" className="text-[18px]" />
           <span>{form.submitButton}</span>

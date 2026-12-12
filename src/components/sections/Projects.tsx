@@ -32,15 +32,15 @@ function ProjectGroup({
       : `${labels.visitPrefix} ${name}`;
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-5">
       <div className="flex flex-col justify-between gap-2 border-b border-border-subtle pb-3 sm:flex-row sm:items-center">
         <div className="flex items-center gap-2.5">
-          <Icon name={icon} className="text-[20px] text-primary" />
+          <Icon name={icon} className="text-[20px] text-on-surface" />
           <h3 className="text-headline-md text-on-surface">{title}</h3>
         </div>
         <div className="flex items-center gap-2.5 font-mono text-label-sm text-on-surface-variant">
           <span>{subtitle}</span>
-          <span className="rounded-md border border-border-subtle bg-surface-container px-2 py-0.5 tabular-nums text-primary">
+          <span className="rounded-full border border-border-subtle bg-surface-container px-2.5 py-0.5 tabular-nums text-on-surface">
             {items.length}
           </span>
         </div>
@@ -56,7 +56,7 @@ function ProjectGroup({
           liveLabel={labels.liveLabel}
         />
       ) : (
-        <ul className="grid grid-cols-1 gap-6 md:grid-cols-2">
+        <ul className="grid grid-cols-1 gap-5 md:grid-cols-2">
           {items.map((project) => (
             <li key={project.name} className="flex">
               <ProjectCard
@@ -79,8 +79,8 @@ export function Projects() {
   const { projectsSection } = getPortfolioContent(locale);
 
   return (
-    <Section id="projects" className="gap-8 sm:gap-10">
-      <SectionHeading index="04">{projectsSection.heading}</SectionHeading>
+    <Section id="projects" className="gap-6 sm:gap-8">
+      <SectionHeading>{projectsSection.heading}</SectionHeading>
       <div className="flex flex-col gap-12 sm:gap-14">
         <ProjectGroup
           title={projectsSection.professionalTitle}

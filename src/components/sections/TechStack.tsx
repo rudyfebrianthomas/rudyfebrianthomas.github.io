@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { BentoCard } from "@/components/ui/BentoCard";
 import { Icon } from "@/components/ui/Icon";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -41,14 +42,14 @@ export function TechStack() {
       : techStackSection.items.filter((item) => item.category === id).length;
 
   return (
-    <Section id="tech-stack" className="gap-8 sm:gap-10">
+    <Section id="tech-stack" className="gap-6 sm:gap-8">
       <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
-        <SectionHeading index="03">{techStackSection.heading}</SectionHeading>
+        <SectionHeading>{techStackSection.heading}</SectionHeading>
 
         <div
           role="group"
           aria-label={techStackSection.filterGroupLabel}
-          className="flex flex-wrap items-center gap-1 rounded-xl border border-border-subtle bg-surface-container p-1"
+          className="flex flex-wrap items-center gap-1 rounded-2xl border border-border-subtle bg-surface-container-low p-1 shadow-(--bento-shadow) sm:rounded-full"
         >
           {techStackSection.filters.map(({ id, label }) => {
             const active = filter === id;
@@ -58,14 +59,14 @@ export function TechStack() {
                 type="button"
                 aria-pressed={active}
                 onClick={() => setFilter(id)}
-                className={`inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-lg px-3 py-1.5 font-mono text-label-sm transition-colors duration-150 ${
+                className={`inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 font-mono text-label-sm transition-[background-color,color,transform] duration-150 active:scale-[0.97] ${
                   active
-                    ? "border border-border-subtle bg-surface-container-lowest font-medium text-on-surface shadow-xs"
-                    : "border border-transparent text-on-surface-variant hover:text-on-surface"
+                    ? "bg-primary font-medium text-primary-foreground"
+                    : "text-on-surface-variant hover:text-on-surface"
                 }`}
               >
                 <span>{label}</span>
-                <span className="tabular-nums opacity-70">{countFor(id)}</span>
+                <span className="tabular-nums opacity-75">{countFor(id)}</span>
               </button>
             );
           })}
@@ -77,17 +78,18 @@ export function TechStack() {
           const icon = TECH_ICON_MAP[item.abbr];
           const hasSvg = Boolean(icon && "src" in icon);
           return (
-            <li
+            <BentoCard
               key={item.abbr}
-              className="flex flex-col gap-3 rounded-xl border border-border-subtle bg-surface-container-low p-5 transition-colors duration-150 hover:border-border-strong"
+              as="li"
+              className="flex flex-col gap-3.5 rounded-2xl p-5 hover:-translate-y-0.5"
             >
-              <div className="flex items-start gap-3.5">
+              <div className="flex items-start justify-between gap-3">
                 <div
                   aria-hidden="true"
-                  className={`flex size-10 shrink-0 items-center justify-center rounded-lg border border-border-subtle ${
+                  className={`flex size-11 shrink-0 items-center justify-center rounded-xl border border-border-subtle ${
                     hasSvg
                       ? "bg-white dark:bg-zinc-100"
-                      : "bg-primary-soft text-primary"
+                      : "bg-surface-container text-on-surface"
                   }`}
                 >
                   {icon && "src" in icon ? (
@@ -101,23 +103,24 @@ export function TechStack() {
                   ) : (
                     <Icon
                       name={icon?.material ?? "code"}
-                      className="text-[20px] text-primary"
+                      className="text-[20px] text-on-surface"
                     />
                   )}
                 </div>
-                <div className="min-w-0 flex-1">
-                  <h3 className="text-body-md font-semibold text-on-surface">
-                    {item.name}
-                  </h3>
-                  <p className="mt-0.5 font-mono text-label-sm text-primary">
-                    {item.badge}
-                  </p>
-                </div>
+                <span className="rounded-full border border-border-subtle bg-surface-container px-2.5 py-0.5 text-right font-mono text-[11px] text-on-surface-variant">
+                  {item.badge}
+                </span>
               </div>
-              <p className="text-body-sm text-on-surface-variant">
-                {item.detail}
-              </p>
-            </li>
+
+              <div className="flex flex-col gap-1.5">
+                <h3 className="text-body-md font-semibold tracking-tight text-on-surface">
+                  {item.name}
+                </h3>
+                <p className="text-body-sm text-on-surface-variant">
+                  {item.detail}
+                </p>
+              </div>
+            </BentoCard>
           );
         })}
       </ul>

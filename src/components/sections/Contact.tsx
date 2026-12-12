@@ -1,5 +1,6 @@
 "use client";
 
+import { BentoCard } from "@/components/ui/BentoCard";
 import { Icon } from "@/components/ui/Icon";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -10,7 +11,7 @@ import { ContactForm } from "./ContactForm";
 import { CopyEmailButton } from "./CopyEmailButton";
 
 const rowClass =
-  "flex min-w-0 flex-1 items-center justify-between rounded-xl border border-border-subtle bg-surface-container-low p-3.5";
+  "flex min-w-0 flex-1 items-center justify-between rounded-2xl border border-border-subtle bg-surface-container/70 p-3.5";
 const linkRowClass = `${rowClass} group text-left transition-colors duration-150 hover:border-border-strong hover:bg-surface-container`;
 
 function ContactInfoRow({
@@ -29,20 +30,16 @@ function ContactInfoRow({
   const content = (
     <>
       <span className="flex min-w-0 items-center gap-3">
-        <Icon name={icon} className="shrink-0 text-[20px] text-primary" />
+        <Icon name={icon} className="shrink-0 text-[20px] text-on-surface" />
         <span className="flex min-w-0 flex-col font-mono text-label-sm">
-          <span
-            className={`truncate font-medium text-on-surface ${href ? "group-hover:text-primary" : ""}`}
-          >
-            {title}
-          </span>
+          <span className="truncate font-medium text-on-surface">{title}</span>
           <span className="truncate text-on-surface-variant">{subtitle}</span>
         </span>
       </span>
       {href && (
         <Icon
           name="open_in_new"
-          className="ml-2 shrink-0 text-[18px] text-on-surface-variant transition-colors group-hover:text-primary"
+          className="ml-2 shrink-0 text-[18px] text-on-surface-variant transition-colors group-hover:text-on-surface"
         />
       )}
     </>
@@ -64,10 +61,10 @@ export function Contact() {
   const { contactSection } = getPortfolioContent(locale);
 
   return (
-    <Section id="contact" className="gap-8 pb-6 sm:gap-10 sm:pb-10">
-      <SectionHeading index="05">{contactSection.heading}</SectionHeading>
-      <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
-        <div className="flex flex-col gap-5 lg:col-span-5">
+    <Section id="contact" className="gap-6 pb-4 sm:gap-8 sm:pb-6">
+      <SectionHeading>{contactSection.heading}</SectionHeading>
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+        <BentoCard className="flex flex-col justify-between gap-6 rounded-3xl p-6 sm:p-7 lg:col-span-5">
           <div className="flex flex-col gap-2">
             <h3 className="text-headline-sm text-on-surface">
               {contactSection.directTitle}
@@ -100,11 +97,11 @@ export function Contact() {
               subtitle={contactSection.timezone}
             />
           </div>
-        </div>
+        </BentoCard>
 
-        <div className="min-w-0 rounded-2xl border border-border-subtle bg-surface-container-low p-6 sm:p-8 lg:col-span-7">
+        <BentoCard className="min-w-0 rounded-3xl p-6 sm:p-8 lg:col-span-7">
           <ContactForm />
-        </div>
+        </BentoCard>
       </div>
     </Section>
   );
