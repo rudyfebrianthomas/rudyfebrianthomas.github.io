@@ -21,6 +21,7 @@ import {
   Sun,
   Terminal,
   Users,
+  Wrench,
   X,
   type LucideIcon,
 } from "lucide-react";
@@ -53,6 +54,7 @@ const LUCIDE_ICONS = {
   sun: Sun,
   terminal: Terminal,
   users: Users,
+  wrench: Wrench,
 } satisfies Record<string, LucideIcon>;
 
 const BRAND_PATHS = {
