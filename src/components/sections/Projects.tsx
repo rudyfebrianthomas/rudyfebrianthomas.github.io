@@ -42,6 +42,7 @@ function ProjectGroup({
         <ProjectCard
           project={items[0]}
           featured
+          badge={subtitle}
           openLabel={`${labels.viewDetailsPrefix} ${items[0].name}`}
           onSelect={() => onSelectProject(items[0])}
         />
