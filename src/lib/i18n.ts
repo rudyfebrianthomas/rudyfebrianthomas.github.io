@@ -108,7 +108,6 @@ export type LocalizedPortfolioContent = {
   };
   techStackSection: {
     heading: string;
-    filterGroupLabel: string;
     filters: readonly TechFilter[];
     items: readonly TechItem[];
   };
@@ -158,66 +157,102 @@ const ID_TECH_TRANSLATIONS: Record<
   string,
   Pick<TechItem, "badge" | "detail"> & { name?: string }
 > = {
-  RE: {
-    badge: "Keahlian Utama · 6+ Tahun",
-    detail:
-      "Arsitektur komponen modular, custom hooks, optimasi lifecycle, serta alur UI ketersediaan tinggi untuk internet banking.",
+  HTML: {
+    badge: "Standar Web",
+    detail: "Markup semantik aksesibel (WCAG/ARIA) dan struktur dokumen yang rapi.",
   },
-  NX: {
-    badge: "Framework React Modern",
-    detail:
-      "App Router, Server & Client Components, static export (SSG), SSR, dan arsitektur aplikasi web berfokus performa.",
+  CSS: {
+    badge: "Styling & Layout",
+    detail: "Tata letak Flexbox & Grid modern, CSS custom properties, dan desain responsif.",
   },
-  VU: {
-    badge: "Portal Admin Enterprise",
-    detail:
-      "Portal konfigurasi internal enterprise, alur formulir reaktif, dan dashboard administratif terpusat.",
-  },
-  RX: {
-    badge: "Manajemen State Skalabel",
-    detail:
-      "State global terprediksi, async thunks, normalized caching, dan alur transaksi multi-langkah yang kompleks.",
-  },
-  TW: {
-    badge: "Sistem Desain & Kerapian UI",
-    detail:
-      "Styling utility-first, tata letak mobile-first responsif, token tema gelap/terang, serta sistem komponen reusable.",
-  },
-  ND: {
-    badge: "Integrasi Fullstack",
-    detail:
-      "Pengembangan dan integrasi RESTful API, middleware autentikasi, validasi payload, serta orkestrasi layanan backend.",
+  JS: {
+    badge: "Bahasa Utama",
+    detail: "ES6+ modern, pola asinkron, API browser, dan arsitektur DOM.",
   },
   TS: {
-    badge: "Bahasa Pemrograman Utama",
-    detail:
-      "Pengetikan statis ketat, interface & generics, pola asinkron, serta kode produksi yang bersih dan terawat.",
-  },
-  HC: {
-    badge: "Standar Web & Aksesibilitas",
-    detail:
-      "Markup semantik aksesibel (WCAG/ARIA), layout Flexbox & Grid modern, CSS custom properties, dan kompatibilitas lintas browser.",
-  },
-  AG: {
-    badge: "Sprint Perbankan Enterprise",
-    detail:
-      "Eksekusi sprint menyeluruh—backlog refinement, estimasi story, daily standup, sprint review, dan retrospektif.",
-  },
-  JC: {
-    badge: "Kontrol Versi & Dokumentasi",
-    detail:
-      "Alur feature-branch & pull-request, pelacakan issue terstruktur, spesifikasi teknis, dan dokumentasi rilis.",
-  },
-  TM: {
-    badge: "Sinkronisasi Product · QA · Backend",
-    detail:
-      "Koordinasi erat bersama tim Backend, QA, UI/UX, dan Product untuk menerjemahkan kebutuhan perbankan menjadi rilis yang aman.",
+    badge: "Bahasa Utama",
+    detail: "Pengetikan statis ketat, interface & generics, serta kode produksi yang terawat.",
   },
   LN: {
-    name: "Indonesia & Inggris",
-    badge: "Bahasa Lisan & Tulis · ID & EN",
-    detail:
-      "Bahasa Indonesia (Asli) dan Inggris (Menengah) untuk kolaborasi harian tim engineering, dokumentasi, dan sinkronisasi stakeholder.",
+    badge: "Lisan & Tulis · ID & EN",
+    detail: "Bahasa Indonesia (Asli) dan Inggris (Menengah) untuk kolaborasi engineering dan dokumentasi.",
+  },
+  RE: {
+    badge: "Keahlian Utama · 6+ Tahun",
+    detail: "Arsitektur komponen modular, custom hooks, dan alur UI ketersediaan tinggi.",
+  },
+  NX: {
+    badge: "Framework React",
+    detail: "App Router, Server & Client Components, static export (SSG), dan SSR.",
+  },
+  RN: {
+    badge: "UI Mobile",
+    detail: "Aplikasi mobile lintas platform dengan Expo Router dan navigasi native.",
+  },
+  VU: {
+    badge: "Portal Admin",
+    detail: "Portal konfigurasi internal enterprise, formulir reaktif, dan dashboard admin.",
+  },
+  TW: {
+    badge: "Arsitektur UI",
+    detail: "Styling utility-first, token tema gelap/terang, dan sistem komponen reusable.",
+  },
+  RX: {
+    badge: "Manajemen State",
+    detail: "State global Redux Toolkit, async thunks, dan alur transaksi multi-langkah.",
+  },
+  ND: {
+    badge: "Runtime",
+    detail: "Runtime JavaScript sisi server, perkakas CLI, dan integrasi API fullstack.",
+  },
+  EX: {
+    badge: "Framework Backend",
+    detail: "Routing RESTful API, middleware, dan penanganan unggahan berkas.",
+  },
+  DZ: {
+    badge: "ORM Type-Safe",
+    detail: "Skema SQL type-safe, migrasi, dan kueri terindeks untuk SQLite/PostgreSQL.",
+  },
+  SL: {
+    badge: "SQL Tertanam",
+    detail: "Penyimpanan SQL ringan dengan kueri terindeks melalui libSQL.",
+  },
+  PG: {
+    badge: "Database Relasional",
+    detail: "Perancangan skema relasional, kebijakan RLS, RPC, dan aplikasi berbasis Supabase.",
+  },
+  MY: {
+    badge: "Database Relasional",
+    detail: "Pemodelan basis data relasional, normalisasi tabel, dan perancangan kueri SQL.",
+  },
+  MG: {
+    badge: "Database NoSQL",
+    detail: "Koleksi dokumen NoSQL, skema fleksibel, dan persistensi API.",
+  },
+  FB: {
+    badge: "Platform Backend",
+    detail: "Autentikasi, Firestore, hosting, dan perkakas aplikasi cloud.",
+  },
+  GT: {
+    badge: "Kontrol Versi",
+    detail: "Alur feature-branch, riwayat commit rapi, rebasing, dan manajemen versi.",
+  },
+  GH: {
+    badge: "Kolaborasi & CI",
+    detail: "Pull request, workflow CI/CD GitHub Actions, dan deployment GitHub Pages.",
+  },
+  VS: {
+    badge: "Editor Kode",
+    detail: "Lingkungan editor utama dengan diagnostik TypeScript, linting, dan debugging.",
+  },
+  AG: {
+    badge: "Metodologi",
+    detail: "Eksekusi sprint Scrum, backlog refinement, estimasi, dan sprint review.",
+  },
+  TM: {
+    name: "Kolaborasi",
+    badge: "Kerja Tim",
+    detail: "Kolaborasi lintas fungsi bersama tim Backend, QA, UI/UX, dan Product.",
   },
 };
 
@@ -302,12 +337,10 @@ export function getPortfolioContent(locale: Locale): LocalizedPortfolioContent {
       },
       techStackSection: {
         heading: "Teknologi & Keahlian",
-        filterGroupLabel: "Filter teknologi",
         filters: [
-          { id: "all", label: "Semua" },
-          { id: "core", label: "Keahlian Utama" },
-          { id: "methodology", label: "Metodologi & Alat" },
           { id: "languages", label: "Bahasa" },
+          { id: "frameworks", label: "Framework & Library" },
+          { id: "tools", label: "Alat & Lingkungan" },
         ],
         items: techItems.map((item) => {
           const translated = ID_TECH_TRANSLATIONS[item.abbr];
@@ -400,7 +433,6 @@ export function getPortfolioContent(locale: Locale): LocalizedPortfolioContent {
     },
     techStackSection: {
       heading: "Tech Stack",
-      filterGroupLabel: "Filter tech stack",
       filters: techFilters,
       items: techItems,
     },

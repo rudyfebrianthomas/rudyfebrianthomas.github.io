@@ -106,18 +106,17 @@ export const education: EducationItem = {
   ],
 };
 
-export type TechCategory = "core" | "methodology" | "languages";
+export type TechCategory = "languages" | "frameworks" | "tools";
 
 export type TechFilter = {
-  id: "all" | TechCategory;
+  id: TechCategory;
   label: string;
 };
 
 export const techFilters: readonly TechFilter[] = [
-  { id: "all", label: "All" },
-  { id: "core", label: "Core Skills" },
-  { id: "methodology", label: "Methodologies & Tools" },
   { id: "languages", label: "Languages" },
+  { id: "frameworks", label: "Frameworks & Libraries" },
+  { id: "tools", label: "Tools & Environment" },
 ];
 
 export type TechItem = {
@@ -130,100 +129,196 @@ export type TechItem = {
 
 export const techItems: readonly TechItem[] = [
   {
+    abbr: "HTML",
+    name: "HTML",
+    detail:
+      "Semantic accessible markup (WCAG/ARIA) and clean document structure.",
+    badge: "Web Standards",
+    category: "languages",
+  },
+  {
+    abbr: "CSS",
+    name: "CSS",
+    detail:
+      "Modern Flexbox & Grid layouts, custom properties, and responsive UI styling.",
+    badge: "Styling & Layout",
+    category: "languages",
+  },
+  {
+    abbr: "JS",
+    name: "JavaScript",
+    detail:
+      "Modern ES6+, asynchronous patterns, browser APIs, and DOM architecture.",
+    badge: "Core Language",
+    category: "languages",
+  },
+  {
+    abbr: "TS",
+    name: "TypeScript",
+    detail:
+      "Strict static typing, interfaces & generics, and maintainable production code.",
+    badge: "Primary Language",
+    category: "languages",
+  },
+  {
+    abbr: "LN",
+    name: "ID & EN",
+    detail:
+      "Indonesian (Native) and English (Intermediate) for engineering collaboration and docs.",
+    badge: "Spoken · ID & EN",
+    category: "languages",
+  },
+  {
     abbr: "RE",
     name: "React.js",
     detail:
-      "Modular component architecture, custom hooks, lifecycle optimization, and high-availability UI flows for internet banking.",
-    badge: "Core Expertise · 6+ Years",
-    category: "core",
+      "Modular component architecture, custom hooks, and high-availability UI flows.",
+    badge: "Core · 6+ Years",
+    category: "frameworks",
   },
   {
     abbr: "NX",
     name: "Next.js",
     detail:
-      "App Router, Server & Client Components, static exports (SSG), SSR, and performance-focused web application architecture.",
-    badge: "Modern React Framework",
-    category: "core",
+      "App Router, Server & Client Components, static export (SSG), and SSR.",
+    badge: "React Framework",
+    category: "frameworks",
+  },
+  {
+    abbr: "RN",
+    name: "React Native",
+    detail:
+      "Cross-platform mobile apps with Expo Router and native-feel navigation.",
+    badge: "Mobile UI",
+    category: "frameworks",
   },
   {
     abbr: "VU",
     name: "Vue.js",
     detail:
-      "Enterprise internal configuration portals, reactive form workflows, and centralized administrative dashboards.",
-    badge: "Enterprise Admin Portals",
-    category: "core",
-  },
-  {
-    abbr: "RX",
-    name: "Redux Toolkit & State Management",
-    detail:
-      "Predictable global state slices, async thunks, normalized caching, and complex multi-step transaction state flows.",
-    badge: "Scalable State Architecture",
-    category: "core",
+      "Enterprise internal configuration portals, reactive forms, and admin dashboards.",
+    badge: "Admin Portals",
+    category: "frameworks",
   },
   {
     abbr: "TW",
-    name: "Tailwind CSS & UI Architecture",
+    name: "Tailwind CSS",
     detail:
-      "Utility-first styling, responsive mobile-first layouts, dark/light design tokens, and reusable component systems.",
-    badge: "Design System & UI Craft",
-    category: "core",
+      "Utility-first styling, light/dark design tokens, and reusable component systems.",
+    badge: "UI Architecture",
+    category: "frameworks",
+  },
+  {
+    abbr: "RX",
+    name: "Redux",
+    detail:
+      "Redux Toolkit global state slices, async thunks, and multi-step transaction state.",
+    badge: "State Management",
+    category: "frameworks",
   },
   {
     abbr: "ND",
-    name: "Node.js & Express.js",
+    name: "Node.js",
     detail:
-      "RESTful API development and integration, authentication middleware, payload validation, and backend service orchestration.",
-    badge: "Fullstack Integration",
-    category: "core",
+      "Server-side JavaScript runtime, CLI tooling, and fullstack API integration.",
+    badge: "Runtime",
+    category: "frameworks",
   },
   {
-    abbr: "TS",
-    name: "TypeScript & JavaScript (ES6+)",
+    abbr: "EX",
+    name: "Express.js",
     detail:
-      "Strict static typing, interfaces & generics, asynchronous patterns, and clean, maintainable production code.",
-    badge: "Primary Programming Languages",
-    category: "core",
+      "RESTful API routes, middleware pipelines, and file upload handling.",
+    badge: "Backend Framework",
+    category: "frameworks",
   },
   {
-    abbr: "HC",
-    name: "HTML5 & CSS3",
+    abbr: "DZ",
+    name: "Drizzle ORM",
     detail:
-      "Semantic accessible markup (WCAG/ARIA), modern Flexbox & Grid layouts, custom properties, and cross-browser compatibility.",
-    badge: "Web Standards & Accessibility",
-    category: "core",
+      "Type-safe SQL schemas, migrations, and indexed queries with SQLite/PostgreSQL.",
+    badge: "Type-Safe ORM",
+    category: "frameworks",
+  },
+  {
+    abbr: "SL",
+    name: "SQLite",
+    detail:
+      "Lightweight embedded SQL persistence with indexed queries via libSQL.",
+    badge: "Embedded SQL",
+    category: "tools",
+  },
+  {
+    abbr: "PG",
+    name: "PostgreSQL",
+    detail:
+      "Relational schema design, RLS policies, RPCs, and Supabase-backed apps.",
+    badge: "Relational DB",
+    category: "tools",
+  },
+  {
+    abbr: "MY",
+    name: "MySQL",
+    detail:
+      "Relational database modeling, normalized tables, and SQL query design.",
+    badge: "Relational DB",
+    category: "tools",
+  },
+  {
+    abbr: "MG",
+    name: "MongoDB",
+    detail:
+      "Document-oriented NoSQL collections, flexible schemas, and API persistence.",
+    badge: "NoSQL DB",
+    category: "tools",
+  },
+  {
+    abbr: "FB",
+    name: "Firebase",
+    detail:
+      "Authentication, Firestore data, hosting, and cloud app tooling.",
+    badge: "Backend Platform",
+    category: "tools",
+  },
+  {
+    abbr: "GT",
+    name: "Git",
+    detail:
+      "Feature-branch workflows, clean commit history, rebasing, and version control.",
+    badge: "Version Control",
+    category: "tools",
+  },
+  {
+    abbr: "GH",
+    name: "GitHub",
+    detail:
+      "Pull requests, GitHub Actions CI/CD workflows, and GitHub Pages deployments.",
+    badge: "Collaboration & CI",
+    category: "tools",
+  },
+  {
+    abbr: "VS",
+    name: "VS Code",
+    detail:
+      "Primary editor setup with TypeScript diagnostics, linting, and debugging.",
+    badge: "Code Editor",
+    category: "tools",
   },
   {
     abbr: "AG",
-    name: "Agile / Scrum Delivery",
+    name: "Agile",
     detail:
-      "End-to-end sprint execution—backlog refinement, story estimation, daily standups, sprint reviews, and retrospectives.",
-    badge: "Enterprise Banking Sprints",
-    category: "methodology",
-  },
-  {
-    abbr: "JC",
-    name: "Git, Jira & Confluence",
-    detail:
-      "Feature-branch & pull-request workflows, structured issue tracking, technical specifications, and release documentation.",
-    badge: "Version Control & Docs",
-    category: "methodology",
+      "Scrum sprint execution, backlog refinement, estimation, and release reviews.",
+    badge: "Methodology",
+    category: "tools",
   },
   {
     abbr: "TM",
-    name: "Cross-Functional Collaboration",
+    name: "Teamwork",
     detail:
-      "Close alignment with Backend, QA, UI/UX, and Product teams to translate complex banking requirements into secure releases.",
-    badge: "Product · QA · Backend Sync",
-    category: "methodology",
-  },
-  {
-    abbr: "LN",
-    name: "Indonesian & English",
-    detail:
-      "Indonesian (Native) and English (Intermediate) for daily engineering collaboration, documentation, and stakeholder syncs.",
-    badge: "Spoken Languages · ID & EN",
-    category: "languages",
+      "Cross-functional collaboration with Backend, QA, UI/UX, and Product teams.",
+    badge: "Collaboration",
+    category: "tools",
   },
 ];
 
