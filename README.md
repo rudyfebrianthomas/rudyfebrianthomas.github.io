@@ -4,13 +4,13 @@ Personal portfolio and interactive resume for Frontend Web Developer Rudy Febria
 
 ## Features
 
-- **Floating Pill Navigation & Shell**: Centered glass dock header with `IntersectionObserver` active-section tracking, mobile navigation drawer with `Escape` key dismissal, skip-to-content link, and Lenis smooth anchor scrolling.
-- **Monochrome Bento Hero & Resume**: Sculpted bento grid pairing an availability status tile, gradient-ink headline, summary, and CTAs with an inset location/timezone portrait tile, a 6-column social dock, and a downloadable PDF resume link.
-- **Experience & Education Bento**: Multi-tile career summary (`6+` tenure metric, period badge, company, tags, and role highlights) alongside a full-width academic bento card.
-- **Filterable Tech Stack Bento Grid**: Segmented category filter (`All`, `Core Skills`, `Methodologies & Tools`, `Languages`) with item counts and pointer-tracking bento cards displaying full skill badges and descriptions.
-- **Browser-Framed Projects Showcase**: Featured full-width card for enterprise work alongside a 2-column grid for personal repositories, displaying minimal browser-chrome `preview.webp` frames, full descriptions, tech stack tags, source code links, and live site links.
+- **Edge-Aligned Sticky Header**: Full-width translucent top bar (`max-w-5xl`) with `IntersectionObserver` scroll-spy links, ghost language/theme toggles, resume download CTA, mobile navigation drawer (`Escape` key dismissal), and Lenis smooth anchor scrolling.
+- **Clean 2-Tile Monochrome Bento Hero**: Pairs an airy introduction tile (availability indicator, headline, roles, summary, CTAs, and inline social icon links) with an edge-to-edge location/timezone portrait tile.
+- **Experience & Education Bento**: Multi-tile career summary (`6+` tenure metric, period label, company, tags, and hairline-divided highlights) alongside an open-grid academic card.
+- **Filterable Tech Stack Bento Grid**: Segmented category filter (`All`, `Core Skills`, `Methodologies & Tools`, `Languages`) with item counts and pointer-tracking bento cards displaying icons, badges, and full descriptions.
+- **Edge-to-Edge Projects Showcase**: Featured enterprise card and 2-column personal repository grid displaying `preview.webp` thumbnails, live domain indicators, full descriptions, borderless tech stack chips, source code links, and live site links.
 - **Bilingual & Themed UI**: Persistent English (`en`) and Indonesian (`id`) language toggle (`localStorage` key `locale`) and persistent dark/light monochrome theme toggle (`localStorage` key `theme`, defaulting to dark).
-- **Direct Contact & Mailto Form**: One-click email copy button with clipboard feedback, WhatsApp and direct email links, and a `mailto:` contact form that opens a pre-filled draft in the visitor's email client.
+- **Direct Contact & Mailto Form**: One-click email copy button with clipboard feedback, WhatsApp and direct email rows, and a `mailto:` contact form that opens a pre-filled draft in the visitor's email client.
 
 ## Tech Stack
 
@@ -19,8 +19,9 @@ Personal portfolio and interactive resume for Frontend Web Developer Rudy Febria
 | Framework | Next.js (`16.4.5`), React (`19.3.0`) | App Router static export (`output: "export"`) and UI rendering |
 | Language | TypeScript (`^5`) | Strict static typing across data models, i18n, and components |
 | Styling | Tailwind CSS v4 (`^4`), `@tailwindcss/postcss` | Utility classes and `:root` / `html.dark` monochrome bento tokens |
+| Icons | `lucide-react` (`^1.91.0`), `simple-icons` (`^16.40.0`) | Inline SVG UI icons, social brand marks, and local SVG tech logos |
 | Motion & Scroll | `lenis` (`^1.3.27`), `tw-animate-css` (`^1.4.0`) | Smooth anchor scrolling and entrance transitions |
-| Typography & Icons | `next/font/google` (`Geist`, `JetBrains Mono`), `lucide-react` (`^1.91.0`), `simple-icons` (`^16.40.0`) | Loaded fonts, inline UI/social SVG icons, and local SVG tech icons |
+| Fonts | `next/font/google` (`Geist`, `JetBrains Mono`) | Self-hosted sans and monospace typography |
 | Linting | ESLint (`^9`), `eslint-config-next` (`16.4.5`) | Static lint and Next.js rule checks |
 
 ## Getting Started
