@@ -1,10 +1,17 @@
 # rudyfebrianthomas.github.io
 
+[![Next.js](https://img.shields.io/badge/Next.js-16.4-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)](https://nextjs.org/)
+[![React](https://img.shields.io/badge/React-19.3-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-0F172A?style=for-the-badge&logo=tailwindcss&logoColor=38BDF8)](https://tailwindcss.com/)
+[![Vitest](https://img.shields.io/badge/Vitest-5.1-6E9F18?style=for-the-badge&logo=vitest&logoColor=white)](https://vitest.dev/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-16A34A?style=for-the-badge)](LICENSE)
+
 Personal portfolio and interactive resume SPA for Frontend Web Developer Rudy Febrian Thomas, compiled as a static Next.js export (`output: "export"`) for GitHub Pages. All UI interactions, bilingual switching, theming, and `<canvas>` background waves run strictly client-side with zero backend runtime.
 
 ![Portfolio preview](public/preview.webp)
 
-## Features
+## ✨ Features
 
 - **Sticky Scroll-Spy Header (`Header.tsx`, `useActiveSection.ts`)**: Translucent top bar (`max-w-5xl`) tracking active sections via `IntersectionObserver` and a `Motion` `layoutId` pill, paired with persistent `LanguageToggle` (`en`/`id`), `ThemeToggle` (`dark`/`light`), resume download button, and an `AnimatePresence` mobile drawer dismissible with `Escape`.
 - **Profile Hero (`Profile.tsx`, `SocialLinks.tsx`)**: Availability indicator, developer role summary, smooth-scroll `#contact` and `#projects` CTAs, inline social links (`GitHub`, `LinkedIn`, `YouTube`, `Instagram`, direct `mailto:`, `WhatsApp`), and a responsive portrait tile (`aspect-square max-h-96 lg:aspect-auto`) displaying location and UTC+7 timezone.
@@ -13,14 +20,27 @@ Personal portfolio and interactive resume SPA for Frontend Web Developer Rudy Fe
 - **Projects Grid & Interactive Modal (`Projects.tsx`, `ProjectCard.tsx`, `ProjectModal.tsx`)**: Unified 3-column grid covering 1 enterprise project and 6 personal repositories with `preview.webp` thumbnails and truncated stack badges (`+N`). Clicking any card opens a portal modal with `ArrowLeft`/`ArrowRight` and footer Prev/Next cycling (`1/7` to `7/7`), live locale updates via `selectedId`, `Escape`/backdrop close, and focus restoration.
 - **Contact & Mailto Composer (`Contact.tsx`, `CopyEmailButton.tsx`, `ContactForm.tsx`)**: Direct email tile with clipboard copy confirmation (`aria-live="polite"`), WhatsApp link, timezone tile, and a required-field form that launches a pre-filled `mailto:` draft with URL-encoded subject and body alongside a status banner.
 
-## Architecture
+## 🧱 Architecture
 
-- **Static Export & Zero Backend**: Configured with `output: "export"`, `trailingSlash: true`, and `images: { unoptimized: true }` in `next.config.ts`. No API routes, SSR handlers, or server forms exist; contact messages delegate directly to the visitor's local email client.
+```mermaid
+flowchart LR
+  Data["Typed Data (data.ts & i18n.ts)"] --> App["Static Export (Next.js App Router)"]
+  App --> Hydration["Early Theme/Locale Script + useIsClient"]
+  Hydration --> UI["Bento UI (Sections, Wave Canvas, Modal)"]
+  UI --> Storage["localStorage (theme, locale)"]
+  UI --> Mail["Local Mail Client (mailto:)"]
+```
+
 - **Hydration-Safe Browser Persistence**: Static HTML renders in `"en"` and `"dark"` first (`src/app/layout.tsx` applies `localStorage` keys `"theme"` and `"locale"` early via inline `<script>`), while `useIsClient` (`useSyncExternalStore`) defers dynamic client state in `i18n.ts`, `CurrentYear.tsx`, and `ProjectModal.tsx` to avoid hydration mismatches.
-- **Single-Source Typed Content**: `src/lib/data.ts` derives compile-time `TechAbbr` and `ProjectId` unions using `as const satisfies`, enforced exhaustively across `ID_TECH_TRANSLATIONS` / `ID_PROJECT_DESCRIPTIONS` (`src/lib/i18n.ts`) and `TECH_ICON_MAP` (`TechStack.tsx`).
 - **Motion & Canvas Constraints**: `MotionProvider` sets `MotionConfig reducedMotion="user"`, `SmoothScroll` attaches Lenis inertial scrolling with header-height anchor offsets, and `AmbientBackground` (`src/lib/ambient-wave.ts`) draws a centered 2D `<canvas>` silk wave (amber-orange in dark mode, crimson in light mode) capped at `dpr <= 2`, paused on hidden tabs, and frozen when `prefers-reduced-motion: reduce` is active.
 
-## Tech Stack
+> [!NOTE]
+> Configured with `output: "export"`, `trailingSlash: true`, and `images: { unoptimized: true }` in `next.config.ts`. No API routes or server handlers exist; submitting the contact form opens the visitor's email client via `mailto:`.
+
+> [!TIP]
+> `src/lib/data.ts` derives compile-time `TechAbbr` and `ProjectId` unions using `as const satisfies`. Adding or renaming a skill or project triggers TypeScript errors across `src/lib/i18n.ts` and `TechStack.tsx` if any translation or icon mapping is missing.
+
+## 🛠️ Tech Stack
 
 | Category | Technology | Role |
 | --- | --- | --- |
@@ -33,7 +53,7 @@ Personal portfolio and interactive resume SPA for Frontend Web Developer Rudy Fe
 | Linting | ESLint (`^9`), `eslint-config-next` (`16.4.5`) | Static lint and Next.js / React Compiler checks |
 | Testing | Vitest (`^5.1.2`), Testing Library (`@testing-library/react`), `jsdom` | Unit and DOM integration suites for helpers, i18n, theme, contact, and modal flows |
 
-## Getting Started
+## 🚀 Getting Started
 
 Requires **Node.js 24** (matching `.github/workflows/deploy-pages.yml` and `@types/node` `^24`) and network access to Google Fonts during production builds. No `.env` variables are required.
 
@@ -47,7 +67,7 @@ npm run dev
 
 Open `http://localhost:3000` in your browser.
 
-## Scripts
+## 📜 Scripts
 
 ```bash
 npm run dev      # Start Next.js development server
@@ -57,12 +77,22 @@ npm test         # Run Vitest in interactive watch mode
 npm run test:run # Run all Vitest test suites once
 ```
 
-## Deployment
+## 🧪 Testing
+
+Configured in `vitest.config.mts` with `resolve.tsconfigPaths`, `jsdom`, and `vitest.setup.ts` (`matchMedia`, `IntersectionObserver`, and `localStorage` reset):
+
+- `src/lib/url.test.ts`: `getHostname` `www.` stripping, subdomain handling, malformed input fallback, and `externalLinkProps`.
+- `src/lib/i18n.test.ts`: EN/ID translation completeness, `useLocale` persistence, and `localStorage` error fallback.
+- `src/components/layout/ThemeToggle.test.tsx`: `.dark` class toggling, storage persistence, and accessible labels.
+- `src/components/sections/Contact.test.tsx`: Clipboard copy/failure handling on `CopyEmailButton` and `mailto:` draft generation on `ContactForm`.
+- `src/components/sections/Projects.test.tsx`: Full modal open/close flow, `ArrowRight` and footer Prev/Next wrap-around, live locale updates, and focus restoration.
+
+## 📦 Deployment
 
 - `next.config.ts` compiles static assets to `out/` alongside `public/.nojekyll` to skip Jekyll processing on GitHub Pages.
 - `.github/workflows/deploy-pages.yml` runs on manual `workflow_dispatch` using Node.js 24, runs `npm ci` and `npm run build`, uploads `out/`, and deploys via `actions/deploy-pages@v4` to the `github-pages` environment.
 
-## Project Structure
+## 📁 Project Structure
 
 ```text
 ├── .github/
@@ -104,6 +134,6 @@ npm run test:run # Run all Vitest test suites once
         └── url.ts           # Hostname formatting and external link helpers (+ url.test.ts)
 ```
 
-## License
+## 📄 License
 
 Licensed under the [MIT License](LICENSE).
