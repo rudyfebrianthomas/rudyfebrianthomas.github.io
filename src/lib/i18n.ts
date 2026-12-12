@@ -262,7 +262,7 @@ const ID_PROJECT_DESCRIPTIONS: Record<string, string> = {
   "CIMB Niaga — OCTO Web Internet Banking":
     "Portal internet banking ritel enterprise bagi nasabah CIMB Niaga di seluruh Indonesia. Mengembangkan dan memelihara modul frontend ketersediaan tinggi dengan React.js, TypeScript, dan Redux Toolkit—mencakup ringkasan rekening, transfer dana, pembayaran tagihan, investasi, dan verifikasi transaksi multi-faktor.",
   "Rudy Febrian Thomas — Portfolio & Resume":
-    "Portofolio pribadi dan resume interaktif yang menampilkan pengalaman frontend, pendidikan, keahlian, dan proyek. Dilengkapi karusel teknologi dengan filter, pergantian bahasa EN/ID, tema gelap dan terang, gulir halus Lenis, unduhan CV, serta formulir kontak.",
+    "Portofolio pribadi dan resume interaktif yang menampilkan pengalaman frontend, pendidikan, keahlian, dan proyek. Dilengkapi tata letak Bento monokrom, tampilan teknologi terkelompok, modal detail proyek, pergantian bahasa EN/ID, tema gelap dan terang, gulir halus Lenis, unduhan CV, serta formulir kontak.",
   "Education Aid — Student Financial Aid Triage":
     "Sistem pengajuan bantuan pendidikan full-stack dengan penilaian kelayakan otomatis, deteksi anomali dokumen SKTM, serta alur survei rumah dan keputusan akhir. Menggantikan penyaringan spreadsheet manual dengan validasi Zod, skor pra-survei 0–100, dan filter sisi server untuk 1.000+ data siswa.",
   "Tech Career Buddy — AI IT Career Consultant":
