@@ -6,8 +6,8 @@ import { BentoCard } from "@/components/ui/BentoCard";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import type { TechCategory } from "@/lib/data";
-import { getPortfolioContent, useLocale } from "@/lib/i18n";
+import type { TechCategory, TechItem } from "@/lib/data";
+import { getPortfolioContent, type Locale, useLocale } from "@/lib/i18n";
 
 const TECH_ICON_MAP: Record<string, { src: string } | { icon: IconName }> = {
   RE: { src: "/icons/tech/react.svg" },
@@ -24,60 +24,37 @@ const TECH_ICON_MAP: Record<string, { src: string } | { icon: IconName }> = {
   LN: { icon: "languages" },
 };
 
-function TechIconBox({
-  abbr,
-  boxClass,
-  svgClass,
-  iconClass,
-}: {
-  abbr: string;
-  boxClass: string;
-  svgClass: string;
-  iconClass: string;
-}) {
-  const entry = TECH_ICON_MAP[abbr];
-  const hasSvg = Boolean(entry && "src" in entry);
+const SHORT_LABELS: Record<string, string> = {
+  RE: "React",
+  NX: "Next.js",
+  VU: "Vue.js",
+  RX: "Redux Toolkit",
+  TW: "Tailwind CSS",
+  ND: "Node.js",
+  TS: "TypeScript",
+  HC: "HTML5 & CSS3",
+  AG: "Agile / Scrum",
+  JC: "Git & Jira",
+};
 
-  return (
-    <div
-      aria-hidden="true"
-      className={`flex shrink-0 items-center justify-center rounded-xl ${boxClass} ${
-        hasSvg
-          ? "bg-white dark:bg-zinc-100"
-          : "bg-surface-container text-on-surface"
-      }`}
-    >
-      {entry && "src" in entry ? (
-        <Image
-          src={entry.src}
-          alt=""
-          width={24}
-          height={24}
-          className={`object-contain ${svgClass}`}
-        />
-      ) : (
-        <Icon
-          name={entry?.icon ?? "code"}
-          className={`text-on-surface ${iconClass}`}
-        />
-      )}
-    </div>
-  );
+function getDockLabel(item: TechItem, locale: Locale): string {
+  if (item.abbr === "TM") {
+    return locale === "id" ? "Kolaborasi" : "Collaboration";
+  }
+  if (item.abbr === "LN") {
+    return item.name;
+  }
+  return SHORT_LABELS[item.abbr] ?? item.name;
 }
 
 export function TechStack() {
   const [filter, setFilter] = useState<"all" | TechCategory>("all");
   const [locale] = useLocale();
   const { techStackSection } = getPortfolioContent(locale);
-  const [selectedAbbr, setSelectedAbbr] = useState<string>(
-    techStackSection.items[0]?.abbr ?? "RE",
-  );
 
   const visible = techStackSection.items.filter(
     (item) => filter === "all" || item.category === filter,
   );
-  const activeItem =
-    visible.find((item) => item.abbr === selectedAbbr) ?? visible[0];
 
   const countFor = (id: "all" | TechCategory) =>
     id === "all"
@@ -116,65 +93,48 @@ export function TechStack() {
         </div>
       </div>
 
-      <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
-        {visible.map((item) => {
-          const isSelected = activeItem?.abbr === item.abbr;
-          return (
-            <li key={item.abbr}>
-              <button
-                type="button"
-                aria-pressed={isSelected}
-                onClick={() => setSelectedAbbr(item.abbr)}
-                onMouseEnter={() => setSelectedAbbr(item.abbr)}
-                className={`flex h-full w-full cursor-pointer flex-col items-center justify-center gap-2.5 rounded-2xl border p-4 text-center transition-[border-color,background-color,box-shadow,transform] duration-150 active:scale-[0.97] ${
-                  isSelected
-                    ? "border-border-strong bg-surface-container-low shadow-(--bento-shadow-hover)"
-                    : "border-border-subtle bg-surface-container-low/60 hover:border-border-strong hover:bg-surface-container-low"
-                }`}
+      <BentoCard className="rounded-3xl p-4 sm:p-6">
+        <ul className="grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-6">
+          {visible.map((item) => {
+            const entry = TECH_ICON_MAP[item.abbr];
+            const hasSvg = Boolean(entry && "src" in entry);
+            return (
+              <li
+                key={item.abbr}
+                title={`${item.name} · ${item.badge}`}
+                className="flex flex-col items-center justify-center gap-2 rounded-2xl px-2 py-3.5 text-center transition-colors duration-150 hover:bg-surface-container/70"
               >
-                <TechIconBox
-                  abbr={item.abbr}
-                  boxClass="size-11"
-                  svgClass="size-6"
-                  iconClass="size-5"
-                />
-                <span className="text-xs leading-snug font-medium text-on-surface">
-                  {item.name}
+                <div
+                  aria-hidden="true"
+                  className={`flex size-11 shrink-0 items-center justify-center rounded-xl ${
+                    hasSvg
+                      ? "bg-white dark:bg-zinc-100"
+                      : "bg-surface-container text-on-surface"
+                  }`}
+                >
+                  {entry && "src" in entry ? (
+                    <Image
+                      src={entry.src}
+                      alt=""
+                      width={24}
+                      height={24}
+                      className="size-6 object-contain"
+                    />
+                  ) : (
+                    <Icon
+                      name={entry?.icon ?? "code"}
+                      className="size-5 text-on-surface"
+                    />
+                  )}
+                </div>
+                <span className="text-xs leading-tight font-medium text-on-surface-variant">
+                  {getDockLabel(item, locale)}
                 </span>
-              </button>
-            </li>
-          );
-        })}
-      </ul>
-
-      {activeItem && (
-        <BentoCard className="rounded-2xl p-5 sm:px-6">
-          <div
-            aria-live="polite"
-            className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-6"
-          >
-            <div className="flex items-center gap-3.5 sm:shrink-0">
-              <TechIconBox
-                abbr={activeItem.abbr}
-                boxClass="size-10"
-                svgClass="size-5.5"
-                iconClass="size-4.5"
-              />
-              <div className="min-w-0">
-                <h3 className="text-body-md font-semibold text-on-surface">
-                  {activeItem.name}
-                </h3>
-                <p className="font-mono text-label-sm text-on-surface-variant">
-                  {activeItem.badge}
-                </p>
-              </div>
-            </div>
-            <p className="text-body-sm leading-relaxed text-on-surface-variant sm:max-w-xl sm:text-right">
-              {activeItem.detail}
-            </p>
-          </div>
-        </BentoCard>
-      )}
+              </li>
+            );
+          })}
+        </ul>
+      </BentoCard>
     </Section>
   );
 }
