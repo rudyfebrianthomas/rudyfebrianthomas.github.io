@@ -23,6 +23,7 @@ Personal portfolio and interactive resume for Frontend Web Developer Rudy Febria
 | Icons | `lucide-react` (`^1.91.0`), `simple-icons` (`^16.40.0`) | UI icons, social marks, and brand technology logos |
 | Fonts | `next/font/google` (`Geist`, `JetBrains Mono`) | Self-hosted sans and monospace typography |
 | Linting | ESLint (`^9`), `eslint-config-next` (`16.4.5`) | Static lint and Next.js / React Compiler rule checks |
+| Testing | Vitest (`^5.1.2`), Testing Library (`@testing-library/react`), `jsdom` | Unit and DOM integration tests for helpers, i18n, theme, contact, and project modal |
 
 ## Getting Started
 
@@ -41,9 +42,11 @@ Open `http://localhost:3000` in your browser.
 ## Scripts
 
 ```bash
-npm run dev    # Start Next.js development server
-npm run build  # Build static export into out/
-npm run lint   # Run ESLint
+npm run dev      # Start Next.js development server
+npm run build    # Build static export into out/
+npm run lint     # Run ESLint
+npm test         # Start Vitest in watch mode
+npm run test:run # Run all Vitest suites once
 ```
 
 ## Deployment
@@ -64,6 +67,8 @@ npm run lint   # Run ESLint
 ├── package.json
 ├── postcss.config.mjs
 ├── tsconfig.json
+├── vitest.config.mts
+├── vitest.setup.ts
 ├── public/
 │   ├── .nojekyll
 │   ├── preview.webp
