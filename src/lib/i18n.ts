@@ -175,10 +175,6 @@ const ID_TECH_TRANSLATIONS: Record<
     badge: "Bahasa Utama",
     detail: "Pengetikan statis ketat, interface & generics, serta kode produksi yang terawat.",
   },
-  LN: {
-    badge: "Lisan & Tulis · ID & EN",
-    detail: "Bahasa Indonesia (Asli) dan Inggris (Menengah) untuk kolaborasi engineering dan dokumentasi.",
-  },
   RE: {
     badge: "Keahlian Utama · 6+ Tahun",
     detail: "Arsitektur komponen modular, custom hooks, dan alur UI ketersediaan tinggi.",
@@ -247,14 +243,17 @@ const ID_TECH_TRANSLATIONS: Record<
     badge: "Editor Kode",
     detail: "Lingkungan editor utama dengan diagnostik TypeScript, linting, dan debugging.",
   },
-  AG: {
-    badge: "Metodologi",
-    detail: "Eksekusi sprint Scrum, backlog refinement, estimasi, dan sprint review.",
+  ZD: {
+    badge: "Editor Kode",
+    detail: "Editor kode berakselerasi GPU untuk pengembangan TypeScript dan bantuan AI yang cepat.",
   },
-  TM: {
-    name: "Kolaborasi",
-    badge: "Kerja Tim",
-    detail: "Kolaborasi lintas fungsi bersama tim Backend, QA, UI/UX, dan Product.",
+  AGV: {
+    badge: "IDE Agentik",
+    detail: "Lingkungan pengembangan agentik Google Antigravity untuk merancang, membangun, dan memverifikasi aplikasi.",
+  },
+  GM: {
+    badge: "Model & API AI",
+    detail: "Model Google Gemini dan SDK @google/genai untuk aplikasi AI multimodal dan alur kerja engineering.",
   },
 };
 
@@ -343,7 +342,7 @@ export function getPortfolioContent(locale: Locale): LocalizedPortfolioContent {
           { id: "languages", label: "Bahasa Pemrograman" },
           { id: "frameworks", label: "Framework & Library" },
           { id: "databases", label: "Database & ORM" },
-          { id: "tools", label: "Alat & Kolaborasi" },
+          { id: "tools", label: "Alat & Lingkungan" },
         ],
         items: techItems.map((item) => {
           const translated = ID_TECH_TRANSLATIONS[item.abbr];

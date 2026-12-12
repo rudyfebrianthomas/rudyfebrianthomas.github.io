@@ -7,6 +7,7 @@ import {
   siFirebase,
   siGit,
   siGithub,
+  siGooglegemini,
   siHtml5,
   siJavascript,
   siMongodb,
@@ -20,6 +21,7 @@ import {
   siTailwindcss,
   siTypescript,
   siVuedotjs,
+  siZedindustries,
 } from "simple-icons";
 import { BentoCard } from "@/components/ui/BentoCard";
 import { Icon, type IconName } from "@/components/ui/Icon";
@@ -33,7 +35,7 @@ const VSCODE_PATH =
 
 type TechIconEntry =
   | { path: string; colorClass: string }
-  | { icon: IconName };
+  | { icon: IconName; colorClass?: string };
 
 const TECH_ICON_MAP: Record<string, TechIconEntry> = {
   HTML: { path: siHtml5.path, colorClass: "text-[#E34F26]" },
@@ -46,7 +48,6 @@ const TECH_ICON_MAP: Record<string, TechIconEntry> = {
     colorClass: "text-[#CA8A04] dark:text-[#F7DF1E]",
   },
   TS: { path: siTypescript.path, colorClass: "text-[#3178C6]" },
-  LN: { icon: "languages" },
   RE: {
     path: siReact.path,
     colorClass: "text-[#0891B2] dark:text-[#61DAFB]",
@@ -91,8 +92,18 @@ const TECH_ICON_MAP: Record<string, TechIconEntry> = {
     path: VSCODE_PATH,
     colorClass: "text-[#007ACC] dark:text-[#38BDF8]",
   },
-  AG: { icon: "kanban" },
-  TM: { icon: "users" },
+  ZD: {
+    path: siZedindustries.path,
+    colorClass: "text-[#084CCF] dark:text-[#60A5FA]",
+  },
+  AGV: {
+    icon: "orbit",
+    colorClass: "text-[#CA8A04] dark:text-[#FACC15]",
+  },
+  GM: {
+    path: siGooglegemini.path,
+    colorClass: "text-[#7C3AED] dark:text-[#A78BFA]",
+  },
 };
 
 const CATEGORY_ORDER: readonly { id: TechCategory; icon: IconName }[] = [
@@ -154,7 +165,7 @@ export function TechStack() {
                         ) : (
                           <Icon
                             name={entry?.icon ?? "code"}
-                            className="size-6 text-on-surface sm:size-7"
+                            className={`size-6 sm:size-7 ${entry && "icon" in entry && entry.colorClass ? entry.colorClass : "text-on-surface"}`}
                           />
                         )}
                       </div>

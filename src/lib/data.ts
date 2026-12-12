@@ -117,7 +117,7 @@ export const techFilters: readonly TechFilter[] = [
   { id: "languages", label: "Languages" },
   { id: "frameworks", label: "Frameworks & Libraries" },
   { id: "databases", label: "Databases & ORM" },
-  { id: "tools", label: "Tools & Collaboration" },
+  { id: "tools", label: "Tools & Environment" },
 ];
 
 export type TechItem = {
@@ -160,14 +160,6 @@ export const techItems: readonly TechItem[] = [
       "Strict static typing, interfaces & generics, and maintainable production code.",
     badge: "Primary Language",
     category: "languages",
-  },
-  {
-    abbr: "LN",
-    name: "ID & EN",
-    detail:
-      "Indonesian (Native) and English (Intermediate) for engineering collaboration and docs.",
-    badge: "Spoken · ID & EN",
-    category: "tools",
   },
   {
     abbr: "RE",
@@ -306,19 +298,27 @@ export const techItems: readonly TechItem[] = [
     category: "tools",
   },
   {
-    abbr: "AG",
-    name: "Agile",
+    abbr: "ZD",
+    name: "Zed",
     detail:
-      "Scrum sprint execution, backlog refinement, estimation, and release reviews.",
-    badge: "Methodology",
+      "High-performance GPU-accelerated code editor for fast TypeScript and AI-assisted coding.",
+    badge: "Code Editor",
     category: "tools",
   },
   {
-    abbr: "TM",
-    name: "Teamwork",
+    abbr: "AGV",
+    name: "Antigravity",
     detail:
-      "Cross-functional collaboration with Backend, QA, UI/UX, and Product teams.",
-    badge: "Collaboration",
+      "Google Antigravity agentic development environment for planning, building, and verifying apps.",
+    badge: "Agentic IDE",
+    category: "tools",
+  },
+  {
+    abbr: "GM",
+    name: "Gemini",
+    detail:
+      "Google Gemini models and @google/genai SDK for multimodal AI apps and engineering workflows.",
+    badge: "AI Model & API",
     category: "tools",
   },
 ];
