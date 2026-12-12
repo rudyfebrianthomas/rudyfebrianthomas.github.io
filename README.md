@@ -4,22 +4,23 @@ Personal portfolio and interactive resume for Frontend Web Developer Rudy Febria
 
 ## Features
 
-- **Profile & Resume**: Hero introduction with availability/timezone details, social links, and a downloadable PDF resume link.
-- **Experience & Education**: Structured timeline sections detailing 6+ years of frontend engineering experience and Computer Science education.
-- **Filterable Tech Stack Carousel**: Filter pills (`All`, `Core Skills`, `Methodologies & Tools`, `Languages`), continuous horizontal marquee with drag and pause-on-hover controls, and click-pinned detail tooltips.
-- **Projects Showcase**: Separate professional and personal project cards with preview images, tech stack tags, repository links, and live demo links.
-- **Bilingual & Themed UI**: Persistent English/Indonesian language toggle (`localStorage` key `locale`) and persistent dark/light theme toggle (`localStorage` key `theme`, defaulting to dark).
-- **Smooth Navigation & Contact**: Lenis smooth anchor scrolling, copy-to-clipboard email button, and a `mailto:` contact form that opens a prefilled draft in the visitor's email client.
+- **Navigation & Shell**: Sticky header with `IntersectionObserver` active-section tracking, mobile navigation drawer with `Escape` key dismissal, skip-to-content link, and Lenis smooth anchor scrolling.
+- **Profile & Resume**: Asymmetric hero introduction with availability status badge, role titles, summary, direct social links, location/timezone portrait card, and a downloadable PDF resume link.
+- **Experience & Education**: Split-column editorial timelines displaying tenure, periods, key engineering highlights, academic focus, and skill tags.
+- **Filterable Tech Stack Grid**: Segmented category filter (`All`, `Core Skills`, `Methodologies & Tools`, `Languages`) with item counts and a responsive bento grid showing full skill badges and details without hover-only tooltips.
+- **Projects Showcase**: Featured full-width card for enterprise work alongside a 2-column grid for personal repositories, displaying live `preview.webp` previews, full descriptions, tech stack tags, source code links, and live site links.
+- **Bilingual & Themed UI**: Persistent English (`en`) and Indonesian (`id`) language toggle (`localStorage` key `locale`) and persistent dark/light theme toggle (`localStorage` key `theme`, defaulting to dark).
+- **Direct Contact & Mailto Form**: One-click email copy button with clipboard feedback, WhatsApp and direct email links, and a `mailto:` contact form that opens a pre-filled draft in the visitor's email client.
 
 ## Tech Stack
 
 | Category | Technology | Role |
 | --- | --- | --- |
 | Framework | Next.js (`16.4.5`), React (`19.3.0`) | App Router static export (`output: "export"`) and UI rendering |
-| Language | TypeScript (`^5`) | Strict static typing across content models, hooks, and components |
-| Styling | Tailwind CSS v4 (`^4`), `@tailwindcss/postcss` | Utility classes and `:root` / `html.dark` design tokens |
-| Motion & Scroll | `lenis` (`^1.3.27`), `tw-animate-css` (`^1.4.0`) | Smooth scrolling and CSS entrance animations |
-| Typography & Icons | `next/font/google` (`Geist`, `JetBrains Mono`), Material Symbols Outlined | Loaded fonts and UI icons alongside local SVG tech icons |
+| Language | TypeScript (`^5`) | Strict static typing across data models, i18n, and components |
+| Styling | Tailwind CSS v4 (`^4`), `@tailwindcss/postcss` | Utility classes and `:root` / `html.dark` semantic design tokens |
+| Motion & Scroll | `lenis` (`^1.3.27`), `tw-animate-css` (`^1.4.0`) | Smooth anchor scrolling and entrance transitions |
+| Typography & Icons | `next/font/google` (`Geist`, `JetBrains Mono`), Material Symbols Outlined | Loaded fonts, UI glyphs, and local SVG tech icons |
 | Linting | ESLint (`^9`), `eslint-config-next` (`16.4.5`) | Static lint and Next.js rule checks |
 
 ## Getting Started
@@ -46,9 +47,9 @@ npm run lint   # Run ESLint
 
 ## Deployment
 
-- Configured in `next.config.ts` with `output: "export"`, `trailingSlash: true`, and `images: { unoptimized: true }`, outputting static files to `out/` alongside `public/.nojekyll`.
+- Configured in `next.config.ts` with `output: "export"`, `trailingSlash: true`, and `images: { unoptimized: true }`, outputting static HTML and assets to `out/` alongside `public/.nojekyll`.
 - `.github/workflows/deploy-pages.yml` runs on manual `workflow_dispatch`, executing `npm ci`, `npm run build`, and deploying `out/` to the `github-pages` environment.
-- Content and links live in `src/lib/data.ts`, theme tokens in `src/app/globals.css`, and metadata/fonts in `src/app/layout.tsx`.
+- Content and links live in `src/lib/data.ts`, EN/ID copy in `src/lib/i18n.ts`, theme tokens in `src/app/globals.css`, and metadata/fonts in `src/app/layout.tsx`.
 
 ## Project Structure
 
@@ -64,11 +65,12 @@ npm run lint   # Run ESLint
 ├── tsconfig.json
 ├── public/
 │   ├── .nojekyll
+│   ├── preview.webp
 │   ├── icons/
 │   │   └── tech/            # SVG tech icons and credits manifest
 │   └── images/
 │       ├── avatar.webp
-│       └── projects/        # Project preview images
+│       └── projects/        # Enterprise project preview image
 └── src/
     ├── app/
     │   ├── favicon.ico
@@ -82,9 +84,7 @@ npm run lint   # Run ESLint
     └── lib/
         ├── data.ts          # Portfolio content, projects, and TypeScript types
         ├── i18n.ts          # EN/ID translations and localStorage locale hook
-        ├── url.ts           # URL formatting and external-link attribute helpers
-        ├── useCardTooltip.ts
-        └── useHorizontalCarousel.ts
+        └── url.ts           # URL formatting and external-link attribute helpers
 ```
 
 ## License
