@@ -13,8 +13,8 @@
   --surface-container: #dedad5;
   --surface-container-high: #d4cfc8;
   --surface-container-highest: #c7c0b8;
-  --border-subtle: rgba(14, 165, 233, 0.42);
-  --border-strong: rgba(2, 132, 199, 0.8);
+  --border-subtle: rgba(225, 29, 72, 0.34);
+  --border-strong: rgba(190, 18, 60, 0.76);
   --on-surface: #1c1917;
   --on-surface-variant: #57534e;
   --primary: #1c1917;
@@ -23,7 +23,7 @@
   --secondary: #292524;
   --status-available: #15803d;
   --bento-shadow: 0 1px 2px rgba(28, 25, 23, 0.04);
-  --bento-shadow-hover: 0 8px 24px -8px rgba(14, 165, 233, 0.24);
+  --bento-shadow-hover: 0 8px 24px -8px rgba(225, 29, 72, 0.22);
   --ease-ui: cubic-bezier(0.23, 1, 0.32, 1);
   color-scheme: light;
 }
