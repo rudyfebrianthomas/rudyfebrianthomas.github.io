@@ -148,7 +148,7 @@ export function TechStack() {
                     >
                       <div
                         aria-hidden="true"
-                        className="flex size-14 items-center justify-center rounded-2xl border-2 border-border-subtle bg-surface-container transition-[transform,border-color,background-color] duration-150 group-hover:-translate-y-0.5 group-hover:border-border-strong group-hover:bg-surface-container-high sm:size-16"
+                        className="flex size-14 items-center justify-center rounded-2xl bg-surface-container transition-[transform,background-color] duration-150 group-hover:-translate-y-0.5 group-hover:bg-surface-container-high sm:size-16"
                       >
                         {entry && "path" in entry ? (
                           <svg
