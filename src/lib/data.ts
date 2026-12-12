@@ -124,7 +124,6 @@ export type TechItem = {
   abbr: string;
   name: string;
   detail: string;
-  badge: string;
   category: TechCategory;
 };
 
@@ -134,7 +133,6 @@ export const techItems: readonly TechItem[] = [
     name: "HTML",
     detail:
       "Semantic accessible markup (WCAG/ARIA) and clean document structure.",
-    badge: "Web Standards",
     category: "languages",
   },
   {
@@ -142,7 +140,6 @@ export const techItems: readonly TechItem[] = [
     name: "CSS",
     detail:
       "Modern Flexbox & Grid layouts, custom properties, and responsive UI styling.",
-    badge: "Styling & Layout",
     category: "languages",
   },
   {
@@ -150,7 +147,6 @@ export const techItems: readonly TechItem[] = [
     name: "JavaScript",
     detail:
       "Modern ES6+, asynchronous patterns, browser APIs, and DOM architecture.",
-    badge: "Core Language",
     category: "languages",
   },
   {
@@ -158,7 +154,6 @@ export const techItems: readonly TechItem[] = [
     name: "TypeScript",
     detail:
       "Strict static typing, interfaces & generics, and maintainable production code.",
-    badge: "Primary Language",
     category: "languages",
   },
   {
@@ -166,7 +161,6 @@ export const techItems: readonly TechItem[] = [
     name: "React.js",
     detail:
       "Modular component architecture, custom hooks, and high-availability UI flows.",
-    badge: "Core · 6+ Years",
     category: "frameworks",
   },
   {
@@ -174,7 +168,6 @@ export const techItems: readonly TechItem[] = [
     name: "Next.js",
     detail:
       "App Router, Server & Client Components, static export (SSG), and SSR.",
-    badge: "React Framework",
     category: "frameworks",
   },
   {
@@ -182,7 +175,6 @@ export const techItems: readonly TechItem[] = [
     name: "React Native",
     detail:
       "Cross-platform mobile apps with Expo Router and native-feel navigation.",
-    badge: "Mobile UI",
     category: "frameworks",
   },
   {
@@ -190,7 +182,6 @@ export const techItems: readonly TechItem[] = [
     name: "Vue.js",
     detail:
       "Enterprise internal configuration portals, reactive forms, and admin dashboards.",
-    badge: "Admin Portals",
     category: "frameworks",
   },
   {
@@ -198,7 +189,6 @@ export const techItems: readonly TechItem[] = [
     name: "Tailwind CSS",
     detail:
       "Utility-first styling, light/dark design tokens, and reusable component systems.",
-    badge: "UI Architecture",
     category: "frameworks",
   },
   {
@@ -206,7 +196,6 @@ export const techItems: readonly TechItem[] = [
     name: "Redux",
     detail:
       "Redux Toolkit global state slices, async thunks, and multi-step transaction state.",
-    badge: "State Management",
     category: "frameworks",
   },
   {
@@ -214,7 +203,6 @@ export const techItems: readonly TechItem[] = [
     name: "Node.js",
     detail:
       "Server-side JavaScript runtime, CLI tooling, and fullstack API integration.",
-    badge: "Runtime",
     category: "frameworks",
   },
   {
@@ -222,7 +210,6 @@ export const techItems: readonly TechItem[] = [
     name: "Express.js",
     detail:
       "RESTful API routes, middleware pipelines, and file upload handling.",
-    badge: "Backend Framework",
     category: "frameworks",
   },
   {
@@ -230,7 +217,6 @@ export const techItems: readonly TechItem[] = [
     name: "Drizzle ORM",
     detail:
       "Type-safe SQL schemas, migrations, and indexed queries with SQLite/PostgreSQL.",
-    badge: "Type-Safe ORM",
     category: "databases",
   },
   {
@@ -238,7 +224,6 @@ export const techItems: readonly TechItem[] = [
     name: "SQLite",
     detail:
       "Lightweight embedded SQL persistence with indexed queries via libSQL.",
-    badge: "Embedded SQL",
     category: "databases",
   },
   {
@@ -246,7 +231,6 @@ export const techItems: readonly TechItem[] = [
     name: "PostgreSQL",
     detail:
       "Relational schema design, RLS policies, RPCs, and Supabase-backed apps.",
-    badge: "Relational DB",
     category: "databases",
   },
   {
@@ -254,7 +238,6 @@ export const techItems: readonly TechItem[] = [
     name: "MySQL",
     detail:
       "Relational database modeling, normalized tables, and SQL query design.",
-    badge: "Relational DB",
     category: "databases",
   },
   {
@@ -262,7 +245,6 @@ export const techItems: readonly TechItem[] = [
     name: "MongoDB",
     detail:
       "Document-oriented NoSQL collections, flexible schemas, and API persistence.",
-    badge: "NoSQL DB",
     category: "databases",
   },
   {
@@ -270,7 +252,6 @@ export const techItems: readonly TechItem[] = [
     name: "Firebase",
     detail:
       "Authentication, Firestore data, hosting, and cloud app tooling.",
-    badge: "Backend Platform",
     category: "databases",
   },
   {
@@ -278,7 +259,6 @@ export const techItems: readonly TechItem[] = [
     name: "Git",
     detail:
       "Feature-branch workflows, clean commit history, rebasing, and version control.",
-    badge: "Version Control",
     category: "tools",
   },
   {
@@ -286,7 +266,6 @@ export const techItems: readonly TechItem[] = [
     name: "GitHub",
     detail:
       "Pull requests, GitHub Actions CI/CD workflows, and GitHub Pages deployments.",
-    badge: "Collaboration & CI",
     category: "tools",
   },
   {
@@ -294,7 +273,6 @@ export const techItems: readonly TechItem[] = [
     name: "VS Code",
     detail:
       "Primary editor setup with TypeScript diagnostics, linting, and debugging.",
-    badge: "Code Editor",
     category: "tools",
   },
   {
@@ -302,7 +280,6 @@ export const techItems: readonly TechItem[] = [
     name: "Zed",
     detail:
       "High-performance GPU-accelerated code editor for fast TypeScript and AI-assisted coding.",
-    badge: "Code Editor",
     category: "tools",
   },
   {
@@ -310,7 +287,6 @@ export const techItems: readonly TechItem[] = [
     name: "Antigravity",
     detail:
       "Google Antigravity agentic development environment for planning, building, and verifying apps.",
-    badge: "Agentic IDE",
     category: "tools",
   },
 ];

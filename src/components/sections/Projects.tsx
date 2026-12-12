@@ -10,6 +10,7 @@ import {
   type LocalizedPortfolioContent,
   useLocale,
 } from "@/lib/i18n";
+import { EASE_UI } from "@/lib/motion";
 import { ProjectCard } from "./ProjectCard";
 import { ProjectModal } from "./ProjectModal";
 
@@ -47,7 +48,7 @@ function ProjectGroup({
             transition={{
               duration: 0.4,
               delay: Math.min(index * 0.045, 0.2),
-              ease: [0.23, 1, 0.32, 1],
+              ease: EASE_UI,
             }}
             className="flex"
           >

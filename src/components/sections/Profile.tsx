@@ -4,9 +4,9 @@ import Image from "next/image";
 import { BentoCard } from "@/components/ui/BentoCard";
 import { Icon } from "@/components/ui/Icon";
 import { Section } from "@/components/ui/Section";
-import { profile, socialLinks } from "@/lib/data";
+import { SocialLinks } from "@/components/ui/SocialLinks";
+import { profile } from "@/lib/data";
 import { getPortfolioContent, useLocale } from "@/lib/i18n";
-import { externalLinkProps } from "@/lib/url";
 
 export function Profile() {
   const [locale] = useLocale();
@@ -62,21 +62,7 @@ export function Profile() {
               </a>
             </div>
 
-            <ul className="flex flex-wrap items-center gap-1">
-              {socialLinks.map((link) => (
-                <li key={link.href}>
-                  <a
-                    href={link.href}
-                    aria-label={link.label}
-                    title={link.label}
-                    {...externalLinkProps(link.external)}
-                    className="inline-flex size-9 items-center justify-center rounded-full text-on-surface-variant transition-colors duration-150 hover:bg-surface-container hover:text-on-surface active:scale-[0.95]"
-                  >
-                    <Icon name={link.icon} className="size-4" />
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <SocialLinks />
           </div>
         </BentoCard>
 

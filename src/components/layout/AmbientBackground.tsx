@@ -1,120 +1,9 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { drawAmbientWave } from "@/lib/ambient-wave";
 
-type WavePalette = {
-  fillStrong: string;
-  fillMid: string;
-  fillSoft: string;
-  strokePrimary: string;
-  strokeSecondary: string;
-  strokeGlow: string;
-  particle: string;
-};
-
-const DARK_PALETTE: WavePalette = {
-  fillStrong: "rgba(249, 138, 16, 0.16)",
-  fillMid: "rgba(251, 160, 44, 0.08)",
-  fillSoft: "rgba(234, 88, 12, 0.02)",
-  strokePrimary: "rgba(251, 160, 44, 0.55)",
-  strokeSecondary: "rgba(249, 138, 16, 0.36)",
-  strokeGlow: "rgba(249, 138, 16, 0.14)",
-  particle: "rgba(251, 178, 72, 0.38)",
-};
-
-const LIGHT_PALETTE: WavePalette = {
-  fillStrong: "rgba(225, 29, 72, 0.15)",
-  fillMid: "rgba(190, 18, 60, 0.08)",
-  fillSoft: "rgba(225, 29, 72, 0.02)",
-  strokePrimary: "rgba(190, 18, 60, 0.52)",
-  strokeSecondary: "rgba(225, 29, 72, 0.34)",
-  strokeGlow: "rgba(225, 29, 72, 0.13)",
-  particle: "rgba(190, 18, 60, 0.34)",
-};
-
-type RibbonConfig = {
-  freqA: number;
-  freqB: number;
-  speedA: number;
-  speedB: number;
-  ampFactor: number;
-  phase: number;
-  thicknessFactor: number;
-  strokeWidth: number;
-  primaryStroke: boolean;
-};
-
-const RIBBONS: readonly RibbonConfig[] = [
-  {
-    freqA: 0.0022,
-    freqB: 0.0041,
-    speedA: 0.42,
-    speedB: -0.28,
-    ampFactor: 0.105,
-    phase: 0,
-    thicknessFactor: 0.085,
-    strokeWidth: 1.85,
-    primaryStroke: true,
-  },
-  {
-    freqA: 0.0018,
-    freqB: 0.0034,
-    speedA: -0.34,
-    speedB: 0.24,
-    ampFactor: 0.09,
-    phase: 2.1,
-    thicknessFactor: 0.064,
-    strokeWidth: 1.45,
-    primaryStroke: false,
-  },
-  {
-    freqA: 0.0028,
-    freqB: 0.0014,
-    speedA: 0.31,
-    speedB: 0.19,
-    ampFactor: 0.072,
-    phase: 4.2,
-    thicknessFactor: 0.04,
-    strokeWidth: 1.15,
-    primaryStroke: false,
-  },
-];
-
-// Deterministic ember motes around the vertical center band (no Math.random SSR mismatch).
-const MOTES = Array.from({ length: 14 }, (_, i) => ({
-  xFrac: ((i * 73 + 19) % 100) / 100,
-  yOffset: (((i * 41) % 100) / 100 - 0.5) * 0.36,
-  speed: 0.012 + (i % 5) * 0.004,
-  driftPhase: i * 1.37,
-  radius: 1.1 + (i % 3) * 0.55,
-}));
-
-function sampleRibbonY(
-  x: number,
-  t: number,
-  centerY: number,
-  amp: number,
-  thicknessAmp: number,
-  r: RibbonConfig,
-  isBottom: boolean,
-) {
-  const wave1 = Math.sin(x * r.freqA + t * r.speedA + r.phase);
-  const wave2 = Math.sin(x * r.freqB + t * r.speedB + r.phase * 1.4) * 0.55;
-  if (!isBottom) {
-    return centerY + (wave1 + wave2) * amp;
-  }
-  const twist = Math.cos(
-    x * (r.freqA * 0.85) - t * (r.speedA * 0.8) + r.phase,
-  );
-  const spread = (wave1 * 0.72 + twist * 0.85) * amp;
-  return (
-    centerY +
-    spread +
-    Math.sin(x * 0.0016 + t * 0.25 + r.phase) * thicknessAmp
-  );
-}
-
-/** Ambient canvas with centered PS3/PSP XMB-inspired amber-orange silk wave. */
+/** Ambient canvas with centered PS3/PSP XMB-inspired amber silk wave. */
 export function AmbientBackground() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -144,77 +33,10 @@ export function AmbientBackground() {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
-    function drawFrame(now: number) {
+    function renderAt(now: number) {
       if (!ctx) return;
       const t = reduceMotion ? 12 : (now - startTime) * 0.001;
-      const palette = isDark ? DARK_PALETTE : LIGHT_PALETTE;
-      const centerY = height * 0.5;
-      const step = Math.max(10, Math.round(width / 96));
-
-      ctx.clearRect(0, 0, width, height);
-
-      for (const ribbon of RIBBONS) {
-        const amp = Math.min(Math.max(height * ribbon.ampFactor, 52), 132);
-        const thicknessAmp = height * ribbon.thicknessFactor;
-
-        const grad = ctx.createLinearGradient(
-          0,
-          centerY - amp * 2.1,
-          0,
-          centerY + amp * 2.1,
-        );
-        grad.addColorStop(0, palette.fillSoft);
-        grad.addColorStop(0.3, palette.fillMid);
-        grad.addColorStop(0.5, palette.fillStrong);
-        grad.addColorStop(0.7, palette.fillMid);
-        grad.addColorStop(1, palette.fillSoft);
-
-        // Filled twisting silk body between top and bottom harmonic curves.
-        ctx.beginPath();
-        for (let x = -step; x <= width + step; x += step) {
-          const y = sampleRibbonY(x, t, centerY, amp, thicknessAmp, ribbon, false);
-          if (x === -step) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
-        }
-        for (let x = width + step; x >= -step; x -= step) {
-          const y = sampleRibbonY(x, t, centerY, amp, thicknessAmp, ribbon, true);
-          ctx.lineTo(x, y);
-        }
-        ctx.closePath();
-        ctx.fillStyle = grad;
-        ctx.fill();
-
-        // Soft outer halo stroke along the upper crest (cheaper than shadowBlur).
-        ctx.beginPath();
-        for (let x = -step; x <= width + step; x += step) {
-          const y = sampleRibbonY(x, t, centerY, amp, thicknessAmp, ribbon, false);
-          if (x === -step) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
-        }
-        ctx.strokeStyle = palette.strokeGlow;
-        ctx.lineWidth = ribbon.strokeWidth * 3.5;
-        ctx.stroke();
-
-        // Crisp glowing silk crest edge.
-        ctx.strokeStyle = ribbon.primaryStroke
-          ? palette.strokePrimary
-          : palette.strokeSecondary;
-        ctx.lineWidth = ribbon.strokeWidth;
-        ctx.stroke();
-      }
-
-      // Faint floating XMB dust motes in the center ribbon zone.
-      ctx.fillStyle = palette.particle;
-      for (const mote of MOTES) {
-        const mx = ((mote.xFrac + t * mote.speed) % 1) * (width + 40) - 20;
-        const my =
-          centerY +
-          mote.yOffset * height +
-          Math.sin(t * 0.7 + mote.driftPhase) * 14;
-        ctx.beginPath();
-        ctx.arc(mx, my, mote.radius, 0, Math.PI * 2);
-        ctx.fill();
-      }
+      drawAmbientWave(ctx, width, height, t, isDark);
     }
 
     function stopLoop() {
@@ -225,7 +47,7 @@ export function AmbientBackground() {
     }
 
     function tick(now: number) {
-      drawFrame(now);
+      renderAt(now);
       if (!reduceMotion && !document.hidden) {
         rafId = requestAnimationFrame(tick);
       } else {
@@ -236,7 +58,7 @@ export function AmbientBackground() {
     function startLoop() {
       stopLoop();
       if (reduceMotion) {
-        drawFrame(performance.now());
+        renderAt(performance.now());
         return;
       }
       if (!document.hidden) {
@@ -248,7 +70,7 @@ export function AmbientBackground() {
       const nextDark = document.documentElement.classList.contains("dark");
       if (nextDark !== isDark) {
         isDark = nextDark;
-        if (reduceMotion || document.hidden) drawFrame(performance.now());
+        if (reduceMotion || document.hidden) renderAt(performance.now());
       }
     });
     themeObserver.observe(document.documentElement, {
@@ -266,7 +88,7 @@ export function AmbientBackground() {
     };
     const onResize = () => {
       resize();
-      if (reduceMotion || document.hidden) drawFrame(performance.now());
+      if (reduceMotion || document.hidden) renderAt(performance.now());
     };
 
     resize();

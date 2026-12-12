@@ -2,15 +2,14 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import Image from "next/image";
-import { useEffect, useId, useSyncExternalStore } from "react";
+import { useEffect, useId } from "react";
 import { createPortal } from "react-dom";
 import { Icon } from "@/components/ui/Icon";
 import { TagList } from "@/components/ui/Tag";
+import { useIsClient } from "@/hooks/useIsClient";
 import type { ProjectItem } from "@/lib/data";
+import { EASE_UI, MODAL_SPRING } from "@/lib/motion";
 import { getHostname } from "@/lib/url";
-
-const emptySubscribe = () => () => {};
-const EASE_UI = [0.23, 1, 0.32, 1] as const;
 
 export function ProjectModal({
   project,
@@ -30,11 +29,7 @@ export function ProjectModal({
   onClose: () => void;
 }) {
   const titleId = useId();
-  const isClient = useSyncExternalStore(
-    emptySubscribe,
-    () => true,
-    () => false,
-  );
+  const isClient = useIsClient();
   const isOpen = project !== null;
 
   useEffect(() => {
@@ -83,15 +78,10 @@ export function ProjectModal({
               y: 8,
               transition: { duration: 0.18, ease: EASE_UI },
             }}
-            transition={{
-              type: "spring",
-              stiffness: 360,
-              damping: 28,
-              mass: 0.85,
-            }}
+            transition={MODAL_SPRING}
             className="relative flex w-full max-w-3xl flex-col overflow-hidden rounded-3xl border-2 border-border-subtle bg-surface-container-low shadow-2xl will-change-transform"
           >
-            <div className="relative aspect-[1200/630] max-h-[38vh] w-full shrink-0 overflow-hidden border-b border-border-subtle bg-surface-container sm:max-h-[42vh]">
+            <div className="relative aspect-1200/630 max-h-[38vh] w-full shrink-0 overflow-hidden border-b border-border-subtle bg-surface-container sm:max-h-[42vh]">
               <Image
                 src={project.image}
                 alt={project.imageAlt}

@@ -1,16 +1,8 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
-
-function subscribe() {
-  return () => {};
-}
-
-function getCurrentYear() {
-  return new Date().getFullYear();
-}
+import { useIsClient } from "@/hooks/useIsClient";
 
 export function CurrentYear({ buildYear }: { buildYear: number }) {
-  const year = useSyncExternalStore(subscribe, getCurrentYear, () => buildYear);
-  return <>{year}</>;
+  const isClient = useIsClient();
+  return <>{isClient ? new Date().getFullYear() : buildYear}</>;
 }

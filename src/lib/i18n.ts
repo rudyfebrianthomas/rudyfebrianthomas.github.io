@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { useIsClient } from "@/hooks/useIsClient";
 import {
   education,
   experience,
@@ -44,11 +45,7 @@ function getServerLocaleSnapshot(): Locale {
   return "en";
 }
 
-function subscribeHydrated() {
-  return () => {};
-}
-
-export function setStoredLocale(next: Locale) {
+function setStoredLocale(next: Locale) {
   try {
     localStorage.setItem(LOCALE_KEY, next);
   } catch {
@@ -63,11 +60,7 @@ export function setStoredLocale(next: Locale) {
  * pass so static-export HTML never causes a hydration mismatch.
  */
 export function useLocale(): readonly [Locale, (next: Locale) => void] {
-  const isClient = useSyncExternalStore(
-    subscribeHydrated,
-    () => true,
-    () => false,
-  );
+  const isClient = useIsClient();
   const stored = useSyncExternalStore(
     subscribeLocale,
     getLocaleSnapshot,
@@ -155,100 +148,74 @@ export type LocalizedPortfolioContent = {
   };
 };
 
-const ID_TECH_TRANSLATIONS: Record<
-  string,
-  Pick<TechItem, "badge" | "detail"> & { name?: string }
-> = {
+const ID_TECH_TRANSLATIONS: Record<string, Pick<TechItem, "detail">> = {
   HTML: {
-    badge: "Standar Web",
     detail: "Markup semantik aksesibel (WCAG/ARIA) dan struktur dokumen yang rapi.",
   },
   CSS: {
-    badge: "Styling & Layout",
     detail: "Tata letak Flexbox & Grid modern, CSS custom properties, dan desain responsif.",
   },
   JS: {
-    badge: "Bahasa Utama",
     detail: "ES6+ modern, pola asinkron, API browser, dan arsitektur DOM.",
   },
   TS: {
-    badge: "Bahasa Utama",
     detail: "Pengetikan statis ketat, interface & generics, serta kode produksi yang terawat.",
   },
   RE: {
-    badge: "Keahlian Utama · 6+ Tahun",
     detail: "Arsitektur komponen modular, custom hooks, dan alur UI ketersediaan tinggi.",
   },
   NX: {
-    badge: "Framework React",
     detail: "App Router, Server & Client Components, static export (SSG), dan SSR.",
   },
   RN: {
-    badge: "UI Mobile",
     detail: "Aplikasi mobile lintas platform dengan Expo Router dan navigasi native.",
   },
   VU: {
-    badge: "Portal Admin",
     detail: "Portal konfigurasi internal enterprise, formulir reaktif, dan dashboard admin.",
   },
   TW: {
-    badge: "Arsitektur UI",
     detail: "Styling utility-first, token tema gelap/terang, dan sistem komponen reusable.",
   },
   RX: {
-    badge: "Manajemen State",
     detail: "State global Redux Toolkit, async thunks, dan alur transaksi multi-langkah.",
   },
   ND: {
-    badge: "Runtime",
     detail: "Runtime JavaScript sisi server, perkakas CLI, dan integrasi API fullstack.",
   },
   EX: {
-    badge: "Framework Backend",
     detail: "Routing RESTful API, middleware, dan penanganan unggahan berkas.",
   },
   DZ: {
-    badge: "ORM Type-Safe",
     detail: "Skema SQL type-safe, migrasi, dan kueri terindeks untuk SQLite/PostgreSQL.",
   },
   SL: {
-    badge: "SQL Tertanam",
     detail: "Penyimpanan SQL ringan dengan kueri terindeks melalui libSQL.",
   },
   PG: {
-    badge: "Database Relasional",
     detail: "Perancangan skema relasional, kebijakan RLS, RPC, dan aplikasi berbasis Supabase.",
   },
   MY: {
-    badge: "Database Relasional",
     detail: "Pemodelan basis data relasional, normalisasi tabel, dan perancangan kueri SQL.",
   },
   MG: {
-    badge: "Database NoSQL",
     detail: "Koleksi dokumen NoSQL, skema fleksibel, dan persistensi API.",
   },
   FB: {
-    badge: "Platform Backend",
     detail: "Autentikasi, Firestore, hosting, dan perkakas aplikasi cloud.",
   },
   GT: {
-    badge: "Kontrol Versi",
     detail: "Alur feature-branch, riwayat commit rapi, rebasing, dan manajemen versi.",
   },
   GH: {
-    badge: "Kolaborasi & CI",
     detail: "Pull request, workflow CI/CD GitHub Actions, dan deployment GitHub Pages.",
   },
   VS: {
-    badge: "Editor Kode",
     detail: "Lingkungan editor utama dengan diagnostik TypeScript, linting, dan debugging.",
   },
   ZD: {
-    badge: "Editor Kode",
     detail: "Editor kode berakselerasi GPU untuk pengembangan TypeScript dan bantuan AI yang cepat.",
   },
   AGV: {
-    badge: "IDE Agentik",
     detail: "Lingkungan pengembangan agentik Google Antigravity untuk merancang, membangun, dan memverifikasi aplikasi.",
   },
 };

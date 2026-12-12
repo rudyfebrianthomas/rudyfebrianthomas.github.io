@@ -3,8 +3,10 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { Icon } from "@/components/ui/Icon";
+import { useActiveSection } from "@/hooks/useActiveSection";
 import { profile } from "@/lib/data";
 import { getPortfolioContent, useLocale } from "@/lib/i18n";
+import { EASE_UI, NAV_SPRING } from "@/lib/motion";
 import { LanguageToggle } from "./LanguageToggle";
 import { ThemeToggle } from "./ThemeToggle";
 
@@ -19,7 +21,7 @@ const SECTION_IDS = [
 
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [activeId, setActiveId] = useState<string>("profile");
+  const activeId = useActiveSection(SECTION_IDS);
   const [locale] = useLocale();
   const content = getPortfolioContent(locale);
 
@@ -31,30 +33,6 @@ export function Header() {
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [menuOpen]);
-
-  useEffect(() => {
-    const sections = SECTION_IDS.map((id) => document.getElementById(id)).filter(
-      (el): el is HTMLElement => el !== null,
-    );
-    if (sections.length === 0) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort(
-            (a, b) => a.boundingClientRect.top - b.boundingClientRect.top,
-          );
-        if (visible[0]?.target.id) {
-          setActiveId(visible[0].target.id);
-        }
-      },
-      { rootMargin: "-20% 0px -65% 0px" },
-    );
-
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
-  }, []);
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-border-subtle bg-surface/80 backdrop-blur-xl">
@@ -94,7 +72,7 @@ export function Header() {
                 {isActive && (
                   <motion.span
                     layoutId="active-nav-pill"
-                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                    transition={NAV_SPRING}
                     className="absolute inset-0 -z-10 rounded-lg bg-surface-container"
                   />
                 )}
@@ -141,7 +119,7 @@ export function Header() {
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
+            transition={{ duration: 0.2, ease: EASE_UI }}
             className="border-t border-border-subtle bg-surface/95 px-4 pt-3 pb-5 shadow-lg backdrop-blur-xl sm:px-6 lg:hidden"
           >
             <nav
