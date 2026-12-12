@@ -7,7 +7,7 @@ Personal portfolio and interactive resume for Frontend Web Developer Rudy Febria
 - **Edge-Aligned Sticky Header**: Full-width translucent top bar (`max-w-5xl`) with `IntersectionObserver` scroll-spy links, ghost language/theme toggles, resume download CTA, mobile navigation drawer (`Escape` key dismissal), and Lenis smooth anchor scrolling.
 - **Clean 2-Tile Monochrome Bento Hero**: Pairs an airy introduction tile (availability indicator, headline, roles, summary, CTAs, and inline social icon links) with an edge-to-edge location/timezone portrait tile.
 - **Experience & Education Bento**: Multi-tile career summary (`6+` tenure metric, period label, company, tags, and hairline-divided highlights) alongside an open-grid academic card.
-- **Grouped Tech Stack Bento Card**: Categorized rows (`Core Skills`, `Methodologies & Tools`, `Languages`) displaying matte rounded-square technology tiles and uppercase labels inside a single monochrome bento card.
+- **Grouped Tech Stack Bento Card**: Categorized rows (`Languages`, `Frameworks & Libraries`, `Tools & Environment`) displaying 24 matte rounded-square technology tiles with inline `simple-icons` and Lucide SVGs.
 - **Edge-to-Edge Projects Showcase**: Featured enterprise card and 2-column personal repository grid displaying `preview.webp` thumbnails, live domain indicators, full descriptions, borderless tech stack chips, source code links, and live site links.
 - **Bilingual & Themed UI**: Persistent English (`en`) and Indonesian (`id`) language toggle (`localStorage` key `locale`) and persistent dark/light monochrome theme toggle (`localStorage` key `theme`, defaulting to dark).
 - **Direct Contact & Mailto Form**: One-click email copy button with clipboard feedback, WhatsApp and direct email rows, and a `mailto:` contact form that opens a pre-filled draft in the visitor's email client.
@@ -19,7 +19,7 @@ Personal portfolio and interactive resume for Frontend Web Developer Rudy Febria
 | Framework | Next.js (`16.4.5`), React (`19.3.0`) | App Router static export (`output: "export"`) and UI rendering |
 | Language | TypeScript (`^5`) | Strict static typing across data models, i18n, and components |
 | Styling | Tailwind CSS v4 (`^4`), `@tailwindcss/postcss` | Utility classes and `:root` / `html.dark` monochrome bento tokens |
-| Icons | `lucide-react` (`^1.91.0`), `simple-icons` (`^16.40.0`) | Inline SVG UI icons, social brand marks, and local SVG tech logos |
+| Icons | `lucide-react` (`^1.91.0`), `simple-icons` (`^16.40.0`) | Inline SVG UI icons, social brand marks, and tech stack logos |
 | Motion & Scroll | `lenis` (`^1.3.27`), `tw-animate-css` (`^1.4.0`) | Smooth anchor scrolling and entrance transitions |
 | Fonts | `next/font/google` (`Geist`, `JetBrains Mono`) | Self-hosted sans and monospace typography |
 | Linting | ESLint (`^9`), `eslint-config-next` (`16.4.5`) | Static lint and Next.js rule checks |
@@ -67,8 +67,6 @@ npm run lint   # Run ESLint
 ├── public/
 │   ├── .nojekyll
 │   ├── preview.webp
-│   ├── icons/
-│   │   └── tech/            # SVG tech icons and credits manifest
 │   └── images/
 │       ├── avatar.webp
 │       └── projects/        # Enterprise project preview image
