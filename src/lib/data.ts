@@ -32,7 +32,7 @@ export const socialLinks: readonly SocialLink[] = [
   { href: profile.linkedin, icon: "linkedin", label: "LinkedIn", external: true },
   { href: profile.youtube, icon: "youtube", label: "YouTube", external: true },
   { href: profile.instagram, icon: "instagram", label: "Instagram", external: true },
-  { href: `mailto:${profile.email}`, icon: "mail", label: "Email", external: true },
+  { href: `mailto:${profile.email}`, icon: "mail", label: "Email" },
   { href: profile.whatsapp, icon: "whatsapp", label: "WhatsApp", external: true },
 ];
 
@@ -120,14 +120,14 @@ export const techFilters: readonly TechFilter[] = [
   { id: "tools", label: "Tools & Environment" },
 ];
 
-export type TechItem = {
+type TechItemBase = {
   abbr: string;
   name: string;
   detail: string;
   category: TechCategory;
 };
 
-export const techItems: readonly TechItem[] = [
+export const techItems = [
   {
     abbr: "HTML",
     name: "HTML",
@@ -289,9 +289,13 @@ export const techItems: readonly TechItem[] = [
       "Google Antigravity agentic development environment for planning, building, and verifying apps.",
     category: "tools",
   },
-];
+] as const satisfies readonly TechItemBase[];
 
-export type ProjectItem = {
+export type TechAbbr = (typeof techItems)[number]["abbr"];
+export type TechItem = Omit<TechItemBase, "abbr"> & { abbr: TechAbbr };
+
+type ProjectItemBase = {
+  id: string;
   name: string;
   image: string;
   imageAlt: string;
@@ -301,8 +305,9 @@ export type ProjectItem = {
   demoUrl?: string | null;
 };
 
-export const professionalProjects: readonly ProjectItem[] = [
+export const professionalProjects = [
   {
+    id: "octo-web",
     name: "CIMB Niaga — OCTO Web Internet Banking",
     image: "/images/projects/project-octo-web.webp",
     imageAlt:
@@ -310,7 +315,7 @@ export const professionalProjects: readonly ProjectItem[] = [
     description:
       "Enterprise retail internet banking portal serving CIMB Niaga customers across Indonesia. Engineered and maintained high-availability frontend modules using React.js, TypeScript, and Redux Toolkit—covering account dashboards, fund transfers, bill payments, investment flows, and multi-factor transaction verification.",
     stack: [
-      "React.js",
+      "React",
       "TypeScript",
       "Redux Toolkit",
       "Tailwind CSS",
@@ -319,10 +324,11 @@ export const professionalProjects: readonly ProjectItem[] = [
     repoUrl: null,
     demoUrl: "https://www.cimbocto.co.id/",
   },
-];
+] as const satisfies readonly ProjectItemBase[];
 
-export const personalProjects: readonly ProjectItem[] = [
+export const personalProjects = [
   {
+    id: "portfolio",
     name: "Rudy Febrian Thomas — Portfolio & Resume",
     image: "/preview.webp",
     imageAlt:
@@ -344,6 +350,7 @@ export const personalProjects: readonly ProjectItem[] = [
     demoUrl: "https://rudyfebrianthomas.github.io/",
   },
   {
+    id: "education-aid",
     name: "Education Aid — Student Financial Aid Triage",
     image: "https://education-aid.vercel.app/preview.webp",
     imageAlt:
@@ -365,6 +372,7 @@ export const personalProjects: readonly ProjectItem[] = [
     demoUrl: "https://education-aid.vercel.app/",
   },
   {
+    id: "tech-career-buddy",
     name: "Tech Career Buddy — AI IT Career Consultant",
     image: "https://final-project-maju-bareng-ai.vercel.app/preview.webp",
     imageAlt:
@@ -384,6 +392,7 @@ export const personalProjects: readonly ProjectItem[] = [
     demoUrl: "https://final-project-maju-bareng-ai.vercel.app/",
   },
   {
+    id: "illustrator-portfolio",
     name: "Febrian Thomas — Illustrator Portfolio",
     image: "https://febrianthomas.github.io/preview.webp",
     imageAlt: "Preview of Febrian Thomas's illustration portfolio website",
@@ -407,6 +416,7 @@ export const personalProjects: readonly ProjectItem[] = [
     demoUrl: "https://febrianthomas.github.io/",
   },
   {
+    id: "commission-kanban",
     name: "Febrian Thomas — Commission Kanban",
     image: "https://febrianthomas-kanban.vercel.app/preview.webp",
     imageAlt: "Landing hero of the Febrian Thomas Commission Kanban web app",
@@ -429,6 +439,7 @@ export const personalProjects: readonly ProjectItem[] = [
     demoUrl: "https://febrianthomas-kanban.vercel.app/",
   },
   {
+    id: "rft-compress",
     name: "RFT Compress — Image & Audio Compressor",
     image: "https://rft-compress.vercel.app/preview.webp",
     imageAlt:
@@ -450,5 +461,10 @@ export const personalProjects: readonly ProjectItem[] = [
     repoUrl: "https://github.com/rudyfebrianthomas/rft-compress",
     demoUrl: "https://rft-compress.vercel.app/",
   },
-];
+] as const satisfies readonly ProjectItemBase[];
+
+export type ProjectId =
+  | (typeof professionalProjects)[number]["id"]
+  | (typeof personalProjects)[number]["id"];
+export type ProjectItem = Omit<ProjectItemBase, "id"> & { id: ProjectId };
 

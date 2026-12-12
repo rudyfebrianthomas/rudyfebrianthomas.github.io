@@ -55,7 +55,7 @@ export function ProjectModal({
     <AnimatePresence>
       {project && (
         <motion.div
-          key={project.name}
+          key={project.id}
           data-lenis-prevent
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}

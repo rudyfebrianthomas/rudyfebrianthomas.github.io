@@ -14,7 +14,9 @@ import {
   type EducationItem,
   type ExperienceItem,
   type NavLink,
+  type ProjectId,
   type ProjectItem,
+  type TechAbbr,
   type TechFilter,
   type TechItem,
 } from "./data";
@@ -148,7 +150,7 @@ export type LocalizedPortfolioContent = {
   };
 };
 
-const ID_TECH_TRANSLATIONS: Record<string, Pick<TechItem, "detail">> = {
+const ID_TECH_TRANSLATIONS: Record<TechAbbr, Pick<TechItem, "detail">> = {
   HTML: {
     detail: "Markup semantik aksesibel (WCAG/ARIA) dan struktur dokumen yang rapi.",
   },
@@ -220,20 +222,20 @@ const ID_TECH_TRANSLATIONS: Record<string, Pick<TechItem, "detail">> = {
   },
 };
 
-const ID_PROJECT_DESCRIPTIONS: Record<string, string> = {
-  "CIMB Niaga — OCTO Web Internet Banking":
+const ID_PROJECT_DESCRIPTIONS: Record<ProjectId, string> = {
+  "octo-web":
     "Portal internet banking ritel enterprise bagi nasabah CIMB Niaga di seluruh Indonesia. Mengembangkan dan memelihara modul frontend ketersediaan tinggi dengan React.js, TypeScript, dan Redux Toolkit—mencakup ringkasan rekening, transfer dana, pembayaran tagihan, investasi, dan verifikasi transaksi multi-faktor.",
-  "Rudy Febrian Thomas — Portfolio & Resume":
+  portfolio:
     "Portofolio pribadi dan resume interaktif yang menampilkan pengalaman frontend, pendidikan, keahlian, dan proyek. Dilengkapi tata letak Bento monokrom, tampilan teknologi terkelompok, modal detail proyek, pergantian bahasa EN/ID, tema gelap dan terang, gulir halus Lenis, unduhan CV, serta formulir kontak.",
-  "Education Aid — Student Financial Aid Triage":
+  "education-aid":
     "Sistem pengajuan bantuan pendidikan full-stack dengan penilaian kelayakan otomatis, deteksi anomali dokumen SKTM, serta alur survei rumah dan keputusan akhir. Menggantikan penyaringan spreadsheet manual dengan validasi Zod, skor pra-survei 0–100, dan filter sisi server untuk 1.000+ data siswa.",
-  "Tech Career Buddy — AI IT Career Consultant":
+  "tech-career-buddy":
     "Chatbot konsultan karir IT multimodal berbasis Google Gemini. Membantu pengguna merancang peta jalan karir IT, pemrograman, wawancara teknis, portofolio, dan CV, serta mendukung unggahan gambar, PDF, dan audio hingga 20 MB dengan format balasan Markdown.",
-  "Febrian Thomas — Illustrator Portfolio":
+  "illustrator-portfolio":
     "Portofolio dan blog dwibahasa EN/ID untuk ilustrator dan animator 2D Febrian Thomas. Didukung Supabase untuk artikel, proyek, autentikasi, dan penyimpanan langsung tanpa build ulang, dilengkapi pencarian tag, editor Tiptap, optimasi WebP/GIF, tema, dan audio.",
-  "Febrian Thomas — Commission Kanban":
+  "commission-kanban":
     "Pelacak antrean komisi, portal permintaan, dan ruang kerja admin untuk febrianthomas. Dilengkapi papan kanban 6 tahap, slot penawaran USD/IDR dengan unggahan referensi WebP/GIF, Auth/RPC Supabase, pengelolaan papan massal, antarmuka EN/ID, dan kontrol audio.",
-  "RFT Compress — Image & Audio Compressor":
+  "rft-compress":
     "Kompresor gambar dan audio sisi klien yang berjalan lokal di memori browser dengan WebAssembly tanpa unggahan ke server. Mengonversi gambar raster ke WebP, mengoptimalkan GIF animasi, mengompresi audio ke MP3 beserta pratinjau putar, dan mengekspor batch sebagai ZIP.",
 };
 
@@ -307,10 +309,10 @@ export function getPortfolioContent(locale: Locale): LocalizedPortfolioContent {
           { id: "databases", label: "Database & ORM" },
           { id: "tools", label: "Alat & Lingkungan" },
         ],
-        items: techItems.map((item) => {
-          const translated = ID_TECH_TRANSLATIONS[item.abbr];
-          return translated ? { ...item, ...translated } : item;
-        }),
+        items: techItems.map((item) => ({
+          ...item,
+          ...ID_TECH_TRANSLATIONS[item.abbr],
+        })),
       },
       projectsSection: {
         heading: "Proyek",
@@ -327,13 +329,11 @@ export function getPortfolioContent(locale: Locale): LocalizedPortfolioContent {
         viewDetailsPrefix: "Lihat detail",
         professional: professionalProjects.map((project) => ({
           ...project,
-          description:
-            ID_PROJECT_DESCRIPTIONS[project.name] ?? project.description,
+          description: ID_PROJECT_DESCRIPTIONS[project.id],
         })),
         personal: personalProjects.map((project) => ({
           ...project,
-          description:
-            ID_PROJECT_DESCRIPTIONS[project.name] ?? project.description,
+          description: ID_PROJECT_DESCRIPTIONS[project.id],
         })),
       },
       contactSection: {

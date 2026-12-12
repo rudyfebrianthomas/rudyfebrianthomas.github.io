@@ -41,7 +41,7 @@ function ProjectGroup({
       <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {items.map((project, index) => (
           <motion.li
-            key={project.name}
+            key={project.id}
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "0px 0px -40px 0px" }}

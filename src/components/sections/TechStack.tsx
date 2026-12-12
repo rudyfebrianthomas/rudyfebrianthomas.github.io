@@ -27,7 +27,7 @@ import { BentoCard } from "@/components/ui/BentoCard";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import type { TechCategory } from "@/lib/data";
+import type { TechAbbr, TechCategory } from "@/lib/data";
 import { getPortfolioContent, useLocale } from "@/lib/i18n";
 
 const VSCODE_PATH =
@@ -38,7 +38,7 @@ type TechIconEntry = {
   colorClass: string;
 };
 
-const TECH_ICON_MAP: Record<string, TechIconEntry> = {
+const TECH_ICON_MAP: Record<TechAbbr, TechIconEntry> = {
   HTML: { path: siHtml5.path, colorClass: "text-[#E34F26]" },
   CSS: {
     path: siCss.path,
@@ -151,20 +151,13 @@ export function TechStack() {
                         aria-hidden="true"
                         className="flex size-14 items-center justify-center rounded-2xl bg-surface-container transition-[transform,background-color] duration-150 group-hover:-translate-y-0.5 group-hover:bg-surface-container-high sm:size-16"
                       >
-                        {entry ? (
-                          <svg
-                            viewBox="0 0 24 24"
-                            fill="currentColor"
-                            className={`size-7 sm:size-8 ${entry.colorClass}`}
-                          >
-                            <path d={entry.path} />
-                          </svg>
-                        ) : (
-                          <Icon
-                            name="code"
-                            className="size-6 text-on-surface sm:size-7"
-                          />
-                        )}
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="currentColor"
+                          className={`size-7 sm:size-8 ${entry.colorClass}`}
+                        >
+                          <path d={entry.path} />
+                        </svg>
                       </div>
                       <span className="text-center font-mono text-[11px] leading-tight tracking-wide uppercase text-on-surface-variant transition-colors duration-150 group-hover:text-on-surface">
                         {item.name}
