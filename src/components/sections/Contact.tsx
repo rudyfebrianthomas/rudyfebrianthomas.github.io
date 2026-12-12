@@ -10,52 +10,38 @@ import { externalLinkProps } from "@/lib/url";
 import { ContactForm } from "./ContactForm";
 import { CopyEmailButton } from "./CopyEmailButton";
 
-const rowClass =
-  "flex min-w-0 flex-1 items-center justify-between py-3.5 first:pt-0 last:pb-0";
-const linkRowClass = `${rowClass} group text-left transition-colors duration-150`;
+const tileClass =
+  "flex min-w-0 items-center justify-between gap-3 rounded-2xl bg-surface-container/65 px-3.5 py-3 transition-colors duration-150";
 
-function ContactInfoRow({
+function InfoIconBadge({ icon }: { icon: IconName }) {
+  return (
+    <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-surface-container-lowest/90 text-on-surface-variant shadow-xs transition-colors group-hover:text-on-surface">
+      <Icon name={icon} className="size-4" />
+    </span>
+  );
+}
+
+function ContactRowBody({
   icon,
   title,
   subtitle,
-  href,
-  external,
 }: {
   icon: IconName;
   title: string;
   subtitle: string;
-  href?: string;
-  external?: boolean;
 }) {
-  const content = (
-    <>
-      <span className="flex min-w-0 items-center gap-3">
-        <Icon
-          name={icon}
-          className="size-4.5 text-on-surface-variant transition-colors group-hover:text-on-surface"
-        />
-        <span className="flex min-w-0 flex-col font-mono text-label-sm">
-          <span className="truncate font-medium text-on-surface">{title}</span>
-          <span className="truncate text-on-surface-variant">{subtitle}</span>
+  return (
+    <span className="flex min-w-0 items-center gap-3">
+      <InfoIconBadge icon={icon} />
+      <span className="flex min-w-0 flex-col gap-0.5">
+        <span className="truncate text-body-sm font-medium text-on-surface">
+          {title}
+        </span>
+        <span className="truncate font-mono text-label-sm text-on-surface-variant">
+          {subtitle}
         </span>
       </span>
-      {href && (
-        <Icon
-          name="external-link"
-          className="ml-2 size-4 text-on-surface-variant transition-colors group-hover:text-on-surface"
-        />
-      )}
-    </>
-  );
-
-  if (!href) {
-    return <div className={rowClass}>{content}</div>;
-  }
-
-  return (
-    <a href={href} {...externalLinkProps(external)} className={linkRowClass}>
-      {content}
-    </a>
+    </span>
   );
 }
 
@@ -68,8 +54,8 @@ export function Contact() {
       <SectionHeading>{contactSection.heading}</SectionHeading>
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
         <BentoCard className="flex flex-col justify-between gap-6 rounded-3xl p-7 lg:col-span-5">
-          <div className="flex flex-col gap-2">
-            <h3 className="text-headline-sm text-on-surface">
+          <div className="flex flex-col gap-2.5">
+            <h3 className="text-headline-md text-on-surface">
               {contactSection.directTitle}
             </h3>
             <p className="text-body-sm leading-relaxed text-on-surface-variant">
@@ -77,28 +63,44 @@ export function Contact() {
             </p>
           </div>
 
-          <div className="flex flex-col divide-y divide-border-subtle">
-            <div className="flex items-center gap-2 py-3.5 first:pt-0">
-              <ContactInfoRow
-                icon="mail"
-                title={profile.email}
-                subtitle={contactSection.emailSubtitle}
+          <div className="flex flex-col gap-2.5">
+            <div className={`${tileClass} hover:bg-surface-container`}>
+              <a
                 href={`mailto:${profile.email}`}
-              />
+                className="group flex min-w-0 flex-1 items-center"
+              >
+                <ContactRowBody
+                  icon="mail"
+                  title={profile.email}
+                  subtitle={contactSection.emailSubtitle}
+                />
+              </a>
               <CopyEmailButton email={profile.email} />
             </div>
-            <ContactInfoRow
-              icon="whatsapp"
-              title={profile.phone}
-              subtitle={contactSection.phoneSubtitle}
+
+            <a
               href={profile.whatsapp}
-              external
-            />
-            <ContactInfoRow
-              icon="map-pin"
-              title={profile.location}
-              subtitle={contactSection.timezone}
-            />
+              {...externalLinkProps(true)}
+              className={`${tileClass} group hover:bg-surface-container`}
+            >
+              <ContactRowBody
+                icon="whatsapp"
+                title={profile.phone}
+                subtitle={contactSection.phoneSubtitle}
+              />
+              <Icon
+                name="arrow-up-right"
+                className="size-4 shrink-0 text-on-surface-variant transition-[transform,color] duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-on-surface"
+              />
+            </a>
+
+            <div className={tileClass}>
+              <ContactRowBody
+                icon="map-pin"
+                title={profile.location}
+                subtitle={contactSection.timezone}
+              />
+            </div>
           </div>
         </BentoCard>
 

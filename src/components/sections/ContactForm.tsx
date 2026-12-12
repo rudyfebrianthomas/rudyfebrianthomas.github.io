@@ -6,7 +6,7 @@ import { profile } from "@/lib/data";
 import { getPortfolioContent, useLocale } from "@/lib/i18n";
 
 const fieldClass =
-  "min-w-0 rounded-xl border-2 border-border-subtle bg-surface-container/80 px-3.5 py-2.5 text-base text-on-surface transition-colors duration-150 placeholder:text-on-surface-variant/75 focus-visible:border-border-strong focus-visible:bg-surface-container-lowest focus-visible:ring-2 focus-visible:ring-border-strong/30 focus-visible:outline-hidden md:text-body-sm";
+  "min-w-0 rounded-xl border border-transparent bg-surface-container/75 px-3.5 py-2.5 text-base text-on-surface transition-[background-color,border-color,box-shadow] duration-150 placeholder:text-on-surface-variant/65 hover:bg-surface-container focus-visible:border-border-strong focus-visible:bg-surface-container-lowest focus-visible:ring-2 focus-visible:ring-border-strong/20 focus-visible:outline-hidden md:text-body-sm";
 
 function FormField({
   id,
@@ -21,7 +21,7 @@ function FormField({
     <div className="flex flex-col gap-1.5">
       <label
         htmlFor={id}
-        className="font-mono text-label-sm font-medium text-on-surface"
+        className="text-label-md font-medium text-on-surface"
       >
         {label}
       </label>
@@ -104,7 +104,7 @@ export function ContactForm() {
       {sent && (
         <p
           role="status"
-          className="flex items-start gap-2 rounded-xl bg-surface-container p-3 font-mono text-label-sm text-on-surface"
+          className="flex items-start gap-2 rounded-xl bg-surface-container/80 p-3 text-label-md text-on-surface"
         >
           <Icon
             name="check-double"
@@ -113,15 +113,15 @@ export function ContactForm() {
           <span>{form.sentBanner}</span>
         </p>
       )}
-      <div className="flex flex-col gap-2 pt-1">
+      <div className="flex flex-col gap-3 pt-1 sm:flex-row-reverse sm:items-center sm:justify-between">
         <button
           type="submit"
-          className="inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-full bg-primary px-5 py-2.5 text-body-sm font-semibold text-primary-foreground transition-[transform,opacity] duration-150 hover:opacity-90 active:scale-[0.985]"
+          className="inline-flex min-h-10 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full bg-primary px-6 py-2 text-body-sm font-semibold text-primary-foreground transition-[transform,opacity] duration-150 hover:opacity-90 active:scale-[0.985]"
         >
-          <Icon name="send" className="size-4.5" />
+          <Icon name="send" className="size-4" />
           <span>{form.submitButton}</span>
         </button>
-        <p className="text-center font-mono text-label-sm text-on-surface-variant">
+        <p className="text-center text-label-sm text-on-surface-variant sm:text-left">
           {form.helperNote}
         </p>
       </div>

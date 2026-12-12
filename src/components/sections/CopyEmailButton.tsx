@@ -33,7 +33,7 @@ export function CopyEmailButton({ email }: { email: string }) {
         copied ? contactSection.copiedEmail : contactSection.copyEmail
       }
       title={copied ? contactSection.copiedEmail : contactSection.copyEmail}
-      className="flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-lg text-on-surface-variant transition-colors duration-150 hover:bg-surface-container hover:text-on-surface active:scale-[0.95]"
+      className="flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-xl text-on-surface-variant transition-colors duration-150 hover:bg-surface-container-high hover:text-on-surface active:scale-[0.95]"
     >
       <Icon
         name={copied ? "check" : "copy"}
