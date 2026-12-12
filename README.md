@@ -8,7 +8,7 @@ Personal portfolio and interactive resume for Frontend Web Developer Rudy Febria
 - **Clean 2-Tile Monochrome Bento Hero**: Pairs an airy introduction tile (availability indicator, headline, roles, summary, CTAs, and inline social icon links) with an edge-to-edge location/timezone portrait tile.
 - **Experience & Education Bento**: Multi-tile career summary (`6+` tenure metric, period label, company, tags, and hairline-divided highlights) alongside an open-grid academic card.
 - **Grouped Tech Stack Bento Card**: Categorized rows (`Languages`, `Frameworks & Libraries`, `Databases & ORM`, `Tools & Collaboration`) displaying 24 matte rounded-square technology tiles with inline `simple-icons` and Lucide SVGs.
-- **Edge-to-Edge Projects Showcase**: Featured enterprise card and 2-column personal repository grid displaying `preview.webp` thumbnails, live domain indicators, full descriptions, borderless tech stack chips, source code links, and live site links.
+- **Clean Projects Showcase & Detail Modal**: Featured enterprise card and 3-column personal repository grid displaying `preview.webp` thumbnails, domain indicators, and compact tech stack chips; clicking any card opens a modal (`Escape` or backdrop dismissal) with the full description, complete stack, source code link, and live site link.
 - **Bilingual & Themed UI**: Persistent English (`en`) and Indonesian (`id`) language toggle (`localStorage` key `locale`) and persistent dark/light monochrome theme toggle (`localStorage` key `theme`, defaulting to dark).
 - **Direct Contact & Mailto Form**: One-click email copy button with clipboard feedback, WhatsApp and direct email rows, and a `mailto:` contact form that opens a pre-filled draft in the visitor's email client.
 
@@ -50,7 +50,7 @@ npm run lint   # Run ESLint
 
 - Configured in `next.config.ts` with `output: "export"`, `trailingSlash: true`, and `images: { unoptimized: true }`, outputting static HTML and assets to `out/` alongside `public/.nojekyll`.
 - `.github/workflows/deploy-pages.yml` runs on manual `workflow_dispatch`, executing `npm ci`, `npm run build`, and deploying `out/` to the `github-pages` environment.
-- Content and links live in `src/lib/data.ts`, EN/ID copy in `src/lib/i18n.ts`, theme tokens and bento surface effects in `src/app/globals.css`, and metadata/fonts in `src/app/layout.tsx`.
+- Content and links live in `src/lib/data.ts`, EN/ID copy in `src/lib/i18n.ts`, theme tokens in `src/app/globals.css`, and metadata/fonts in `src/app/layout.tsx`.
 
 ## Project Structure
 
@@ -78,7 +78,7 @@ npm run lint   # Run ESLint
     │   └── page.tsx
     ├── components/
     │   ├── layout/          # AmbientBackground, CurrentYear, Footer, Header, LanguageToggle, SmoothScroll, ThemeToggle
-    │   ├── sections/        # Contact, ContactForm, CopyEmailButton, Education, Experience, Profile, ProjectCard, Projects, TechStack
+    │   ├── sections/        # Contact, ContactForm, CopyEmailButton, Education, Experience, Profile, ProjectCard, ProjectModal, Projects, TechStack
     │   └── ui/              # BentoCard, Icon, PeriodBadge, Section, SectionHeading, Tag
     └── lib/
         ├── data.ts          # Portfolio content, projects, and TypeScript types
