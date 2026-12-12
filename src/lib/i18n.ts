@@ -338,9 +338,10 @@ export function getPortfolioContent(locale: Locale): LocalizedPortfolioContent {
       techStackSection: {
         heading: "Teknologi & Keahlian",
         filters: [
-          { id: "languages", label: "Bahasa" },
+          { id: "languages", label: "Bahasa Pemrograman" },
           { id: "frameworks", label: "Framework & Library" },
-          { id: "tools", label: "Alat & Lingkungan" },
+          { id: "databases", label: "Database & ORM" },
+          { id: "tools", label: "Alat & Kolaborasi" },
         ],
         items: techItems.map((item) => {
           const translated = ID_TECH_TRANSLATIONS[item.abbr];

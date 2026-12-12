@@ -106,7 +106,7 @@ export const education: EducationItem = {
   ],
 };
 
-export type TechCategory = "languages" | "frameworks" | "tools";
+export type TechCategory = "languages" | "frameworks" | "databases" | "tools";
 
 export type TechFilter = {
   id: TechCategory;
@@ -116,7 +116,8 @@ export type TechFilter = {
 export const techFilters: readonly TechFilter[] = [
   { id: "languages", label: "Languages" },
   { id: "frameworks", label: "Frameworks & Libraries" },
-  { id: "tools", label: "Tools & Environment" },
+  { id: "databases", label: "Databases & ORM" },
+  { id: "tools", label: "Tools & Collaboration" },
 ];
 
 export type TechItem = {
@@ -166,7 +167,7 @@ export const techItems: readonly TechItem[] = [
     detail:
       "Indonesian (Native) and English (Intermediate) for engineering collaboration and docs.",
     badge: "Spoken · ID & EN",
-    category: "languages",
+    category: "tools",
   },
   {
     abbr: "RE",
@@ -238,7 +239,7 @@ export const techItems: readonly TechItem[] = [
     detail:
       "Type-safe SQL schemas, migrations, and indexed queries with SQLite/PostgreSQL.",
     badge: "Type-Safe ORM",
-    category: "frameworks",
+    category: "databases",
   },
   {
     abbr: "SL",
@@ -246,7 +247,7 @@ export const techItems: readonly TechItem[] = [
     detail:
       "Lightweight embedded SQL persistence with indexed queries via libSQL.",
     badge: "Embedded SQL",
-    category: "tools",
+    category: "databases",
   },
   {
     abbr: "PG",
@@ -254,7 +255,7 @@ export const techItems: readonly TechItem[] = [
     detail:
       "Relational schema design, RLS policies, RPCs, and Supabase-backed apps.",
     badge: "Relational DB",
-    category: "tools",
+    category: "databases",
   },
   {
     abbr: "MY",
@@ -262,7 +263,7 @@ export const techItems: readonly TechItem[] = [
     detail:
       "Relational database modeling, normalized tables, and SQL query design.",
     badge: "Relational DB",
-    category: "tools",
+    category: "databases",
   },
   {
     abbr: "MG",
@@ -270,7 +271,7 @@ export const techItems: readonly TechItem[] = [
     detail:
       "Document-oriented NoSQL collections, flexible schemas, and API persistence.",
     badge: "NoSQL DB",
-    category: "tools",
+    category: "databases",
   },
   {
     abbr: "FB",
@@ -278,7 +279,7 @@ export const techItems: readonly TechItem[] = [
     detail:
       "Authentication, Firestore data, hosting, and cloud app tooling.",
     badge: "Backend Platform",
-    category: "tools",
+    category: "databases",
   },
   {
     abbr: "GT",

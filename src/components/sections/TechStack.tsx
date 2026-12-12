@@ -98,6 +98,7 @@ const TECH_ICON_MAP: Record<string, TechIconEntry> = {
 const CATEGORY_ORDER: readonly { id: TechCategory; icon: IconName }[] = [
   { id: "languages", icon: "code" },
   { id: "frameworks", icon: "wrench" },
+  { id: "databases", icon: "database" },
   { id: "tools", icon: "terminal" },
 ];
 
