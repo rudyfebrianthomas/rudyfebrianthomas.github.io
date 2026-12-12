@@ -1,5 +1,6 @@
 "use client";
 
+import { motion } from "motion/react";
 import { useState } from "react";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -37,14 +38,25 @@ function ProjectGroup({
       </div>
 
       <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {items.map((project) => (
-          <li key={project.name} className="flex">
+        {items.map((project, index) => (
+          <motion.li
+            key={project.name}
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "0px 0px -40px 0px" }}
+            transition={{
+              duration: 0.4,
+              delay: Math.min(index * 0.045, 0.2),
+              ease: [0.23, 1, 0.32, 1],
+            }}
+            className="flex"
+          >
             <ProjectCard
               project={project}
               openLabel={`${labels.viewDetailsPrefix} ${project.name}`}
               onSelect={() => onSelectProject(project)}
             />
-          </li>
+          </motion.li>
         ))}
       </ul>
     </div>
@@ -83,17 +95,21 @@ export function Projects() {
         />
       </div>
 
-      {selectedProject && (
-        <ProjectModal
-          project={selectedProject}
-          repoLabel={`${selectedProject.name} ${projectsSection.repoLabelSuffix}`}
-          visitLabel={buildVisitLabel(selectedProject.name)}
-          codeLabel={projectsSection.codeLabel}
-          liveLabel={projectsSection.liveLabel}
-          closeLabel={projectsSection.closeDetailsLabel}
-          onClose={() => setSelectedProject(null)}
-        />
-      )}
+      <ProjectModal
+        project={selectedProject}
+        repoLabel={
+          selectedProject
+            ? `${selectedProject.name} ${projectsSection.repoLabelSuffix}`
+            : ""
+        }
+        visitLabel={
+          selectedProject ? buildVisitLabel(selectedProject.name) : ""
+        }
+        codeLabel={projectsSection.codeLabel}
+        liveLabel={projectsSection.liveLabel}
+        closeLabel={projectsSection.closeDetailsLabel}
+        onClose={() => setSelectedProject(null)}
+      />
     </Section>
   );
 }

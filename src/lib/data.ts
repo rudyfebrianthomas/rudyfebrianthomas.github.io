@@ -361,7 +361,7 @@ export const personalProjects: readonly ProjectItem[] = [
       "Lucide React",
       "Simple Icons",
       "Lenis",
-      "tw-animate-css",
+      "Motion",
       "GitHub Pages",
     ],
     repoUrl: "https://github.com/rudyfebrianthomas/rudyfebrianthomas.github.io",

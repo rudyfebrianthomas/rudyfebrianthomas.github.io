@@ -20,7 +20,7 @@ Personal portfolio and interactive resume for Frontend Web Developer Rudy Febria
 | Language | TypeScript (`^5`) | Strict static typing across data models, i18n, and components |
 | Styling | Tailwind CSS v4 (`^4`), `@tailwindcss/postcss` | Utility classes and `:root` / `html.dark` monochrome bento tokens |
 | Icons | `lucide-react` (`^1.91.0`), `simple-icons` (`^16.40.0`) | Inline SVG UI icons, social brand marks, and tech stack logos |
-| Motion & Scroll | `lenis` (`^1.3.27`), `tw-animate-css` (`^1.4.0`) | Smooth anchor scrolling and entrance transitions |
+| Motion & Scroll | `lenis` (`^1.3.27`), `motion` (`^15.0.2`) | Smooth anchor scrolling, scroll reveals, modal transitions, and nav indicator |
 | Fonts | `next/font/google` (`Geist`, `JetBrains Mono`) | Self-hosted sans and monospace typography |
 | Linting | ESLint (`^9`), `eslint-config-next` (`16.4.5`) | Static lint and Next.js rule checks |
 
@@ -77,7 +77,7 @@ npm run lint   # Run ESLint
     │   ├── layout.tsx
     │   └── page.tsx
     ├── components/
-    │   ├── layout/          # AmbientBackground, CurrentYear, Footer, Header, LanguageToggle, SmoothScroll, ThemeToggle
+    │   ├── layout/          # AmbientBackground, CurrentYear, Footer, Header, LanguageToggle, MotionProvider, SmoothScroll, ThemeToggle
     │   ├── sections/        # Contact, ContactForm, CopyEmailButton, Education, Experience, Profile, ProjectCard, ProjectModal, Projects, TechStack
     │   └── ui/              # BentoCard, Icon, PeriodBadge, Section, SectionHeading, Tag
     └── lib/

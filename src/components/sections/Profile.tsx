@@ -14,10 +14,7 @@ export function Profile() {
   const { profileSection, contactSection } = content;
 
   return (
-    <Section
-      id="profile"
-      className="pt-2 motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-bottom-2 motion-safe:duration-500 motion-safe:fill-mode-both"
-    >
+    <Section id="profile" immediate className="pt-2">
       <div className="grid w-full grid-cols-1 gap-4 lg:grid-cols-12">
         <BentoCard className="flex flex-col justify-between gap-8 rounded-3xl p-7 sm:p-10 lg:col-span-8">
           <div className="flex flex-col items-start gap-4">
