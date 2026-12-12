@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import type { ProjectItem } from "@/lib/data";
@@ -9,6 +10,7 @@ import {
   useLocale,
 } from "@/lib/i18n";
 import { ProjectCard } from "./ProjectCard";
+import { ProjectModal } from "./ProjectModal";
 
 function ProjectGroup({
   title,
@@ -16,18 +18,15 @@ function ProjectGroup({
   items,
   featuredSingle = false,
   labels,
+  onSelectProject,
 }: {
   title: string;
   subtitle: string;
   items: readonly ProjectItem[];
   featuredSingle?: boolean;
   labels: LocalizedPortfolioContent["projectsSection"];
+  onSelectProject: (project: ProjectItem) => void;
 }) {
-  const buildVisitLabel = (name: string) =>
-    labels.visitSuffix
-      ? `${labels.visitPrefix} ${name} ${labels.visitSuffix}`
-      : `${labels.visitPrefix} ${name}`;
-
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -43,21 +42,17 @@ function ProjectGroup({
         <ProjectCard
           project={items[0]}
           featured
-          repoLabel={`${items[0].name} ${labels.repoLabelSuffix}`}
-          visitLabel={buildVisitLabel(items[0].name)}
-          codeLabel={labels.codeLabel}
-          liveLabel={labels.liveLabel}
+          openLabel={`${labels.viewDetailsPrefix} ${items[0].name}`}
+          onSelect={() => onSelectProject(items[0])}
         />
       ) : (
-        <ul className="grid grid-cols-1 gap-4 md:grid-cols-2">
+        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {items.map((project) => (
             <li key={project.name} className="flex">
               <ProjectCard
                 project={project}
-                repoLabel={`${project.name} ${labels.repoLabelSuffix}`}
-                visitLabel={buildVisitLabel(project.name)}
-                codeLabel={labels.codeLabel}
-                liveLabel={labels.liveLabel}
+                openLabel={`${labels.viewDetailsPrefix} ${project.name}`}
+                onSelect={() => onSelectProject(project)}
               />
             </li>
           ))}
@@ -68,8 +63,16 @@ function ProjectGroup({
 }
 
 export function Projects() {
+  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(
+    null,
+  );
   const [locale] = useLocale();
   const { projectsSection } = getPortfolioContent(locale);
+
+  const buildVisitLabel = (name: string) =>
+    projectsSection.visitSuffix
+      ? `${projectsSection.visitPrefix} ${name} ${projectsSection.visitSuffix}`
+      : `${projectsSection.visitPrefix} ${name}`;
 
   return (
     <Section id="projects" className="gap-6">
@@ -81,14 +84,28 @@ export function Projects() {
           items={projectsSection.professional}
           featuredSingle
           labels={projectsSection}
+          onSelectProject={setSelectedProject}
         />
         <ProjectGroup
           title={projectsSection.personalTitle}
           subtitle={projectsSection.personalSubtitle}
           items={projectsSection.personal}
           labels={projectsSection}
+          onSelectProject={setSelectedProject}
         />
       </div>
+
+      {selectedProject && (
+        <ProjectModal
+          project={selectedProject}
+          repoLabel={`${selectedProject.name} ${projectsSection.repoLabelSuffix}`}
+          visitLabel={buildVisitLabel(selectedProject.name)}
+          codeLabel={projectsSection.codeLabel}
+          liveLabel={projectsSection.liveLabel}
+          closeLabel={projectsSection.closeDetailsLabel}
+          onClose={() => setSelectedProject(null)}
+        />
+      )}
     </Section>
   );
 }
