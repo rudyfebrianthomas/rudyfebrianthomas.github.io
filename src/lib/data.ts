@@ -258,7 +258,7 @@ export const professionalProjects: readonly ProjectItem[] = [
 export const personalProjects: readonly ProjectItem[] = [
   {
     name: "Rudy Febrian Thomas — Portfolio & Resume",
-    image: "/images/projects/project-profile.webp",
+    image: "/preview.webp",
     imageAlt:
       "Rudy Febrian Thomas's frontend developer portfolio and interactive resume",
     description:
@@ -276,8 +276,28 @@ export const personalProjects: readonly ProjectItem[] = [
     demoUrl: "https://rudyfebrianthomas.github.io/",
   },
   {
+    name: "Education Aid — Student Financial Aid Triage",
+    image: "https://education-aid.vercel.app/preview.webp",
+    imageAlt:
+      "Education Aid student financial aid intake and assessment dashboard preview",
+    description:
+      "Full-stack student financial aid intake, automated eligibility scoring, document anomaly detection, and home-survey review workflow. Replaces manual spreadsheet screening with Zod validation, ranked 0–100 pre-survey scoring, and server-side filtering across 1,000+ student records.",
+    stack: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS v4",
+      "Zod",
+      "Drizzle ORM",
+      "SQLite",
+      "Vitest",
+    ],
+    repoUrl: "https://github.com/rudyfebrianthomas/education-aid",
+    demoUrl: "https://education-aid.vercel.app/",
+  },
+  {
     name: "Tech Career Buddy — AI IT Career Consultant",
-    image: "/images/projects/project-tech-buddy.webp",
+    image: "https://final-project-maju-bareng-ai.vercel.app/preview.webp",
     imageAlt:
       "Tech Career Buddy chat interface with a conversation about IT careers",
     description:
@@ -296,7 +316,7 @@ export const personalProjects: readonly ProjectItem[] = [
   },
   {
     name: "Febrian Thomas — Illustrator Portfolio",
-    image: "/images/projects/project-ft.webp",
+    image: "https://febrianthomas.github.io/preview.webp",
     imageAlt: "Preview of Febrian Thomas's illustration portfolio website",
     description:
       "Bilingual EN/ID portfolio and blog for illustrator and 2D animator Febrian Thomas. Backed by Supabase for live posts, projects, auth, and storage without rebuilds, featuring tag search, a Tiptap rich-text editor, WebP/GIF media optimization, themes, and audio.",
@@ -317,7 +337,7 @@ export const personalProjects: readonly ProjectItem[] = [
   },
   {
     name: "Febrian Thomas — Commission Kanban",
-    image: "/images/projects/project-ft-kanban.webp",
+    image: "https://febrianthomas-kanban.vercel.app/preview.webp",
     imageAlt: "Landing hero of the Febrian Thomas Commission Kanban web app",
     description:
       "Commission queue tracker, request intake portal, and owner admin workspace for febrianthomas. Features a 6-stage kanban board, USD/IDR offer slots with WebP/GIF reference uploads, Supabase Auth/RPCs, bulk board management, EN/ID UI, and audio controls.",
@@ -336,7 +356,7 @@ export const personalProjects: readonly ProjectItem[] = [
   },
   {
     name: "RFT Compress — Image & Audio Compressor",
-    image: "/images/projects/project-compress.webp",
+    image: "https://rft-compress.vercel.app/preview.webp",
     imageAlt:
       "Home page of RFT Compress showing Image and Sound compression cards",
     description:

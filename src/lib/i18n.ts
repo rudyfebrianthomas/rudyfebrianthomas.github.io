@@ -227,14 +227,22 @@ const ID_TECH_TRANSLATIONS: Record<
   },
 };
 
-const ID_PROJECT_DESCRIPTIONS: readonly string[] = [
-  "Portal internet banking ritel enterprise bagi nasabah CIMB Niaga di seluruh Indonesia. Mengembangkan dan memelihara modul frontend ketersediaan tinggi dengan React.js, TypeScript, dan Redux Toolkit—mencakup ringkasan rekening, transfer dana, pembayaran tagihan, investasi, dan verifikasi transaksi multi-faktor.",
-  "Portofolio pribadi dan resume interaktif yang menampilkan pengalaman frontend, pendidikan, keahlian, dan proyek. Dilengkapi karusel teknologi dengan filter, pergantian bahasa EN/ID, tema gelap dan terang, gulir halus Lenis, unduhan CV, serta formulir kontak.",
-  "Chatbot konsultan karir IT multimodal berbasis Google Gemini. Membantu pengguna merancang peta jalan karir IT, pemrograman, wawancara teknis, portofolio, dan CV, serta mendukung unggahan gambar, PDF, dan audio hingga 20 MB dengan format balasan Markdown.",
-  "Portofolio dan blog dwibahasa EN/ID untuk ilustrator dan animator 2D Febrian Thomas. Didukung Supabase untuk artikel, proyek, autentikasi, dan penyimpanan langsung tanpa build ulang, dilengkapi pencarian tag, editor Tiptap, optimasi WebP/GIF, tema, dan audio.",
-  "Pelacak antrean komisi, portal permintaan, dan ruang kerja admin untuk febrianthomas. Dilengkapi papan kanban 6 tahap, slot penawaran USD/IDR dengan unggahan referensi WebP/GIF, Auth/RPC Supabase, pengelolaan papan massal, antarmuka EN/ID, dan kontrol audio.",
-  "Kompresor gambar dan audio sisi klien yang berjalan lokal di memori browser dengan WebAssembly tanpa unggahan ke server. Mengonversi gambar raster ke WebP, mengoptimalkan GIF animasi, mengompresi audio ke MP3 beserta pratinjau putar, dan mengekspor batch sebagai ZIP.",
-];
+const ID_PROJECT_DESCRIPTIONS: Record<string, string> = {
+  "CIMB Niaga — OCTO Web Internet Banking":
+    "Portal internet banking ritel enterprise bagi nasabah CIMB Niaga di seluruh Indonesia. Mengembangkan dan memelihara modul frontend ketersediaan tinggi dengan React.js, TypeScript, dan Redux Toolkit—mencakup ringkasan rekening, transfer dana, pembayaran tagihan, investasi, dan verifikasi transaksi multi-faktor.",
+  "Rudy Febrian Thomas — Portfolio & Resume":
+    "Portofolio pribadi dan resume interaktif yang menampilkan pengalaman frontend, pendidikan, keahlian, dan proyek. Dilengkapi karusel teknologi dengan filter, pergantian bahasa EN/ID, tema gelap dan terang, gulir halus Lenis, unduhan CV, serta formulir kontak.",
+  "Education Aid — Student Financial Aid Triage":
+    "Sistem pengajuan bantuan pendidikan full-stack dengan penilaian kelayakan otomatis, deteksi anomali dokumen SKTM, serta alur survei rumah dan keputusan akhir. Menggantikan penyaringan spreadsheet manual dengan validasi Zod, skor pra-survei 0–100, dan filter sisi server untuk 1.000+ data siswa.",
+  "Tech Career Buddy — AI IT Career Consultant":
+    "Chatbot konsultan karir IT multimodal berbasis Google Gemini. Membantu pengguna merancang peta jalan karir IT, pemrograman, wawancara teknis, portofolio, dan CV, serta mendukung unggahan gambar, PDF, dan audio hingga 20 MB dengan format balasan Markdown.",
+  "Febrian Thomas — Illustrator Portfolio":
+    "Portofolio dan blog dwibahasa EN/ID untuk ilustrator dan animator 2D Febrian Thomas. Didukung Supabase untuk artikel, proyek, autentikasi, dan penyimpanan langsung tanpa build ulang, dilengkapi pencarian tag, editor Tiptap, optimasi WebP/GIF, tema, dan audio.",
+  "Febrian Thomas — Commission Kanban":
+    "Pelacak antrean komisi, portal permintaan, dan ruang kerja admin untuk febrianthomas. Dilengkapi papan kanban 6 tahap, slot penawaran USD/IDR dengan unggahan referensi WebP/GIF, Auth/RPC Supabase, pengelolaan papan massal, antarmuka EN/ID, dan kontrol audio.",
+  "RFT Compress — Image & Audio Compressor":
+    "Kompresor gambar dan audio sisi klien yang berjalan lokal di memori browser dengan WebAssembly tanpa unggahan ke server. Mengonversi gambar raster ke WebP, mengoptimalkan GIF animasi, mengompresi audio ke MP3 beserta pratinjau putar, dan mengekspor batch sebagai ZIP.",
+};
 
 export function getPortfolioContent(locale: Locale): LocalizedPortfolioContent {
   if (locale === "id") {
@@ -329,15 +337,15 @@ export function getPortfolioContent(locale: Locale): LocalizedPortfolioContent {
         repoLabelSuffix: "Repositori GitHub",
         visitPrefix: "Kunjungi situs",
         visitSuffix: "",
-        professional: professionalProjects.map((project, idx) => ({
-          ...project,
-          description: ID_PROJECT_DESCRIPTIONS[idx] ?? project.description,
-        })),
-        personal: personalProjects.map((project, idx) => ({
+        professional: professionalProjects.map((project) => ({
           ...project,
           description:
-            ID_PROJECT_DESCRIPTIONS[idx + professionalProjects.length] ??
-            project.description,
+            ID_PROJECT_DESCRIPTIONS[project.name] ?? project.description,
+        })),
+        personal: personalProjects.map((project) => ({
+          ...project,
+          description:
+            ID_PROJECT_DESCRIPTIONS[project.name] ?? project.description,
         })),
       },
       contactSection: {
