@@ -23,13 +23,13 @@ const DARK_PALETTE: WavePalette = {
 };
 
 const LIGHT_PALETTE: WavePalette = {
-  fillStrong: "rgba(37, 99, 235, 0.16)",
-  fillMid: "rgba(29, 78, 216, 0.08)",
-  fillSoft: "rgba(37, 99, 235, 0.02)",
-  strokePrimary: "rgba(29, 78, 216, 0.52)",
-  strokeSecondary: "rgba(37, 99, 235, 0.34)",
-  strokeGlow: "rgba(37, 99, 235, 0.13)",
-  particle: "rgba(29, 78, 216, 0.34)",
+  fillStrong: "rgba(5, 150, 105, 0.16)",
+  fillMid: "rgba(4, 120, 87, 0.08)",
+  fillSoft: "rgba(5, 150, 105, 0.02)",
+  strokePrimary: "rgba(4, 120, 87, 0.52)",
+  strokeSecondary: "rgba(5, 150, 105, 0.34)",
+  strokeGlow: "rgba(5, 150, 105, 0.13)",
+  particle: "rgba(4, 120, 87, 0.34)",
 };
 
 type RibbonConfig = {
