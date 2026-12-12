@@ -2,33 +2,33 @@
 
 import { useEffect, useRef } from "react";
 
-type RidgePalette = {
-  peak: string;
-  mid: string;
-  fade: string;
-  fillTop: string;
-  fillBottom: string;
+type WavePalette = {
+  glowPeak: string;
+  glowSoft: string;
+  strandPeak: string;
+  strandMid: string;
+  strandFade: string;
 };
 
-const DARK_PALETTE: RidgePalette = {
-  peak: "rgba(251, 160, 44, 0.56)",
-  mid: "rgba(249, 138, 16, 0.26)",
-  fade: "rgba(249, 138, 16, 0)",
-  fillTop: "rgba(249, 138, 16, 0.14)",
-  fillBottom: "rgba(249, 138, 16, 0)",
+const DARK_PALETTE: WavePalette = {
+  glowPeak: "rgba(249, 138, 16, 0.08)",
+  glowSoft: "rgba(249, 138, 16, 0)",
+  strandPeak: "rgba(251, 160, 44, 0.52)",
+  strandMid: "rgba(249, 138, 16, 0.24)",
+  strandFade: "rgba(249, 138, 16, 0)",
 };
 
-const LIGHT_PALETTE: RidgePalette = {
-  peak: "rgba(194, 88, 0, 0.52)",
-  mid: "rgba(217, 107, 6, 0.24)",
-  fade: "rgba(217, 107, 6, 0)",
-  fillTop: "rgba(217, 107, 6, 0.15)",
-  fillBottom: "rgba(217, 107, 6, 0)",
+const LIGHT_PALETTE: WavePalette = {
+  glowPeak: "rgba(217, 107, 6, 0.09)",
+  glowSoft: "rgba(217, 107, 6, 0)",
+  strandPeak: "rgba(194, 88, 0, 0.48)",
+  strandMid: "rgba(217, 107, 6, 0.22)",
+  strandFade: "rgba(217, 107, 6, 0)",
 };
 
-const RIDGE_LAYERS = 4;
+const STRAND_COUNT = 7;
 
-/** Ambient canvas with centered amber-orange layered ridge horizon waves. */
+/** Ambient canvas with centered harmonic amber-orange contour wave strands. */
 export function AmbientBackground() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -62,54 +62,59 @@ export function AmbientBackground() {
       if (!ctx || !width || !height) return;
       const t = reduceMotion ? 10 : (now - startTime) * 0.001;
       const palette = isDark ? DARK_PALETTE : LIGHT_PALETTE;
-      const centerY = height * 0.52;
-      const baseAmp = Math.min(Math.max(height * 0.032, 18), 34);
-      const ridgeDrop = Math.min(Math.max(height * 0.22, 120), 210);
-      const layerGap = Math.min(Math.max(height * 0.025, 14), 24);
-      const step = Math.max(10, Math.round(width / 100));
+      const centerY = height * 0.5;
+      const ampPrimary = Math.min(Math.max(height * 0.065, 32), 76);
+      const ampSecondary = ampPrimary * 0.36;
+      const spread = ampPrimary * 0.62;
+      const step = Math.max(10, Math.round(width / 110));
 
       ctx.clearRect(0, 0, width, height);
 
+      // Soft horizontal ambient warmth behind the center wave band.
+      const bandGrad = ctx.createLinearGradient(
+        0,
+        centerY - ampPrimary * 2,
+        0,
+        centerY + ampPrimary * 2,
+      );
+      bandGrad.addColorStop(0, palette.glowSoft);
+      bandGrad.addColorStop(0.5, palette.glowPeak);
+      bandGrad.addColorStop(1, palette.glowSoft);
+      ctx.fillStyle = bandGrad;
+      ctx.fillRect(0, centerY - ampPrimary * 2, width, ampPrimary * 4);
+
+      // Taper strand visibility gently at left and right viewport edges.
       const lineGrad = ctx.createLinearGradient(0, 0, width, 0);
-      lineGrad.addColorStop(0, palette.fade);
-      lineGrad.addColorStop(0.15, palette.mid);
-      lineGrad.addColorStop(0.5, palette.peak);
-      lineGrad.addColorStop(0.85, palette.mid);
-      lineGrad.addColorStop(1, palette.fade);
+      lineGrad.addColorStop(0, palette.strandFade);
+      lineGrad.addColorStop(0.16, palette.strandMid);
+      lineGrad.addColorStop(0.5, palette.strandPeak);
+      lineGrad.addColorStop(0.84, palette.strandMid);
+      lineGrad.addColorStop(1, palette.strandFade);
+      ctx.strokeStyle = lineGrad;
 
-      for (let l = 0; l < RIDGE_LAYERS; l++) {
-        const offsetY = (l - 1.5) * layerGap;
-        const amp = baseAmp + l * 6;
-        const speed = (l % 2 === 0 ? 1 : -1) * (0.32 + l * 0.07);
-        const fillStart = centerY + offsetY - amp;
-        const fillEnd = centerY + offsetY + ridgeDrop;
+      const midIndex = (STRAND_COUNT - 1) / 2;
 
-        const fillGrad = ctx.createLinearGradient(0, fillStart, 0, fillEnd);
-        fillGrad.addColorStop(0, palette.fillTop);
-        fillGrad.addColorStop(1, palette.fillBottom);
+      for (let i = 0; i < STRAND_COUNT; i++) {
+        const norm = (i - midIndex) / midIndex;
+        const absNorm = Math.abs(norm);
 
+        ctx.globalAlpha = 1 - absNorm * 0.65;
+        ctx.lineWidth = i === midIndex ? 1.75 : 1.2 - absNorm * 0.3;
         ctx.beginPath();
+
         for (let x = 0; x <= width + step; x += step) {
+          const swell = 0.78 + 0.22 * Math.cos(x * 0.0011 - t * 0.32);
           const y =
             centerY +
-            offsetY +
-            Math.sin(x * 0.0036 + t * speed + l * 1.4) * amp +
-            Math.cos(x * 0.0018 - t * 0.24 + l) * (amp * 0.42);
+            norm * spread * Math.cos(x * 0.0014 + t * 0.22) +
+            Math.sin(x * 0.0024 + t * 0.48 + norm * 0.55) * ampPrimary * swell +
+            Math.sin(x * 0.0046 - t * 0.34 + norm * 0.95) * ampSecondary;
+
           if (x === 0) ctx.moveTo(x, y);
           else ctx.lineTo(x, y);
         }
 
-        ctx.strokeStyle = lineGrad;
-        ctx.globalAlpha = 0.85 - l * 0.16;
-        ctx.lineWidth = l === 0 ? 1.8 : 1.2;
         ctx.stroke();
-
-        ctx.lineTo(width + step, fillEnd);
-        ctx.lineTo(0, fillEnd);
-        ctx.closePath();
-        ctx.fillStyle = fillGrad;
-        ctx.globalAlpha = 0.65 - l * 0.1;
-        ctx.fill();
       }
 
       ctx.globalAlpha = 1;
