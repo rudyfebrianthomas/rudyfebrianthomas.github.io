@@ -109,10 +109,6 @@ export type LocalizedPortfolioContent = {
   techStackSection: {
     heading: string;
     filterGroupLabel: string;
-    carouselLabel: string;
-    pauseLabel: string;
-    resumeLabel: string;
-    touchHint: string;
     filters: readonly TechFilter[];
     items: readonly TechItem[];
   };
@@ -122,13 +118,11 @@ export type LocalizedPortfolioContent = {
     professionalSubtitle: string;
     personalTitle: string;
     personalSubtitle: string;
-    carouselSuffix: string;
-    pausePrefix: string;
-    resumePrefix: string;
-    touchHint: string;
     repoLabelSuffix: string;
     visitPrefix: string;
     visitSuffix: string;
+    codeLabel: string;
+    liveLabel: string;
     professional: readonly ProjectItem[];
     personal: readonly ProjectItem[];
   };
@@ -309,10 +303,6 @@ export function getPortfolioContent(locale: Locale): LocalizedPortfolioContent {
       techStackSection: {
         heading: "Teknologi & Keahlian",
         filterGroupLabel: "Filter teknologi",
-        carouselLabel: "Karusel teknologi dan keahlian",
-        pauseLabel: "Jeda gulir otomatis teknologi",
-        resumeLabel: "Lanjutkan gulir otomatis teknologi",
-        touchHint: "Ketuk kartu untuk melihat detail",
         filters: [
           { id: "all", label: "Semua" },
           { id: "core", label: "Keahlian Utama" },
@@ -330,13 +320,11 @@ export function getPortfolioContent(locale: Locale): LocalizedPortfolioContent {
         professionalSubtitle: "Sistem Enterprise & Produksi",
         personalTitle: "Proyek Pribadi",
         personalSubtitle: "Eksplorasi Independen & Open-Source",
-        carouselSuffix: "karusel",
-        pausePrefix: "Jeda gulir otomatis",
-        resumePrefix: "Lanjutkan gulir otomatis",
-        touchHint: "Ketuk kartu untuk deskripsi & teknologi",
         repoLabelSuffix: "Repositori GitHub",
         visitPrefix: "Kunjungi situs",
         visitSuffix: "",
+        codeLabel: "Kode",
+        liveLabel: "Lihat Situs",
         professional: professionalProjects.map((project) => ({
           ...project,
           description:
@@ -413,10 +401,6 @@ export function getPortfolioContent(locale: Locale): LocalizedPortfolioContent {
     techStackSection: {
       heading: "Tech Stack",
       filterGroupLabel: "Filter tech stack",
-      carouselLabel: "Tech stack carousel",
-      pauseLabel: "Pause tech stack auto-scroll",
-      resumeLabel: "Resume tech stack auto-scroll",
-      touchHint: "Tap card for details",
       filters: techFilters,
       items: techItems,
     },
@@ -426,13 +410,11 @@ export function getPortfolioContent(locale: Locale): LocalizedPortfolioContent {
       professionalSubtitle: "Enterprise & Production Systems",
       personalTitle: "Personal Projects",
       personalSubtitle: "Independent & Open-Source Explorations",
-      carouselSuffix: "carousel",
-      pausePrefix: "Pause",
-      resumePrefix: "Resume",
-      touchHint: "Tap card for summary & stack",
       repoLabelSuffix: "GitHub repository",
       visitPrefix: "Visit",
       visitSuffix: "live site",
+      codeLabel: "Code",
+      liveLabel: "Live Site",
       professional: professionalProjects,
       personal: personalProjects,
     },

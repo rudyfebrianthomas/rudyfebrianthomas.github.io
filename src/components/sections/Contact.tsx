@@ -10,8 +10,8 @@ import { ContactForm } from "./ContactForm";
 import { CopyEmailButton } from "./CopyEmailButton";
 
 const rowClass =
-  "flex min-w-0 flex-1 items-center justify-between rounded-xl bg-surface-container p-3 sm:p-3.5";
-const linkRowClass = `${rowClass} group text-left transition-colors duration-150 hover:bg-surface-container-high`;
+  "flex min-w-0 flex-1 items-center justify-between rounded-xl border border-border-subtle bg-surface-container-low p-3.5";
+const linkRowClass = `${rowClass} group text-left transition-colors duration-150 hover:border-border-strong hover:bg-surface-container`;
 
 function ContactInfoRow({
   icon,
@@ -64,17 +64,20 @@ export function Contact() {
   const { contactSection } = getPortfolioContent(locale);
 
   return (
-    <Section id="contact" className="gap-6 pb-8 sm:gap-8 sm:pb-12">
-      <SectionHeading>{contactSection.heading}</SectionHeading>
-      <div className="grid grid-cols-1 gap-6 sm:gap-8 lg:grid-cols-12">
-        <div className="flex flex-col gap-4 rounded-2xl border border-teal-500/12 bg-surface-container-low/80 p-5 shadow-md backdrop-blur-xl sm:p-6 lg:col-span-5">
-          <h3 className="text-headline-sm text-on-surface">
-            {contactSection.directTitle}
-          </h3>
-          <p className="text-body-sm leading-relaxed text-on-surface-variant">
-            {contactSection.directDescription}
-          </p>
-          <div className="flex flex-col gap-3 pt-1 sm:pt-2">
+    <Section id="contact" className="gap-8 pb-6 sm:gap-10 sm:pb-10">
+      <SectionHeading index="05">{contactSection.heading}</SectionHeading>
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
+        <div className="flex flex-col gap-5 lg:col-span-5">
+          <div className="flex flex-col gap-2">
+            <h3 className="text-headline-sm text-on-surface">
+              {contactSection.directTitle}
+            </h3>
+            <p className="text-body-sm text-on-surface-variant">
+              {contactSection.directDescription}
+            </p>
+          </div>
+
+          <div className="flex flex-col gap-3">
             <div className="flex items-stretch gap-2">
               <ContactInfoRow
                 icon="mail"
@@ -99,7 +102,7 @@ export function Contact() {
           </div>
         </div>
 
-        <div className="min-w-0 rounded-2xl border border-teal-500/12 bg-surface-container-low/80 p-5 shadow-md backdrop-blur-xl sm:p-8 lg:col-span-7">
+        <div className="min-w-0 rounded-2xl border border-border-subtle bg-surface-container-low p-6 sm:p-8 lg:col-span-7">
           <ContactForm />
         </div>
       </div>

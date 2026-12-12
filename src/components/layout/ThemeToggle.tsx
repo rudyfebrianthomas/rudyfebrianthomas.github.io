@@ -46,9 +46,12 @@ export function ThemeToggle() {
       aria-label={
         isDark ? content.header.themeToLight : content.header.themeToDark
       }
-      className="flex size-10 cursor-pointer items-center justify-center rounded-full border border-teal-500/15 bg-surface-container text-on-surface-variant transition-[transform,background-color,color] duration-150 hover:-translate-y-px hover:bg-surface-container-high hover:text-on-surface active:translate-y-px active:scale-[0.985] lg:size-9"
+      className="flex size-10 cursor-pointer items-center justify-center rounded-lg border border-border-subtle bg-surface-container-low text-on-surface-variant transition-colors duration-150 hover:border-border-strong hover:bg-surface-container hover:text-on-surface lg:size-9"
     >
-      <Icon name={isDark ? "dark_mode" : "light_mode"} className="text-[18px]" />
+      <Icon
+        name={isDark ? "dark_mode" : "light_mode"}
+        className="text-[18px]"
+      />
     </button>
   );
 }

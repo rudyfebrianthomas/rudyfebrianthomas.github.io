@@ -20,50 +20,50 @@ export function Experience() {
   const { item } = experienceSection;
 
   return (
-    <Section id="experience" className="gap-6 sm:gap-8">
-      <SectionHeading>{experienceSection.heading}</SectionHeading>
-      <article className="relative overflow-hidden rounded-2xl border border-teal-500/12 bg-surface-container-low/80 p-5 shadow-md backdrop-blur-xl sm:p-8">
-        <div className="flex flex-col justify-between gap-4 border-b border-teal-500/10 pb-4 md:flex-row md:items-center">
-          <div className="flex flex-col gap-1.5">
-            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
-              <h3 className="text-[22px] leading-snug font-semibold tracking-tight text-on-surface sm:text-headline-md">
-                {item.title}
-              </h3>
-              <span className="rounded-full border border-teal-500/20 bg-teal-500/15 px-3 py-1 font-mono text-label-sm font-semibold text-teal-800 dark:bg-teal-500/20 dark:text-teal-300">
-                {item.tenure}
-              </span>
-            </div>
-            <p className="flex items-start gap-2 text-body-md font-medium text-primary sm:items-center">
-              <Icon name="account_balance" className="mt-0.5 text-[18px] sm:mt-0" />
-              <span>{item.company}</span>
-            </p>
-          </div>
+    <Section id="experience" className="gap-8 sm:gap-10">
+      <SectionHeading index="01">{experienceSection.heading}</SectionHeading>
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-10">
+        <div className="flex flex-col items-start gap-3 lg:col-span-4">
           <PeriodBadge period={item.period} />
+          <p className="flex items-start gap-2 text-body-md font-medium text-on-surface">
+            <Icon
+              name="account_balance"
+              className="mt-0.5 shrink-0 text-[18px] text-primary"
+            />
+            <span>{item.company}</span>
+          </p>
+          <span className="inline-flex rounded-md bg-primary-soft px-2.5 py-1 font-mono text-label-sm font-medium text-primary">
+            {item.tenure}
+          </span>
         </div>
-        <p className="my-5 text-body-md leading-relaxed text-on-surface-variant">
-          {item.description}
-        </p>
-        <ul className="flex flex-col gap-3 pb-6">
-          {item.highlights.map((h) => (
-            <li
-              key={h}
-              className="flex items-start gap-3 text-[14px] leading-relaxed text-on-surface sm:text-body-sm"
-            >
-              <Icon
-                name="verified"
-                className="mt-0.5 shrink-0 text-[18px] text-primary"
-              />
-              <span>
-                <Highlight text={h} />
-              </span>
-            </li>
-          ))}
-        </ul>
-        <TagList
-          tags={item.tags}
-          className="border-t border-teal-500/10 pt-4"
-        />
-      </article>
+
+        <article className="flex flex-col gap-5 rounded-2xl border border-border-subtle bg-surface-container-low p-6 sm:p-8 lg:col-span-8">
+          <h3 className="text-headline-md text-on-surface">{item.title}</h3>
+          <p className="text-body-md text-on-surface-variant">
+            {item.description}
+          </p>
+          <ul className="flex flex-col gap-3">
+            {item.highlights.map((highlight) => (
+              <li
+                key={highlight}
+                className="flex items-start gap-3 text-body-sm text-on-surface"
+              >
+                <Icon
+                  name="check_circle"
+                  className="mt-0.5 shrink-0 text-[18px] text-primary"
+                />
+                <span>
+                  <Highlight text={highlight} />
+                </span>
+              </li>
+            ))}
+          </ul>
+          <TagList
+            tags={item.tags}
+            className="border-t border-border-subtle pt-4"
+          />
+        </article>
+      </div>
     </Section>
   );
 }

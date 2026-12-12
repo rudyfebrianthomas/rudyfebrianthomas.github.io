@@ -6,7 +6,7 @@ import { profile } from "@/lib/data";
 import { getPortfolioContent, useLocale } from "@/lib/i18n";
 
 const fieldClass =
-  "min-w-0 rounded-xl border border-surface-container-highest bg-surface-container px-4 py-2.5 text-base text-on-surface shadow-xs transition-colors duration-150 placeholder:text-on-surface-variant/75 focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/25 focus-visible:outline-none md:text-body-sm";
+  "min-w-0 rounded-lg border border-border-subtle bg-surface-container px-3.5 py-2.5 text-base text-on-surface transition-colors duration-150 placeholder:text-on-surface-variant/75 focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/25 focus-visible:outline-hidden md:text-body-sm";
 
 function FormField({
   id,
@@ -18,7 +18,7 @@ function FormField({
   children: ReactNode;
 }) {
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex flex-col gap-1.5">
       <label
         htmlFor={id}
         className="font-mono text-label-sm font-medium text-on-surface"
@@ -104,16 +104,19 @@ export function ContactForm() {
       {sent && (
         <p
           role="status"
-          className="flex items-start gap-2 rounded-xl border border-teal-500/20 bg-teal-500/10 p-3 font-mono text-label-sm leading-relaxed text-teal-800 dark:text-teal-300"
+          className="flex items-start gap-2 rounded-lg border border-primary/25 bg-primary-soft p-3 font-mono text-label-sm text-on-surface"
         >
-          <Icon name="done_all" className="mt-0.5 shrink-0 text-[18px] text-primary" />
+          <Icon
+            name="done_all"
+            className="mt-0.5 shrink-0 text-[18px] text-primary"
+          />
           <span>{form.sentBanner}</span>
         </p>
       )}
       <div className="flex flex-col gap-2 pt-1">
         <button
           type="submit"
-          className="inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-full bg-teal-700 px-6 py-3 text-body-sm font-semibold text-white shadow-md shadow-teal-500/20 transition-[transform,background-color] duration-150 hover:-translate-y-px hover:bg-teal-600 active:translate-y-px active:scale-[0.985] dark:bg-teal-400 dark:text-teal-950 dark:hover:bg-teal-300"
+          className="inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-body-sm font-semibold text-primary-foreground transition-opacity duration-150 hover:opacity-90"
         >
           <Icon name="send" className="text-[18px]" />
           <span>{form.submitButton}</span>

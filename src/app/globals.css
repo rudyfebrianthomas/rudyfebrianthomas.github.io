@@ -6,33 +6,43 @@
 
 /* Light mode tokens. */
 :root {
-  --background: #f8fbfb;
-  --surface: #f8fbfb;
+  --background: #fafafa;
+  --surface: #fafafa;
   --surface-container-lowest: #ffffff;
-  --surface-container-low: #f2f6f7;
-  --surface-container: #e9eff1;
-  --surface-container-high: #dfe8eb;
-  --surface-container-highest: #cbd5db;
-  --on-surface: #0f172a;
-  --on-surface-variant: #475569;
-  --primary: #0f766e;
-  --secondary: #0f766e;
+  --surface-container-low: #ffffff;
+  --surface-container: #f4f4f5;
+  --surface-container-high: #e4e4e7;
+  --surface-container-highest: #d4d4d8;
+  --border-subtle: #e4e4e7;
+  --border-strong: #d4d4d8;
+  --on-surface: #09090b;
+  --on-surface-variant: #52525b;
+  --primary: #2563eb;
+  --primary-foreground: #ffffff;
+  --primary-soft: rgba(37, 99, 235, 0.08);
+  --secondary: #2563eb;
+  --status-available: #16a34a;
   color-scheme: light;
 }
 
-/* Dark mode tokens ("Vanguard Precision" deep obsidian teal theme). */
+/* Dark mode tokens (Swiss minimalist dark neutral + cobalt accent). */
 html.dark {
-  --background: #090d11;
-  --surface: #090d11;
-  --surface-container-lowest: #070a0d;
-  --surface-container-low: #0f151a;
-  --surface-container: #141d23;
-  --surface-container-high: #1c2830;
-  --surface-container-highest: #2b3842;
-  --on-surface: #f1f5f9;
-  --on-surface-variant: #9ca3af;
-  --primary: #2dd4bf;
-  --secondary: #2dd4bf;
+  --background: #09090b;
+  --surface: #09090b;
+  --surface-container-lowest: #0c0c0f;
+  --surface-container-low: #111114;
+  --surface-container: #18181b;
+  --surface-container-high: #27272a;
+  --surface-container-highest: #3f3f46;
+  --border-subtle: #27272a;
+  --border-strong: #3f3f46;
+  --on-surface: #fafafa;
+  --on-surface-variant: #a1a1aa;
+  --primary: #60a5fa;
+  --primary-foreground: #09090b;
+  --primary-soft: rgba(96, 165, 250, 0.12);
+  --secondary: #60a5fa;
+  --status-available: #4ade80;
   color-scheme: dark;
 }
 
@@ -44,45 +54,50 @@ html.dark {
   --color-surface-container: var(--surface-container);
   --color-surface-container-high: var(--surface-container-high);
   --color-surface-container-highest: var(--surface-container-highest);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
   --color-on-surface: var(--on-surface);
   --color-on-surface-variant: var(--on-surface-variant);
   --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
   --color-secondary: var(--secondary);
+  --color-status-available: var(--status-available);
 
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 
   --text-display-hero: 56px;
-  --text-display-hero--line-height: 64px;
-  --text-display-hero--letter-spacing: -0.04em;
+  --text-display-hero--line-height: 62px;
+  --text-display-hero--letter-spacing: -0.035em;
   --text-display-hero--font-weight: 700;
   --text-display-hero-mobile: 36px;
-  --text-display-hero-mobile--line-height: 44px;
-  --text-display-hero-mobile--letter-spacing: -0.02em;
+  --text-display-hero-mobile--line-height: 42px;
+  --text-display-hero-mobile--letter-spacing: -0.025em;
   --text-display-hero-mobile--font-weight: 700;
-  --text-headline-lg: 32px;
-  --text-headline-lg--line-height: 40px;
-  --text-headline-lg--letter-spacing: -0.03em;
+  --text-headline-lg: 30px;
+  --text-headline-lg--line-height: 38px;
+  --text-headline-lg--letter-spacing: -0.025em;
   --text-headline-lg--font-weight: 600;
-  --text-headline-md: 24px;
-  --text-headline-md--line-height: 32px;
+  --text-headline-md: 22px;
+  --text-headline-md--line-height: 30px;
   --text-headline-md--letter-spacing: -0.02em;
   --text-headline-md--font-weight: 600;
   --text-headline-sm: 18px;
   --text-headline-sm--line-height: 26px;
-  --text-headline-sm--letter-spacing: -0.01em;
+  --text-headline-sm--letter-spacing: -0.015em;
   --text-headline-sm--font-weight: 600;
   --text-body-lg: 18px;
   --text-body-lg--line-height: 28px;
-  --text-body-md: 15px;
-  --text-body-md--line-height: 24px;
-  --text-body-sm: 13px;
-  --text-body-sm--line-height: 20px;
+  --text-body-md: 16px;
+  --text-body-md--line-height: 26px;
+  --text-body-sm: 14px;
+  --text-body-sm--line-height: 22px;
   --text-label-md: 13px;
   --text-label-md--line-height: 18px;
   --text-label-md--letter-spacing: -0.01em;
   --text-label-md--font-weight: 500;
-  --text-label-sm: 11px;
+  --text-label-sm: 12px;
   --text-label-sm--line-height: 16px;
   --text-label-sm--letter-spacing: 0.02em;
   --text-label-sm--font-weight: 500;
