@@ -50,10 +50,10 @@ const RIBBONS: readonly RibbonConfig[] = [
     freqB: 0.0041,
     speedA: 0.42,
     speedB: -0.28,
-    ampFactor: 0.075,
+    ampFactor: 0.105,
     phase: 0,
-    thicknessFactor: 0.06,
-    strokeWidth: 1.6,
+    thicknessFactor: 0.085,
+    strokeWidth: 1.85,
     primaryStroke: true,
   },
   {
@@ -61,10 +61,10 @@ const RIBBONS: readonly RibbonConfig[] = [
     freqB: 0.0034,
     speedA: -0.34,
     speedB: 0.24,
-    ampFactor: 0.065,
+    ampFactor: 0.09,
     phase: 2.1,
-    thicknessFactor: 0.045,
-    strokeWidth: 1.25,
+    thicknessFactor: 0.064,
+    strokeWidth: 1.45,
     primaryStroke: false,
   },
   {
@@ -72,10 +72,10 @@ const RIBBONS: readonly RibbonConfig[] = [
     freqB: 0.0014,
     speedA: 0.31,
     speedB: 0.19,
-    ampFactor: 0.052,
+    ampFactor: 0.072,
     phase: 4.2,
-    thicknessFactor: 0.028,
-    strokeWidth: 1,
+    thicknessFactor: 0.04,
+    strokeWidth: 1.15,
     primaryStroke: false,
   },
 ];
@@ -83,10 +83,10 @@ const RIBBONS: readonly RibbonConfig[] = [
 // Deterministic ember motes around the vertical center band (no Math.random SSR mismatch).
 const MOTES = Array.from({ length: 14 }, (_, i) => ({
   xFrac: ((i * 73 + 19) % 100) / 100,
-  yOffset: (((i * 41) % 100) / 100 - 0.5) * 0.28,
+  yOffset: (((i * 41) % 100) / 100 - 0.5) * 0.36,
   speed: 0.012 + (i % 5) * 0.004,
   driftPhase: i * 1.37,
-  radius: 1 + (i % 3) * 0.45,
+  radius: 1.1 + (i % 3) * 0.55,
 }));
 
 function sampleRibbonY(
@@ -154,14 +154,14 @@ export function AmbientBackground() {
       ctx.clearRect(0, 0, width, height);
 
       for (const ribbon of RIBBONS) {
-        const amp = Math.min(Math.max(height * ribbon.ampFactor, 36), 88);
+        const amp = Math.min(Math.max(height * ribbon.ampFactor, 52), 132);
         const thicknessAmp = height * ribbon.thicknessFactor;
 
         const grad = ctx.createLinearGradient(
           0,
-          centerY - amp * 1.8,
+          centerY - amp * 2.1,
           0,
-          centerY + amp * 1.8,
+          centerY + amp * 2.1,
         );
         grad.addColorStop(0, palette.fillSoft);
         grad.addColorStop(0.3, palette.fillMid);
