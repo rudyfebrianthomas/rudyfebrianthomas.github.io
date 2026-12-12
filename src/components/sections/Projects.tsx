@@ -16,14 +16,12 @@ function ProjectGroup({
   title,
   subtitle,
   items,
-  featuredSingle = false,
   labels,
   onSelectProject,
 }: {
   title: string;
   subtitle: string;
   items: readonly ProjectItem[];
-  featuredSingle?: boolean;
   labels: LocalizedPortfolioContent["projectsSection"];
   onSelectProject: (project: ProjectItem) => void;
 }) {
@@ -38,27 +36,17 @@ function ProjectGroup({
         </span>
       </div>
 
-      {featuredSingle && items.length === 1 ? (
-        <ProjectCard
-          project={items[0]}
-          featured
-          badge={subtitle}
-          openLabel={`${labels.viewDetailsPrefix} ${items[0].name}`}
-          onSelect={() => onSelectProject(items[0])}
-        />
-      ) : (
-        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {items.map((project) => (
-            <li key={project.name} className="flex">
-              <ProjectCard
-                project={project}
-                openLabel={`${labels.viewDetailsPrefix} ${project.name}`}
-                onSelect={() => onSelectProject(project)}
-              />
-            </li>
-          ))}
-        </ul>
-      )}
+      <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {items.map((project) => (
+          <li key={project.name} className="flex">
+            <ProjectCard
+              project={project}
+              openLabel={`${labels.viewDetailsPrefix} ${project.name}`}
+              onSelect={() => onSelectProject(project)}
+            />
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
@@ -83,7 +71,6 @@ export function Projects() {
           title={projectsSection.professionalTitle}
           subtitle={projectsSection.professionalSubtitle}
           items={projectsSection.professional}
-          featuredSingle
           labels={projectsSection}
           onSelectProject={setSelectedProject}
         />
