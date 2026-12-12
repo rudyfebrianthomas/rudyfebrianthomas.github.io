@@ -3,118 +3,32 @@
 import { useEffect, useRef } from "react";
 
 type WavePalette = {
-  fillStrong: string;
-  fillMid: string;
-  fillSoft: string;
-  strokePrimary: string;
-  strokeSecondary: string;
-  strokeGlow: string;
-  particle: string;
+  glowPeak: string;
+  glowSoft: string;
+  strandPeak: string;
+  strandMid: string;
+  strandFade: string;
 };
 
 const DARK_PALETTE: WavePalette = {
-  fillStrong: "rgba(249, 138, 16, 0.16)",
-  fillMid: "rgba(251, 160, 44, 0.08)",
-  fillSoft: "rgba(234, 88, 12, 0.02)",
-  strokePrimary: "rgba(251, 160, 44, 0.55)",
-  strokeSecondary: "rgba(249, 138, 16, 0.36)",
-  strokeGlow: "rgba(249, 138, 16, 0.14)",
-  particle: "rgba(251, 178, 72, 0.38)",
+  glowPeak: "rgba(249, 138, 16, 0.08)",
+  glowSoft: "rgba(249, 138, 16, 0)",
+  strandPeak: "rgba(251, 160, 44, 0.52)",
+  strandMid: "rgba(249, 138, 16, 0.24)",
+  strandFade: "rgba(249, 138, 16, 0)",
 };
 
 const LIGHT_PALETTE: WavePalette = {
-  fillStrong: "rgba(217, 107, 6, 0.18)",
-  fillMid: "rgba(194, 88, 0, 0.09)",
-  fillSoft: "rgba(217, 107, 6, 0.02)",
-  strokePrimary: "rgba(194, 88, 0, 0.52)",
-  strokeSecondary: "rgba(217, 107, 6, 0.35)",
-  strokeGlow: "rgba(217, 107, 6, 0.14)",
-  particle: "rgba(194, 88, 0, 0.34)",
+  glowPeak: "rgba(217, 107, 6, 0.09)",
+  glowSoft: "rgba(217, 107, 6, 0)",
+  strandPeak: "rgba(194, 88, 0, 0.48)",
+  strandMid: "rgba(217, 107, 6, 0.22)",
+  strandFade: "rgba(217, 107, 6, 0)",
 };
 
-type RibbonConfig = {
-  freqA: number;
-  freqB: number;
-  speedA: number;
-  speedB: number;
-  ampFactor: number;
-  phase: number;
-  thicknessFactor: number;
-  strokeWidth: number;
-  primaryStroke: boolean;
-};
+const STRAND_COUNT = 7;
 
-const RIBBONS: readonly RibbonConfig[] = [
-  {
-    freqA: 0.0022,
-    freqB: 0.0041,
-    speedA: 0.42,
-    speedB: -0.28,
-    ampFactor: 0.075,
-    phase: 0,
-    thicknessFactor: 0.06,
-    strokeWidth: 1.6,
-    primaryStroke: true,
-  },
-  {
-    freqA: 0.0018,
-    freqB: 0.0034,
-    speedA: -0.34,
-    speedB: 0.24,
-    ampFactor: 0.065,
-    phase: 2.1,
-    thicknessFactor: 0.045,
-    strokeWidth: 1.25,
-    primaryStroke: false,
-  },
-  {
-    freqA: 0.0028,
-    freqB: 0.0014,
-    speedA: 0.31,
-    speedB: 0.19,
-    ampFactor: 0.052,
-    phase: 4.2,
-    thicknessFactor: 0.028,
-    strokeWidth: 1,
-    primaryStroke: false,
-  },
-];
-
-// Deterministic ember motes around the vertical center band (no Math.random SSR mismatch).
-const MOTES = Array.from({ length: 14 }, (_, i) => ({
-  xFrac: ((i * 73 + 19) % 100) / 100,
-  yOffset: (((i * 41) % 100) / 100 - 0.5) * 0.28,
-  speed: 0.012 + (i % 5) * 0.004,
-  driftPhase: i * 1.37,
-  radius: 1 + (i % 3) * 0.45,
-}));
-
-function sampleRibbonY(
-  x: number,
-  t: number,
-  centerY: number,
-  amp: number,
-  thicknessAmp: number,
-  r: RibbonConfig,
-  isBottom: boolean,
-) {
-  const wave1 = Math.sin(x * r.freqA + t * r.speedA + r.phase);
-  const wave2 = Math.sin(x * r.freqB + t * r.speedB + r.phase * 1.4) * 0.55;
-  if (!isBottom) {
-    return centerY + (wave1 + wave2) * amp;
-  }
-  const twist = Math.cos(
-    x * (r.freqA * 0.85) - t * (r.speedA * 0.8) + r.phase,
-  );
-  const spread = (wave1 * 0.72 + twist * 0.85) * amp;
-  return (
-    centerY +
-    spread +
-    Math.sin(x * 0.0016 + t * 0.25 + r.phase) * thicknessAmp
-  );
-}
-
-/** Ambient canvas with centered PS3/PSP XMB-inspired amber-orange silk wave. */
+/** Ambient canvas with centered harmonic amber-orange contour wave strands. */
 export function AmbientBackground() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -145,76 +59,65 @@ export function AmbientBackground() {
     }
 
     function drawFrame(now: number) {
-      if (!ctx) return;
-      const t = reduceMotion ? 12 : (now - startTime) * 0.001;
+      if (!ctx || !width || !height) return;
+      const t = reduceMotion ? 10 : (now - startTime) * 0.001;
       const palette = isDark ? DARK_PALETTE : LIGHT_PALETTE;
       const centerY = height * 0.5;
-      const step = Math.max(10, Math.round(width / 96));
+      const ampPrimary = Math.min(Math.max(height * 0.065, 32), 76);
+      const ampSecondary = ampPrimary * 0.36;
+      const spread = ampPrimary * 0.62;
+      const step = Math.max(10, Math.round(width / 110));
 
       ctx.clearRect(0, 0, width, height);
 
-      for (const ribbon of RIBBONS) {
-        const amp = Math.min(Math.max(height * ribbon.ampFactor, 36), 88);
-        const thicknessAmp = height * ribbon.thicknessFactor;
+      // Soft horizontal ambient warmth behind the center wave band.
+      const bandGrad = ctx.createLinearGradient(
+        0,
+        centerY - ampPrimary * 2,
+        0,
+        centerY + ampPrimary * 2,
+      );
+      bandGrad.addColorStop(0, palette.glowSoft);
+      bandGrad.addColorStop(0.5, palette.glowPeak);
+      bandGrad.addColorStop(1, palette.glowSoft);
+      ctx.fillStyle = bandGrad;
+      ctx.fillRect(0, centerY - ampPrimary * 2, width, ampPrimary * 4);
 
-        const grad = ctx.createLinearGradient(
-          0,
-          centerY - amp * 1.8,
-          0,
-          centerY + amp * 1.8,
-        );
-        grad.addColorStop(0, palette.fillSoft);
-        grad.addColorStop(0.3, palette.fillMid);
-        grad.addColorStop(0.5, palette.fillStrong);
-        grad.addColorStop(0.7, palette.fillMid);
-        grad.addColorStop(1, palette.fillSoft);
+      // Taper strand visibility gently at left and right viewport edges.
+      const lineGrad = ctx.createLinearGradient(0, 0, width, 0);
+      lineGrad.addColorStop(0, palette.strandFade);
+      lineGrad.addColorStop(0.16, palette.strandMid);
+      lineGrad.addColorStop(0.5, palette.strandPeak);
+      lineGrad.addColorStop(0.84, palette.strandMid);
+      lineGrad.addColorStop(1, palette.strandFade);
+      ctx.strokeStyle = lineGrad;
 
-        // Filled twisting silk body between top and bottom harmonic curves.
+      const midIndex = (STRAND_COUNT - 1) / 2;
+
+      for (let i = 0; i < STRAND_COUNT; i++) {
+        const norm = (i - midIndex) / midIndex;
+        const absNorm = Math.abs(norm);
+
+        ctx.globalAlpha = 1 - absNorm * 0.65;
+        ctx.lineWidth = i === midIndex ? 1.75 : 1.2 - absNorm * 0.3;
         ctx.beginPath();
-        for (let x = -step; x <= width + step; x += step) {
-          const y = sampleRibbonY(x, t, centerY, amp, thicknessAmp, ribbon, false);
-          if (x === -step) ctx.moveTo(x, y);
+
+        for (let x = 0; x <= width + step; x += step) {
+          const swell = 0.78 + 0.22 * Math.cos(x * 0.0011 - t * 0.32);
+          const y =
+            centerY +
+            norm * spread * Math.cos(x * 0.0014 + t * 0.22) +
+            Math.sin(x * 0.0024 + t * 0.48 + norm * 0.55) * ampPrimary * swell +
+            Math.sin(x * 0.0046 - t * 0.34 + norm * 0.95) * ampSecondary;
+
+          if (x === 0) ctx.moveTo(x, y);
           else ctx.lineTo(x, y);
         }
-        for (let x = width + step; x >= -step; x -= step) {
-          const y = sampleRibbonY(x, t, centerY, amp, thicknessAmp, ribbon, true);
-          ctx.lineTo(x, y);
-        }
-        ctx.closePath();
-        ctx.fillStyle = grad;
-        ctx.fill();
 
-        // Soft outer halo stroke along the upper crest (cheaper than shadowBlur).
-        ctx.beginPath();
-        for (let x = -step; x <= width + step; x += step) {
-          const y = sampleRibbonY(x, t, centerY, amp, thicknessAmp, ribbon, false);
-          if (x === -step) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
-        }
-        ctx.strokeStyle = palette.strokeGlow;
-        ctx.lineWidth = ribbon.strokeWidth * 3.5;
-        ctx.stroke();
-
-        // Crisp glowing silk crest edge.
-        ctx.strokeStyle = ribbon.primaryStroke
-          ? palette.strokePrimary
-          : palette.strokeSecondary;
-        ctx.lineWidth = ribbon.strokeWidth;
         ctx.stroke();
       }
 
-      // Faint floating XMB dust motes in the center ribbon zone.
-      ctx.fillStyle = palette.particle;
-      for (const mote of MOTES) {
-        const mx = ((mote.xFrac + t * mote.speed) % 1) * (width + 40) - 20;
-        const my =
-          centerY +
-          mote.yOffset * height +
-          Math.sin(t * 0.7 + mote.driftPhase) * 14;
-        ctx.beginPath();
-        ctx.arc(mx, my, mote.radius, 0, Math.PI * 2);
-        ctx.fill();
-      }
+      ctx.globalAlpha = 1;
     }
 
     function stopLoop() {

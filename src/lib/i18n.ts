@@ -305,7 +305,7 @@ export function getPortfolioContent(locale: Locale): LocalizedPortfolioContent {
         heading: "Pengalaman Kerja",
         item: {
           ...experience,
-          tenure: "6+ Tahun Pengalaman Profesional",
+          tenure: "Tahun Pengalaman Profesional",
           description:
             "Bertanggung jawab merancang portal internet banking berskala besar dan dashboard konfigurasi internal yang krusial, memastikan standar keamanan perbankan terbaik, kelancaran alur transaksi pengguna, serta ketersediaan platform tanpa gangguan.",
           highlights: [
