@@ -4,12 +4,12 @@ Personal portfolio and interactive resume for Frontend Web Developer Rudy Febria
 
 ## Features
 
-- **Navigation & Shell**: Sticky header with `IntersectionObserver` active-section tracking, mobile navigation drawer with `Escape` key dismissal, skip-to-content link, and Lenis smooth anchor scrolling.
-- **Profile & Resume**: Asymmetric hero introduction with availability status badge, role titles, summary, direct social links, location/timezone portrait card, and a downloadable PDF resume link.
-- **Experience & Education**: Split-column editorial timelines displaying tenure, periods, key engineering highlights, academic focus, and skill tags.
-- **Filterable Tech Stack Grid**: Segmented category filter (`All`, `Core Skills`, `Methodologies & Tools`, `Languages`) with item counts and a responsive bento grid showing full skill badges and details without hover-only tooltips.
-- **Projects Showcase**: Featured full-width card for enterprise work alongside a 2-column grid for personal repositories, displaying live `preview.webp` previews, full descriptions, tech stack tags, source code links, and live site links.
-- **Bilingual & Themed UI**: Persistent English (`en`) and Indonesian (`id`) language toggle (`localStorage` key `locale`) and persistent dark/light theme toggle (`localStorage` key `theme`, defaulting to dark).
+- **Floating Pill Navigation & Shell**: Centered glass dock header with `IntersectionObserver` active-section tracking, mobile navigation drawer with `Escape` key dismissal, skip-to-content link, and Lenis smooth anchor scrolling.
+- **Monochrome Bento Hero & Resume**: Sculpted bento grid pairing an availability status tile, gradient-ink headline, summary, and CTAs with an inset location/timezone portrait tile, a 6-column social dock, and a downloadable PDF resume link.
+- **Experience & Education Bento**: Multi-tile career summary (`6+` tenure metric, period badge, company, tags, and role highlights) alongside a full-width academic bento card.
+- **Filterable Tech Stack Bento Grid**: Segmented category filter (`All`, `Core Skills`, `Methodologies & Tools`, `Languages`) with item counts and pointer-tracking bento cards displaying full skill badges and descriptions.
+- **Browser-Framed Projects Showcase**: Featured full-width card for enterprise work alongside a 2-column grid for personal repositories, displaying minimal browser-chrome `preview.webp` frames, full descriptions, tech stack tags, source code links, and live site links.
+- **Bilingual & Themed UI**: Persistent English (`en`) and Indonesian (`id`) language toggle (`localStorage` key `locale`) and persistent dark/light monochrome theme toggle (`localStorage` key `theme`, defaulting to dark).
 - **Direct Contact & Mailto Form**: One-click email copy button with clipboard feedback, WhatsApp and direct email links, and a `mailto:` contact form that opens a pre-filled draft in the visitor's email client.
 
 ## Tech Stack
@@ -18,7 +18,7 @@ Personal portfolio and interactive resume for Frontend Web Developer Rudy Febria
 | --- | --- | --- |
 | Framework | Next.js (`16.4.5`), React (`19.3.0`) | App Router static export (`output: "export"`) and UI rendering |
 | Language | TypeScript (`^5`) | Strict static typing across data models, i18n, and components |
-| Styling | Tailwind CSS v4 (`^4`), `@tailwindcss/postcss` | Utility classes and `:root` / `html.dark` semantic design tokens |
+| Styling | Tailwind CSS v4 (`^4`), `@tailwindcss/postcss` | Utility classes and `:root` / `html.dark` monochrome bento tokens |
 | Motion & Scroll | `lenis` (`^1.3.27`), `tw-animate-css` (`^1.4.0`) | Smooth anchor scrolling and entrance transitions |
 | Typography & Icons | `next/font/google` (`Geist`, `JetBrains Mono`), Material Symbols Outlined | Loaded fonts, UI glyphs, and local SVG tech icons |
 | Linting | ESLint (`^9`), `eslint-config-next` (`16.4.5`) | Static lint and Next.js rule checks |
@@ -49,7 +49,7 @@ npm run lint   # Run ESLint
 
 - Configured in `next.config.ts` with `output: "export"`, `trailingSlash: true`, and `images: { unoptimized: true }`, outputting static HTML and assets to `out/` alongside `public/.nojekyll`.
 - `.github/workflows/deploy-pages.yml` runs on manual `workflow_dispatch`, executing `npm ci`, `npm run build`, and deploying `out/` to the `github-pages` environment.
-- Content and links live in `src/lib/data.ts`, EN/ID copy in `src/lib/i18n.ts`, theme tokens in `src/app/globals.css`, and metadata/fonts in `src/app/layout.tsx`.
+- Content and links live in `src/lib/data.ts`, EN/ID copy in `src/lib/i18n.ts`, theme tokens and bento surface effects in `src/app/globals.css`, and metadata/fonts in `src/app/layout.tsx`.
 
 ## Project Structure
 
@@ -80,7 +80,7 @@ npm run lint   # Run ESLint
     ├── components/
     │   ├── layout/          # AmbientBackground, CurrentYear, Footer, Header, LanguageToggle, SmoothScroll, ThemeToggle
     │   ├── sections/        # Contact, ContactForm, CopyEmailButton, Education, Experience, Profile, ProjectCard, Projects, TechStack
-    │   └── ui/              # Icon, PeriodBadge, Section, SectionHeading, Tag
+    │   └── ui/              # BentoCard, Icon, PeriodBadge, Section, SectionHeading, Tag
     └── lib/
         ├── data.ts          # Portfolio content, projects, and TypeScript types
         ├── i18n.ts          # EN/ID translations and localStorage locale hook
