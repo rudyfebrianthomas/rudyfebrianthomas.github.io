@@ -7,6 +7,7 @@ import {
   siFirebase,
   siGit,
   siGithub,
+  siGooglegemini,
   siHtml5,
   siJavascript,
   siMongodb,
@@ -34,7 +35,7 @@ const VSCODE_PATH =
 
 type TechIconEntry =
   | { path: string; colorClass: string }
-  | { icon: IconName; colorClass?: string };
+  | { icon: IconName };
 
 const TECH_ICON_MAP: Record<string, TechIconEntry> = {
   HTML: { path: siHtml5.path, colorClass: "text-[#E34F26]" },
@@ -96,8 +97,8 @@ const TECH_ICON_MAP: Record<string, TechIconEntry> = {
     colorClass: "text-[#084CCF] dark:text-[#60A5FA]",
   },
   AGV: {
-    icon: "orbit",
-    colorClass: "text-[#D96B06] dark:text-[#FB923C]",
+    path: siGooglegemini.path,
+    colorClass: "text-[#7C3AED] dark:text-[#A78BFA]",
   },
 };
 
@@ -160,7 +161,7 @@ export function TechStack() {
                         ) : (
                           <Icon
                             name={entry?.icon ?? "code"}
-                            className={`size-6 sm:size-7 ${entry && "icon" in entry && entry.colorClass ? entry.colorClass : "text-on-surface"}`}
+                            className="size-6 text-on-surface sm:size-7"
                           />
                         )}
                       </div>
