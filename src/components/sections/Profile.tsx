@@ -66,14 +66,14 @@ export function Profile() {
           </div>
         </BentoCard>
 
-        <BentoCard className="relative min-h-72 rounded-3xl p-0 sm:min-h-80 lg:col-span-4">
+        <BentoCard className="relative aspect-square max-h-96 rounded-3xl p-0 sm:min-h-80 lg:col-span-4 lg:aspect-auto lg:max-h-none">
           <Image
             src="/images/avatar.webp"
             alt={profileSection.avatarAlt}
             width={640}
             height={640}
             priority
-            className="size-full object-cover transition-transform duration-500 ease-out hover:scale-[1.02]"
+            className="size-full object-cover object-top transition-transform duration-500 ease-out hover:scale-[1.02]"
           />
           <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 bg-linear-to-t from-black/65 via-black/25 to-transparent px-5 pt-12 pb-4 font-mono text-label-sm text-white">
             <span className="inline-flex items-center gap-1.5">

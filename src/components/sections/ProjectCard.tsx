@@ -22,7 +22,7 @@ export function ProjectCard({
       type="button"
       onClick={onSelect}
       aria-label={openLabel}
-      className="group block size-full cursor-pointer rounded-3xl text-left"
+      className="group block size-full cursor-pointer rounded-3xl text-left transition-transform duration-150 active:scale-[0.985]"
     >
       <BentoCard as="article" className="flex size-full flex-col rounded-3xl">
         <div className="relative aspect-16/10 w-full overflow-hidden border-b border-border-subtle bg-surface-container">

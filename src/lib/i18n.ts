@@ -118,6 +118,8 @@ export type LocalizedPortfolioContent = {
     codeLabel: string;
     liveLabel: string;
     closeDetailsLabel: string;
+    prevProjectLabel: string;
+    nextProjectLabel: string;
     viewDetailsPrefix: string;
     professional: readonly ProjectItem[];
     personal: readonly ProjectItem[];
@@ -326,6 +328,8 @@ export function getPortfolioContent(locale: Locale): LocalizedPortfolioContent {
         codeLabel: "Kode",
         liveLabel: "Lihat Situs",
         closeDetailsLabel: "Tutup detail proyek",
+        prevProjectLabel: "Proyek sebelumnya",
+        nextProjectLabel: "Proyek berikutnya",
         viewDetailsPrefix: "Lihat detail",
         professional: professionalProjects.map((project) => ({
           ...project,
@@ -415,6 +419,8 @@ export function getPortfolioContent(locale: Locale): LocalizedPortfolioContent {
       codeLabel: "Code",
       liveLabel: "Live Site",
       closeDetailsLabel: "Close project details",
+      prevProjectLabel: "Previous project",
+      nextProjectLabel: "Next project",
       viewDetailsPrefix: "View details for",
       professional: professionalProjects,
       personal: personalProjects,
