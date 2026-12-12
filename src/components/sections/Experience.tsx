@@ -21,12 +21,12 @@ export function Experience() {
   const { item } = experienceSection;
 
   return (
-    <Section id="experience" className="gap-6 sm:gap-8">
+    <Section id="experience" className="gap-6">
       <SectionHeading>{experienceSection.heading}</SectionHeading>
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-        <BentoCard className="flex flex-col justify-between gap-6 rounded-3xl p-6 sm:p-7 lg:col-span-4">
+        <BentoCard className="flex flex-col justify-between gap-6 rounded-3xl p-7 lg:col-span-4">
           <div className="flex flex-col gap-1">
-            <span className="font-mono text-4xl font-bold tracking-tight text-on-surface tabular-nums">
+            <span className="font-mono text-4xl font-semibold tracking-tight text-on-surface tabular-nums">
               6+
             </span>
             <p className="text-body-sm text-on-surface-variant">
@@ -34,26 +34,23 @@ export function Experience() {
             </p>
           </div>
 
-          <div className="flex flex-col items-start gap-3">
+          <div className="flex flex-col gap-2.5">
             <PeriodBadge period={item.period} />
-            <p className="flex items-start gap-2.5 text-body-md font-medium text-on-surface">
+            <p className="flex items-start gap-2 text-body-md font-medium text-on-surface">
               <Icon
                 name="building"
-                className="mt-0.5 size-4.5 text-on-surface-variant"
+                className="mt-1 size-4 text-on-surface-variant"
               />
               <span>{item.company}</span>
             </p>
           </div>
 
-          <TagList
-            tags={item.tags}
-            className="border-t border-border-subtle pt-4"
-          />
+          <TagList tags={item.tags} />
         </BentoCard>
 
         <BentoCard
           as="article"
-          className="flex flex-col gap-5 rounded-3xl p-6 sm:p-8 lg:col-span-8"
+          className="flex flex-col gap-5 rounded-3xl p-7 sm:p-8 lg:col-span-8"
         >
           <div className="flex flex-col gap-2">
             <h3 className="text-headline-md text-on-surface">{item.title}</h3>
@@ -62,11 +59,11 @@ export function Experience() {
             </p>
           </div>
 
-          <ul className="divide-y divide-border-subtle rounded-2xl border border-border-subtle bg-surface-container/60">
+          <ul className="divide-y divide-border-subtle">
             {item.highlights.map((highlight) => (
               <li
                 key={highlight}
-                className="flex items-start gap-3 px-4 py-3.5 text-body-sm text-on-surface"
+                className="flex items-start gap-3 py-3 first:pt-0 last:pb-0 text-body-sm text-on-surface"
               >
                 <Icon
                   name="arrow-right"

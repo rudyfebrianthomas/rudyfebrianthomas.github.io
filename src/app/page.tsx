@@ -17,9 +17,9 @@ export default function Home() {
       <Header />
       <main
         id="main-content"
-        className="relative z-10 w-full flex-1 pt-24 sm:pt-28"
+        className="relative z-10 w-full flex-1 pt-20 sm:pt-24"
       >
-        <div className="mx-auto flex w-full max-w-6xl flex-col gap-16 px-4 pb-12 sm:gap-20 sm:px-6 sm:pb-16 lg:gap-24 lg:px-8">
+        <div className="mx-auto flex w-full max-w-5xl flex-col gap-16 px-4 pb-14 sm:gap-20 sm:px-6 sm:pb-20">
           <Profile />
           <Experience />
           <Education />

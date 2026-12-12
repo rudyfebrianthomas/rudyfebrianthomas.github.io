@@ -14,16 +14,16 @@ export function Education() {
   const { item } = educationSection;
 
   return (
-    <Section id="education" className="gap-6 sm:gap-8">
+    <Section id="education" className="gap-6">
       <SectionHeading>{educationSection.heading}</SectionHeading>
-      <BentoCard as="article" className="rounded-3xl p-6 sm:p-8">
+      <BentoCard as="article" className="rounded-3xl p-7 sm:p-8">
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
-          <div className="flex flex-col items-start gap-3 lg:col-span-4">
+          <div className="flex flex-col gap-2.5 lg:col-span-4">
             <PeriodBadge period={item.period} />
-            <p className="flex items-start gap-2.5 text-body-md font-medium text-on-surface">
+            <p className="flex items-start gap-2 text-body-md font-medium text-on-surface">
               <Icon
                 name="graduation-cap"
-                className="mt-0.5 size-4.5 text-on-surface-variant"
+                className="mt-1 size-4 text-on-surface-variant"
               />
               <span>{item.school}</span>
             </p>
@@ -34,10 +34,7 @@ export function Education() {
             <p className="text-body-md text-on-surface-variant">
               {item.description}
             </p>
-            <TagList
-              tags={item.tags}
-              className="border-t border-border-subtle pt-4"
-            />
+            <TagList tags={item.tags} />
           </div>
         </div>
       </BentoCard>

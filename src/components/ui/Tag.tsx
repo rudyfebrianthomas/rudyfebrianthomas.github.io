@@ -1,6 +1,6 @@
 export function Tag({ children }: { children: string }) {
   return (
-    <span className="inline-flex items-center rounded-full border border-border-subtle bg-surface-container px-2.5 py-0.5 font-mono text-label-sm text-on-surface-variant">
+    <span className="inline-flex items-center rounded-md bg-surface-container/80 px-2.5 py-0.5 font-mono text-label-sm text-on-surface-variant">
       {children}
     </span>
   );

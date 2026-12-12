@@ -42,14 +42,14 @@ export function TechStack() {
       : techStackSection.items.filter((item) => item.category === id).length;
 
   return (
-    <Section id="tech-stack" className="gap-6 sm:gap-8">
+    <Section id="tech-stack" className="gap-6">
       <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
         <SectionHeading>{techStackSection.heading}</SectionHeading>
 
         <div
           role="group"
           aria-label={techStackSection.filterGroupLabel}
-          className="flex flex-wrap items-center gap-1 rounded-2xl border border-border-subtle bg-surface-container-low p-1 shadow-(--bento-shadow) sm:rounded-full"
+          className="flex flex-wrap items-center gap-1 rounded-2xl bg-surface-container p-1 sm:rounded-full"
         >
           {techStackSection.filters.map(({ id, label }) => {
             const active = filter === id;
@@ -59,21 +59,21 @@ export function TechStack() {
                 type="button"
                 aria-pressed={active}
                 onClick={() => setFilter(id)}
-                className={`inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 font-mono text-label-sm transition-[background-color,color,transform] duration-150 active:scale-[0.97] ${
+                className={`inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1 font-mono text-label-sm transition-[background-color,color,box-shadow] duration-150 ${
                   active
-                    ? "bg-primary font-medium text-primary-foreground"
+                    ? "bg-surface-container-lowest font-medium text-on-surface shadow-xs"
                     : "text-on-surface-variant hover:text-on-surface"
                 }`}
               >
                 <span>{label}</span>
-                <span className="tabular-nums opacity-75">{countFor(id)}</span>
+                <span className="tabular-nums opacity-65">{countFor(id)}</span>
               </button>
             );
           })}
         </div>
       </div>
 
-      <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
         {visible.map((item) => {
           const icon = TECH_ICON_MAP[item.abbr];
           const hasSvg = Boolean(icon && "src" in icon);
@@ -81,12 +81,12 @@ export function TechStack() {
             <BentoCard
               key={item.abbr}
               as="li"
-              className="flex flex-col gap-3.5 rounded-2xl p-5 hover:-translate-y-0.5"
+              className="flex flex-col gap-3 rounded-2xl p-5"
             >
-              <div className="flex items-start justify-between gap-3">
+              <div className="flex items-center gap-3">
                 <div
                   aria-hidden="true"
-                  className={`flex size-11 shrink-0 items-center justify-center rounded-xl border border-border-subtle ${
+                  className={`flex size-10 shrink-0 items-center justify-center rounded-xl ${
                     hasSvg
                       ? "bg-white dark:bg-zinc-100"
                       : "bg-surface-container text-on-surface"
@@ -96,30 +96,30 @@ export function TechStack() {
                     <Image
                       src={icon.src}
                       alt=""
-                      width={24}
-                      height={24}
-                      className="size-6 object-contain"
+                      width={22}
+                      height={22}
+                      className="size-5.5 object-contain"
                     />
                   ) : (
                     <Icon
                       name={icon?.icon ?? "code"}
-                      className="size-5 text-on-surface"
+                      className="size-4.5 text-on-surface"
                     />
                   )}
                 </div>
-                <span className="rounded-full border border-border-subtle bg-surface-container px-2.5 py-0.5 text-right font-mono text-[11px] text-on-surface-variant">
-                  {item.badge}
-                </span>
+                <div className="min-w-0 flex-1">
+                  <h3 className="truncate text-body-md font-semibold tracking-tight text-on-surface">
+                    {item.name}
+                  </h3>
+                  <p className="truncate font-mono text-label-sm text-on-surface-variant">
+                    {item.badge}
+                  </p>
+                </div>
               </div>
 
-              <div className="flex flex-col gap-1.5">
-                <h3 className="text-body-md font-semibold tracking-tight text-on-surface">
-                  {item.name}
-                </h3>
-                <p className="text-body-sm text-on-surface-variant">
-                  {item.detail}
-                </p>
-              </div>
+              <p className="text-body-sm leading-relaxed text-on-surface-variant">
+                {item.detail}
+              </p>
             </BentoCard>
           );
         })}

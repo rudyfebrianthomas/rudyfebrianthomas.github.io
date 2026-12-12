@@ -11,18 +11,13 @@ export function Footer() {
   const content = getPortfolioContent(locale);
 
   return (
-    <footer className="relative z-10 w-full border-t border-border-subtle bg-surface-container-low/60 py-8 sm:py-10">
-      <div className="mx-auto flex w-full max-w-6xl flex-col items-center justify-between gap-5 px-4 text-center sm:px-6 md:flex-row md:gap-6 md:text-left lg:px-8">
-        <div className="flex flex-col items-center gap-1 md:items-start">
-          <span className="font-mono text-label-md font-semibold tracking-tight text-on-surface">
-            {profile.name} · {profile.roles[0]}
-          </span>
-          <p className="text-body-sm text-on-surface-variant">
-            © <CurrentYear buildYear={new Date().getFullYear()} />{" "}
-            {profile.name}. {content.footer.rights}
-          </p>
-        </div>
-        <div className="flex flex-wrap items-center justify-center gap-1.5">
+    <footer className="relative z-10 w-full border-t border-border-subtle py-8">
+      <div className="mx-auto flex w-full max-w-5xl flex-col items-center justify-between gap-4 px-4 text-center sm:flex-row sm:px-6 sm:text-left">
+        <p className="text-body-sm text-on-surface-variant">
+          © <CurrentYear buildYear={new Date().getFullYear()} /> {profile.name}
+          . {content.footer.rights}
+        </p>
+        <div className="flex flex-wrap items-center justify-center gap-1">
           {socialLinks.map((link) => (
             <a
               key={link.href}
@@ -30,9 +25,9 @@ export function Footer() {
               aria-label={link.label}
               title={link.label}
               {...externalLinkProps(link.external)}
-              className="inline-flex size-10 items-center justify-center rounded-full text-on-surface-variant transition-[transform,background-color,color] duration-150 hover:bg-surface-container hover:text-on-surface active:scale-[0.96]"
+              className="inline-flex size-9 items-center justify-center rounded-lg text-on-surface-variant transition-colors duration-150 hover:bg-surface-container hover:text-on-surface active:scale-[0.95]"
             >
-              <Icon name={link.icon} className="size-4.5" />
+              <Icon name={link.icon} className="size-4" />
             </a>
           ))}
         </div>

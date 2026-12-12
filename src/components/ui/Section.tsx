@@ -6,12 +6,12 @@ type SectionProps = {
   children: ReactNode;
 };
 
-/** Page section with sticky floating-header anchor offset. */
+/** Page section with sticky-header anchor offset. */
 export function Section({ id, className = "", children }: SectionProps) {
   return (
     <section
       id={id}
-      className={`flex scroll-mt-28 flex-col ${className}`}
+      className={`flex scroll-mt-24 flex-col ${className}`}
     >
       {children}
     </section>

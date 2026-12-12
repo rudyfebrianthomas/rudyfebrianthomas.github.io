@@ -13,7 +13,7 @@ export function LanguageToggle() {
       onClick={() => setLocale(nextLocale)}
       aria-label={content.header.languageToggleLabel}
       title={content.header.languageToggleLabel}
-      className="flex size-9 cursor-pointer items-center justify-center rounded-full border border-border-subtle bg-surface-container font-mono text-label-sm font-semibold uppercase text-on-surface-variant transition-[transform,background-color,color,border-color] duration-150 hover:border-border-strong hover:bg-surface-container-high hover:text-on-surface active:scale-[0.96]"
+      className="flex size-8 cursor-pointer items-center justify-center rounded-lg font-mono text-label-sm font-semibold uppercase text-on-surface-variant transition-colors duration-150 hover:bg-surface-container hover:text-on-surface active:scale-[0.95]"
     >
       {locale.toUpperCase()}
     </button>

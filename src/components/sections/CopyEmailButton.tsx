@@ -33,11 +33,11 @@ export function CopyEmailButton({ email }: { email: string }) {
         copied ? contactSection.copiedEmail : contactSection.copyEmail
       }
       title={copied ? contactSection.copiedEmail : contactSection.copyEmail}
-      className="flex min-h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-2xl border border-border-subtle bg-surface-container/70 text-on-surface-variant transition-[transform,background-color,color,border-color] duration-150 hover:border-border-strong hover:bg-surface-container hover:text-on-surface active:scale-[0.95]"
+      className="flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-lg text-on-surface-variant transition-colors duration-150 hover:bg-surface-container hover:text-on-surface active:scale-[0.95]"
     >
       <Icon
         name={copied ? "check" : "copy"}
-        className={copied ? "size-4 text-status-available" : "size-4"}
+        className={`size-4 ${copied ? "text-status-available" : ""}`}
       />
     </button>
   );
