@@ -251,10 +251,6 @@ const ID_TECH_TRANSLATIONS: Record<
     badge: "IDE Agentik",
     detail: "Lingkungan pengembangan agentik Google Antigravity untuk merancang, membangun, dan memverifikasi aplikasi.",
   },
-  GM: {
-    badge: "Model & API AI",
-    detail: "Model Google Gemini dan SDK @google/genai untuk aplikasi AI multimodal dan alur kerja engineering.",
-  },
 };
 
 const ID_PROJECT_DESCRIPTIONS: Record<string, string> = {

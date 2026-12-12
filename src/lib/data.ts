@@ -313,14 +313,6 @@ export const techItems: readonly TechItem[] = [
     badge: "Agentic IDE",
     category: "tools",
   },
-  {
-    abbr: "GM",
-    name: "Gemini",
-    detail:
-      "Google Gemini models and @google/genai SDK for multimodal AI apps and engineering workflows.",
-    badge: "AI Model & API",
-    category: "tools",
-  },
 ];
 
 export type ProjectItem = {

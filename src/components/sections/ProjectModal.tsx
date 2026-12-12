@@ -53,7 +53,7 @@ export function ProjectModal({
         aria-modal="true"
         aria-labelledby={titleId}
         data-lenis-prevent
-        className="relative flex max-h-[90vh] w-full max-w-2xl flex-col overflow-y-auto rounded-3xl border border-border-subtle bg-surface-container-low shadow-2xl motion-safe:animate-in motion-safe:fade-in-0 motion-safe:zoom-in-95 motion-safe:duration-200"
+        className="relative flex max-h-[90vh] w-full max-w-2xl flex-col overflow-y-auto rounded-3xl border-2 border-border-subtle bg-surface-container-low shadow-2xl motion-safe:animate-in motion-safe:fade-in-0 motion-safe:zoom-in-95 motion-safe:duration-200"
       >
         <div className="relative aspect-16/10 w-full shrink-0 overflow-hidden border-b border-border-subtle bg-surface-container">
           <Image

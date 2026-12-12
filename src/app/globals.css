@@ -13,8 +13,8 @@
   --surface-container: #efeff2;
   --surface-container-high: #e4e4e7;
   --surface-container-highest: #d4d4d8;
-  --border-subtle: rgba(202, 138, 4, 0.36);
-  --border-strong: rgba(180, 118, 0, 0.72);
+  --border-subtle: rgba(217, 107, 6, 0.42);
+  --border-strong: rgba(194, 88, 0, 0.8);
   --on-surface: #09090b;
   --on-surface-variant: #52525b;
   --primary: #18181b;
@@ -23,7 +23,7 @@
   --secondary: #18181b;
   --status-available: #16a34a;
   --bento-shadow: 0 1px 2px rgba(9, 9, 11, 0.03);
-  --bento-shadow-hover: 0 6px 20px -8px rgba(202, 138, 4, 0.18);
+  --bento-shadow-hover: 0 8px 24px -8px rgba(217, 107, 6, 0.22);
   --ease-ui: cubic-bezier(0.23, 1, 0.32, 1);
   color-scheme: light;
 }
@@ -37,8 +37,8 @@ html.dark {
   --surface-container: #18181c;
   --surface-container-high: #222228;
   --surface-container-highest: #2e2e36;
-  --border-subtle: rgba(245, 184, 0, 0.28);
-  --border-strong: rgba(250, 204, 21, 0.62);
+  --border-subtle: rgba(249, 138, 16, 0.38);
+  --border-strong: rgba(251, 160, 44, 0.78);
   --on-surface: #fafafa;
   --on-surface-variant: #a1a1aa;
   --primary: #fafafa;
@@ -46,8 +46,8 @@ html.dark {
   --primary-soft: rgba(255, 255, 255, 0.07);
   --secondary: #e4e4e7;
   --status-available: #4ade80;
-  --bento-shadow: 0 1px 0 rgba(250, 204, 21, 0.08) inset;
-  --bento-shadow-hover: 0 6px 24px -10px rgba(245, 184, 0, 0.2);
+  --bento-shadow: 0 1px 0 rgba(251, 160, 44, 0.1) inset;
+  --bento-shadow-hover: 0 8px 28px -10px rgba(249, 138, 16, 0.26);
   --ease-ui: cubic-bezier(0.23, 1, 0.32, 1);
   color-scheme: dark;
 }
@@ -135,7 +135,7 @@ body {
   .bento-card {
     position: relative;
     background-color: var(--surface-container-low);
-    border: 1px solid var(--border-subtle);
+    border: 2px solid var(--border-subtle);
     box-shadow: var(--bento-shadow);
     transition:
       border-color 180ms var(--ease-ui),

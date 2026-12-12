@@ -6,7 +6,7 @@ import { profile } from "@/lib/data";
 import { getPortfolioContent, useLocale } from "@/lib/i18n";
 
 const fieldClass =
-  "min-w-0 rounded-xl border border-border-subtle bg-surface-container/80 px-3.5 py-2.5 text-base text-on-surface transition-colors duration-150 placeholder:text-on-surface-variant/75 focus-visible:border-border-strong focus-visible:bg-surface-container-lowest focus-visible:ring-2 focus-visible:ring-border-strong/30 focus-visible:outline-hidden md:text-body-sm";
+  "min-w-0 rounded-xl border-2 border-border-subtle bg-surface-container/80 px-3.5 py-2.5 text-base text-on-surface transition-colors duration-150 placeholder:text-on-surface-variant/75 focus-visible:border-border-strong focus-visible:bg-surface-container-lowest focus-visible:ring-2 focus-visible:ring-border-strong/30 focus-visible:outline-hidden md:text-body-sm";
 
 function FormField({
   id,
