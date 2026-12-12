@@ -64,12 +64,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             __html: `try{var t=localStorage.getItem("theme");if(t==="light")document.documentElement.classList.remove("dark");else if(t==="dark")document.documentElement.classList.add("dark");var l=localStorage.getItem("locale");if(l==="id")document.documentElement.lang="id"}catch(e){}`,
           }}
         />
-        {/* App Router root layout applies to every page, so the rule's single-page concern doesn't apply. */}
-        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap"
-        />
       </head>
       <body className="relative flex min-h-full flex-col bg-background font-sans text-body-md text-on-surface transition-colors duration-200 selection:bg-primary selection:text-primary-foreground">
         {children}

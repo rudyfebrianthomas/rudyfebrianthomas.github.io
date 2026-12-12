@@ -22,8 +22,8 @@ export function Education() {
             <PeriodBadge period={item.period} />
             <p className="flex items-start gap-2.5 text-body-md font-medium text-on-surface">
               <Icon
-                name="school"
-                className="mt-0.5 shrink-0 text-[18px] text-on-surface-variant"
+                name="graduation-cap"
+                className="mt-0.5 size-4.5 text-on-surface-variant"
               />
               <span>{item.school}</span>
             </p>

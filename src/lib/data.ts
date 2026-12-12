@@ -1,3 +1,5 @@
+import type { IconName } from "@/components/ui/Icon";
+
 export const profile = {
   name: "Rudy Febrian Thomas",
   roles: [
@@ -20,18 +22,18 @@ export const profile = {
 
 export type SocialLink = {
   href: string;
-  icon: string;
+  icon: IconName;
   label: string;
   external?: boolean;
 };
 
 export const socialLinks: readonly SocialLink[] = [
-  { href: profile.github, icon: "code", label: "GitHub", external: true },
-  { href: profile.linkedin, icon: "share", label: "LinkedIn", external: true },
-  { href: profile.youtube, icon: "smart_display", label: "YouTube", external: true },
-  { href: profile.instagram, icon: "photo_camera", label: "Instagram", external: true },
+  { href: profile.github, icon: "github", label: "GitHub", external: true },
+  { href: profile.linkedin, icon: "linkedin", label: "LinkedIn", external: true },
+  { href: profile.youtube, icon: "youtube", label: "YouTube", external: true },
+  { href: profile.instagram, icon: "instagram", label: "Instagram", external: true },
   { href: `mailto:${profile.email}`, icon: "mail", label: "Email", external: true },
-  { href: profile.whatsapp, icon: "call", label: "WhatsApp", external: true },
+  { href: profile.whatsapp, icon: "whatsapp", label: "WhatsApp", external: true },
 ];
 
 export type NavLink = {

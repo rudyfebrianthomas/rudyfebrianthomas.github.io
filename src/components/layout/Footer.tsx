@@ -32,7 +32,7 @@ export function Footer() {
               {...externalLinkProps(link.external)}
               className="inline-flex size-10 items-center justify-center rounded-full text-on-surface-variant transition-[transform,background-color,color] duration-150 hover:bg-surface-container hover:text-on-surface active:scale-[0.96]"
             >
-              <Icon name={link.icon} className="text-[20px]" />
+              <Icon name={link.icon} className="size-4.5" />
             </a>
           ))}
         </div>

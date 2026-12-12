@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import { BentoCard } from "@/components/ui/BentoCard";
-import { Icon } from "@/components/ui/Icon";
+import { Icon, type IconName } from "@/components/ui/Icon";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import type { TechCategory } from "@/lib/data";
@@ -11,7 +11,7 @@ import { getPortfolioContent, useLocale } from "@/lib/i18n";
 
 const TECH_ICON_MAP: Record<
   string,
-  { src: string } | { material: string }
+  { src: string } | { icon: IconName }
 > = {
   RE: { src: "/icons/tech/react.svg" },
   NX: { src: "/icons/tech/nextjs.svg" },
@@ -21,10 +21,10 @@ const TECH_ICON_MAP: Record<
   ND: { src: "/icons/tech/nodejs.svg" },
   TS: { src: "/icons/tech/typescript.svg" },
   HC: { src: "/icons/tech/html-5.svg" },
-  AG: { material: "view_kanban" },
+  AG: { icon: "kanban" },
   JC: { src: "/icons/tech/git-icon.svg" },
-  TM: { material: "groups" },
-  LN: { material: "translate" },
+  TM: { icon: "users" },
+  LN: { icon: "languages" },
 };
 
 export function TechStack() {
@@ -102,8 +102,8 @@ export function TechStack() {
                     />
                   ) : (
                     <Icon
-                      name={icon?.material ?? "code"}
-                      className="text-[20px] text-on-surface"
+                      name={icon?.icon ?? "code"}
+                      className="size-5 text-on-surface"
                     />
                   )}
                 </div>

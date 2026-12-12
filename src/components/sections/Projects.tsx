@@ -1,6 +1,6 @@
 "use client";
 
-import { Icon } from "@/components/ui/Icon";
+import { Icon, type IconName } from "@/components/ui/Icon";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import type { ProjectItem } from "@/lib/data";
@@ -21,7 +21,7 @@ function ProjectGroup({
 }: {
   title: string;
   subtitle: string;
-  icon: string;
+  icon: IconName;
   items: readonly ProjectItem[];
   featuredSingle?: boolean;
   labels: LocalizedPortfolioContent["projectsSection"];
@@ -35,7 +35,7 @@ function ProjectGroup({
     <div className="flex flex-col gap-5">
       <div className="flex flex-col justify-between gap-2 border-b border-border-subtle pb-3 sm:flex-row sm:items-center">
         <div className="flex items-center gap-2.5">
-          <Icon name={icon} className="text-[20px] text-on-surface" />
+          <Icon name={icon} className="size-5 text-on-surface" />
           <h3 className="text-headline-md text-on-surface">{title}</h3>
         </div>
         <div className="flex items-center gap-2.5 font-mono text-label-sm text-on-surface-variant">
@@ -85,7 +85,7 @@ export function Projects() {
         <ProjectGroup
           title={projectsSection.professionalTitle}
           subtitle={projectsSection.professionalSubtitle}
-          icon="domain"
+          icon="building"
           items={projectsSection.professional}
           featuredSingle
           labels={projectsSection}

@@ -59,15 +59,15 @@ export function Profile() {
             >
               <span>{profileSection.primaryCta}</span>
               <Icon
-                name="arrow_forward"
-                className="text-[18px] transition-transform duration-150 group-hover:translate-x-0.5"
+                name="arrow-right"
+                className="size-4.5 transition-transform duration-150 group-hover:translate-x-0.5"
               />
             </a>
             <a
               href="#projects"
               className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-border-strong bg-surface-container px-5 py-2.5 text-body-sm font-medium text-on-surface transition-[transform,background-color,border-color] duration-150 hover:bg-surface-container-high active:scale-[0.97]"
             >
-              <Icon name="terminal" className="text-[18px]" />
+              <Icon name="terminal" className="size-4.5" />
               <span>{profileSection.secondaryCta}</span>
             </a>
           </div>
@@ -85,7 +85,7 @@ export function Profile() {
             />
             <div className="absolute inset-x-2.5 bottom-2.5 flex items-center justify-between gap-2 rounded-xl border border-white/15 bg-black/55 px-3 py-2 font-mono text-label-sm text-white backdrop-blur-md">
               <span className="inline-flex items-center gap-1">
-                <Icon name="location_on" className="text-[15px]" />
+                <Icon name="map-pin" className="size-3.5" />
                 <span>{profile.location}</span>
               </span>
               <span className="truncate">{contactSection.timezone}</span>
@@ -104,13 +104,13 @@ export function Profile() {
                 <span className="flex min-w-0 items-center gap-2">
                   <Icon
                     name={link.icon}
-                    className="shrink-0 text-[18px] text-on-surface"
+                    className="size-4 text-on-surface"
                   />
                   <span className="truncate">{link.label}</span>
                 </span>
                 <Icon
-                  name="north_east"
-                  className="shrink-0 text-[15px] opacity-60 transition-[transform,opacity] duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100"
+                  name="arrow-up-right"
+                  className="size-3.5 opacity-60 transition-[transform,opacity] duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100"
                 />
               </a>
             </BentoCard>

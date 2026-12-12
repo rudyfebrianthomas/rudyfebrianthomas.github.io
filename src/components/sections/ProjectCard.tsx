@@ -51,7 +51,7 @@ export function ProjectCard({
                 className="size-1.5 shrink-0 rounded-full bg-status-available"
               />
               <span className="truncate">{getHostname(project.demoUrl)}</span>
-              <Icon name="north_east" className="shrink-0 text-[12px]" />
+              <Icon name="arrow-up-right" className="size-3" />
             </a>
           )}
         </div>
@@ -94,7 +94,7 @@ export function ProjectCard({
                 aria-label={repoLabel}
                 className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-border-strong bg-surface-container px-4 py-1.5 text-body-sm font-medium text-on-surface transition-[transform,background-color] duration-150 hover:bg-surface-container-high active:scale-[0.97]"
               >
-                <Icon name="code" className="text-[17px]" />
+                <Icon name="code" className="size-4" />
                 <span>{codeLabel}</span>
               </a>
             )}
@@ -106,7 +106,7 @@ export function ProjectCard({
                 aria-label={visitLabel}
                 className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-primary px-4 py-1.5 text-body-sm font-medium text-primary-foreground transition-[transform,opacity] duration-150 hover:opacity-90 active:scale-[0.97]"
               >
-                <Icon name="north_east" className="text-[17px]" />
+                <Icon name="arrow-up-right" className="size-4" />
                 <span>{liveLabel}</span>
               </a>
             )}

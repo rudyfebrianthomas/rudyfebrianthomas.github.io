@@ -107,8 +107,8 @@ export function ContactForm() {
           className="flex items-start gap-2 rounded-xl border border-border-strong bg-surface-container p-3 font-mono text-label-sm text-on-surface"
         >
           <Icon
-            name="done_all"
-            className="mt-0.5 shrink-0 text-[18px] text-status-available"
+            name="check-double"
+            className="mt-0.5 size-4.5 text-status-available"
           />
           <span>{form.sentBanner}</span>
         </p>
@@ -118,7 +118,7 @@ export function ContactForm() {
           type="submit"
           className="inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-full bg-primary px-5 py-2.5 text-body-sm font-semibold text-primary-foreground transition-[transform,opacity] duration-150 hover:opacity-90 active:scale-[0.985]"
         >
-          <Icon name="send" className="text-[18px]" />
+          <Icon name="send" className="size-4" />
           <span>{form.submitButton}</span>
         </button>
         <p className="text-center font-mono text-label-sm text-on-surface-variant">

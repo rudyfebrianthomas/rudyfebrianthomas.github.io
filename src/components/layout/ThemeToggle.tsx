@@ -49,8 +49,8 @@ export function ThemeToggle() {
       className="flex size-9 cursor-pointer items-center justify-center rounded-full border border-border-subtle bg-surface-container text-on-surface-variant transition-[transform,background-color,color,border-color] duration-150 hover:border-border-strong hover:bg-surface-container-high hover:text-on-surface active:scale-[0.96]"
     >
       <Icon
-        name={isDark ? "dark_mode" : "light_mode"}
-        className="text-[18px]"
+        name={isDark ? "moon" : "sun"}
+        className="size-4.5"
       />
     </button>
   );

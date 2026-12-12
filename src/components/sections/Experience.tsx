@@ -38,8 +38,8 @@ export function Experience() {
             <PeriodBadge period={item.period} />
             <p className="flex items-start gap-2.5 text-body-md font-medium text-on-surface">
               <Icon
-                name="account_balance"
-                className="mt-0.5 shrink-0 text-[18px] text-on-surface-variant"
+                name="building"
+                className="mt-0.5 size-4.5 text-on-surface-variant"
               />
               <span>{item.company}</span>
             </p>
@@ -69,8 +69,8 @@ export function Experience() {
                 className="flex items-start gap-3 px-4 py-3.5 text-body-sm text-on-surface"
               >
                 <Icon
-                  name="arrow_right_alt"
-                  className="mt-0.5 shrink-0 text-[18px] text-on-surface-variant"
+                  name="arrow-right"
+                  className="mt-0.5 size-4 text-on-surface-variant"
                 />
                 <span>
                   <Highlight text={highlight} />

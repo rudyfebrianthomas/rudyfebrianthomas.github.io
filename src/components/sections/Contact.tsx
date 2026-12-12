@@ -1,7 +1,7 @@
 "use client";
 
 import { BentoCard } from "@/components/ui/BentoCard";
-import { Icon } from "@/components/ui/Icon";
+import { Icon, type IconName } from "@/components/ui/Icon";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { profile } from "@/lib/data";
@@ -21,7 +21,7 @@ function ContactInfoRow({
   href,
   external,
 }: {
-  icon: string;
+  icon: IconName;
   title: string;
   subtitle: string;
   href?: string;
@@ -30,7 +30,7 @@ function ContactInfoRow({
   const content = (
     <>
       <span className="flex min-w-0 items-center gap-3">
-        <Icon name={icon} className="shrink-0 text-[20px] text-on-surface" />
+        <Icon name={icon} className="size-4.5 text-on-surface" />
         <span className="flex min-w-0 flex-col font-mono text-label-sm">
           <span className="truncate font-medium text-on-surface">{title}</span>
           <span className="truncate text-on-surface-variant">{subtitle}</span>
@@ -38,8 +38,8 @@ function ContactInfoRow({
       </span>
       {href && (
         <Icon
-          name="open_in_new"
-          className="ml-2 shrink-0 text-[18px] text-on-surface-variant transition-colors group-hover:text-on-surface"
+          name="external-link"
+          className="ml-2 size-4 text-on-surface-variant transition-colors group-hover:text-on-surface"
         />
       )}
     </>
@@ -85,14 +85,14 @@ export function Contact() {
               <CopyEmailButton email={profile.email} />
             </div>
             <ContactInfoRow
-              icon="call"
+              icon="whatsapp"
               title={profile.phone}
               subtitle={contactSection.phoneSubtitle}
               href={profile.whatsapp}
               external
             />
             <ContactInfoRow
-              icon="location_on"
+              icon="map-pin"
               title={profile.location}
               subtitle={contactSection.timezone}
             />

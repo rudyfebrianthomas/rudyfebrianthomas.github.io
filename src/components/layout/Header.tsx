@@ -106,7 +106,7 @@ export function Header() {
             href={profile.resumeUrl}
             className="hidden h-9 items-center gap-1.5 rounded-full bg-primary px-3.5 text-body-sm font-medium text-primary-foreground transition-[transform,opacity] duration-150 hover:opacity-90 active:scale-[0.97] sm:inline-flex"
           >
-            <Icon name="download" className="text-[16px]" />
+            <Icon name="download" className="size-4" />
             <span>{content.header.resumeLabel}</span>
           </a>
           <button
@@ -123,7 +123,7 @@ export function Header() {
           >
             <Icon
               name={menuOpen ? "close" : "menu"}
-              className="text-[18px]"
+              className="size-4.5"
             />
           </button>
         </div>
@@ -154,8 +154,8 @@ export function Header() {
                 >
                   <span>{link.label}</span>
                   <Icon
-                    name="arrow_forward"
-                    className="text-[16px] text-on-surface-variant"
+                    name="arrow-right"
+                    className="size-4 text-on-surface-variant"
                   />
                 </a>
               );
@@ -166,7 +166,7 @@ export function Header() {
             onClick={() => setMenuOpen(false)}
             className="mt-2.5 flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-primary px-4 py-2.5 text-body-sm font-semibold text-primary-foreground transition-[transform,opacity] duration-150 hover:opacity-90 active:scale-[0.98]"
           >
-            <Icon name="download" className="text-[18px]" />
+            <Icon name="download" className="size-4.5" />
             <span>{content.header.resumeLabel}</span>
           </a>
         </div>
