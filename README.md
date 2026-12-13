@@ -87,7 +87,7 @@ Configured in `vitest.config.mts` with `resolve.tsconfigPaths`, `jsdom`, V8 cove
 - `tests/components/sections/`: `Profile`, `Experience`, `Education`, `TechStack`, `Contact` / `ContactForm` / `CopyEmailButton`, and `Projects` / `ProjectCard` / `ProjectModal` flows.
 - `tests/components/ui/`: `Icon`, `SocialLinks`, and UI primitives (`BentoCard`, `PeriodBadge`, `Section`, `SectionHeading`, `Tag`, `TagList`).
 - `tests/hooks/`: `useActiveSection` (`IntersectionObserver` sorting & cleanup) and `useIsClient`.
-- `tests/lib/`: `ambient-wave`, `data` integrity, `i18n` (`getPortfolioContent`, `useLocale`), `motion`, and `url`.
+- `tests/lib/`: `ambient-wave`, `data` integrity, `i18n` (`getPortfolioContent`, `useLocale`), `motion`, `tech-icons`, and `url`.
 
 ## 📦 Deployment
 
@@ -132,6 +132,7 @@ Configured in `vitest.config.mts` with `resolve.tsconfigPaths`, `jsdom`, V8 cove
 │       ├── data.ts          # Typed portfolio data, TechAbbr & ProjectId unions
 │       ├── i18n.ts          # EN/ID localization hook and copy
 │       ├── motion.ts        # Shared easing, spring, and viewport constants
+│       ├── tech-icons.ts    # Typed TechAbbr vector icon and brand color map
 │       └── url.ts           # Hostname formatting and external link helpers
 └── tests/
     ├── setup.ts             # Testing Library cleanup, DOM polyfills, and storage/html reset
@@ -141,7 +142,7 @@ Configured in `vitest.config.mts` with `resolve.tsconfigPaths`, `jsdom`, V8 cove
     │   ├── sections/        # Contact, Education, Experience, Profile, Projects, TechStack tests
     │   └── ui/              # Icon, SocialLinks, primitives tests
     ├── hooks/               # useActiveSection, useIsClient tests
-    └── lib/                 # ambient-wave, data, i18n, motion, url tests
+    └── lib/                 # ambient-wave, data, i18n, motion, tech-icons, url tests
 ```
 
 ## 📄 License

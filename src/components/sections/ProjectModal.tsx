@@ -9,7 +9,7 @@ import { TagList } from "@/components/ui/Tag";
 import { useIsClient } from "@/hooks/useIsClient";
 import type { ProjectItem } from "@/lib/data";
 import { EASE_UI, MODAL_SPRING } from "@/lib/motion";
-import { getHostname } from "@/lib/url";
+import { externalLinkProps, getHostname } from "@/lib/url";
 
 export function ProjectModal({
   project,
@@ -161,8 +161,7 @@ export function ProjectModal({
                     {project.demoUrl && (
                       <a
                         href={project.demoUrl}
-                        target="_blank"
-                        rel="noreferrer"
+                        {...externalLinkProps(true)}
                         aria-label={visitLabel}
                         className="inline-flex w-fit max-w-full items-center gap-2 font-mono text-label-sm text-on-surface-variant transition-colors hover:text-on-surface"
                       >
@@ -195,8 +194,7 @@ export function ProjectModal({
                       {project.repoUrl && (
                         <a
                           href={project.repoUrl}
-                          target="_blank"
-                          rel="noreferrer"
+                          {...externalLinkProps(true)}
                           aria-label={repoLabel}
                           className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-surface-container px-4 py-1.5 text-body-sm font-medium text-on-surface transition-colors duration-150 hover:bg-surface-container-high active:scale-[0.97]"
                         >
@@ -207,8 +205,7 @@ export function ProjectModal({
                       {project.demoUrl && (
                         <a
                           href={project.demoUrl}
-                          target="_blank"
-                          rel="noreferrer"
+                          {...externalLinkProps(true)}
                           aria-label={visitLabel}
                           className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-primary px-4 py-1.5 text-body-sm font-medium text-primary-foreground transition-[transform,opacity] duration-150 hover:opacity-90 active:scale-[0.97]"
                         >

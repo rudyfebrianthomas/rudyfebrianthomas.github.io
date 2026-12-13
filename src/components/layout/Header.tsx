@@ -4,20 +4,13 @@ import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { Icon } from "@/components/ui/Icon";
 import { useActiveSection } from "@/hooks/useActiveSection";
-import { profile } from "@/lib/data";
+import { navLinks, profile } from "@/lib/data";
 import { getPortfolioContent, useLocale } from "@/lib/i18n";
 import { EASE_UI, NAV_SPRING } from "@/lib/motion";
 import { LanguageToggle } from "./LanguageToggle";
 import { ThemeToggle } from "./ThemeToggle";
 
-const SECTION_IDS = [
-  "profile",
-  "experience",
-  "education",
-  "tech-stack",
-  "projects",
-  "contact",
-] as const;
+const SECTION_IDS = navLinks.map((link) => link.href.slice(1));
 
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
