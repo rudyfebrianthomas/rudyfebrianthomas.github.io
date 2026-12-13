@@ -43,7 +43,6 @@ html.dark {
   --status-available: #4ade80;
   --bento-shadow: 0 1px 0 rgba(251, 160, 44, 0.1) inset;
   --bento-shadow-hover: 0 8px 28px -10px rgba(249, 138, 16, 0.26);
-  --ease-ui: cubic-bezier(0.23, 1, 0.32, 1);
   color-scheme: dark;
 }
 
