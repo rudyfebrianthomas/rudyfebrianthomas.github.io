@@ -1,10 +1,4 @@
-import type { ReactNode } from "react";
-
-type BentoCardProps = {
-  as?: "div" | "article" | "li";
-  className?: string;
-  children: ReactNode;
-};
+import type { BentoCardProps } from "@/types/ui";
 
 /** Clean monochrome Bento container with subtle border and elevation. */
 export function BentoCard({

@@ -1,12 +1,14 @@
 "use client";
 
 import { BentoCard } from "@/components/ui/BentoCard";
-import { Icon, type IconName } from "@/components/ui/Icon";
+import { Icon } from "@/components/ui/Icon";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import type { TechCategory } from "@/lib/data";
-import { getPortfolioContent, useLocale } from "@/lib/i18n";
+import { useLocale } from "@/hooks/useLocale";
+import { getPortfolioContent } from "@/lib/i18n";
 import { TECH_ICON_MAP } from "@/lib/tech-icons";
+import type { TechCategory } from "@/types/portfolio";
+import type { IconName } from "@/types/ui";
 
 const CATEGORY_ORDER: readonly { id: TechCategory; icon: IconName }[] = [
   { id: "languages", icon: "code" },

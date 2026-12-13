@@ -1,8 +1,9 @@
 "use client";
 
 import { SocialLinks } from "@/components/ui/SocialLinks";
+import { useLocale } from "@/hooks/useLocale";
 import { profile } from "@/lib/data";
-import { getPortfolioContent, useLocale } from "@/lib/i18n";
+import { getPortfolioContent } from "@/lib/i18n";
 import { CurrentYear } from "./CurrentYear";
 
 export function Footer() {

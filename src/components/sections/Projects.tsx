@@ -4,13 +4,11 @@ import { motion } from "motion/react";
 import { useState } from "react";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import type { ProjectId, ProjectItem } from "@/lib/data";
-import {
-  getPortfolioContent,
-  type LocalizedPortfolioContent,
-  useLocale,
-} from "@/lib/i18n";
+import { useLocale } from "@/hooks/useLocale";
+import { getPortfolioContent } from "@/lib/i18n";
 import { EASE_UI } from "@/lib/motion";
+import type { LocalizedPortfolioContent } from "@/types/i18n";
+import type { ProjectId, ProjectItem } from "@/types/portfolio";
 import { ProjectCard } from "./ProjectCard";
 import { ProjectModal } from "./ProjectModal";
 

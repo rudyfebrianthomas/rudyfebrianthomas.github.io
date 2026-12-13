@@ -6,7 +6,8 @@ import { PeriodBadge } from "@/components/ui/PeriodBadge";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { TagList } from "@/components/ui/Tag";
-import { getPortfolioContent, useLocale } from "@/lib/i18n";
+import { useLocale } from "@/hooks/useLocale";
+import { getPortfolioContent } from "@/lib/i18n";
 
 /** Renders `**bold**` segments from trusted, static copy as <strong>. */
 function Highlight({ text }: { text: string }) {

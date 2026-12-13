@@ -1,12 +1,14 @@
 "use client";
 
 import { BentoCard } from "@/components/ui/BentoCard";
-import { Icon, type IconName } from "@/components/ui/Icon";
+import { Icon } from "@/components/ui/Icon";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { useLocale } from "@/hooks/useLocale";
 import { profile } from "@/lib/data";
-import { getPortfolioContent, useLocale } from "@/lib/i18n";
+import { getPortfolioContent } from "@/lib/i18n";
 import { externalLinkProps } from "@/lib/url";
+import type { IconName } from "@/types/ui";
 import { ContactForm } from "./ContactForm";
 import { CopyEmailButton } from "./CopyEmailButton";
 

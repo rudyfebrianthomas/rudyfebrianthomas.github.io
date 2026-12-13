@@ -2,18 +2,14 @@ import Image from "next/image";
 import { BentoCard } from "@/components/ui/BentoCard";
 import { Icon } from "@/components/ui/Icon";
 import { Tag } from "@/components/ui/Tag";
-import type { ProjectItem } from "@/lib/data";
 import { getHostname } from "@/lib/url";
+import type { ProjectCardProps } from "@/types/ui";
 
 export function ProjectCard({
   project,
   openLabel,
   onSelect,
-}: {
-  project: ProjectItem;
-  openLabel: string;
-  onSelect: () => void;
-}) {
+}: ProjectCardProps) {
   const visibleTags = project.stack.slice(0, 3);
   const extraCount = project.stack.length - visibleTags.length;
 

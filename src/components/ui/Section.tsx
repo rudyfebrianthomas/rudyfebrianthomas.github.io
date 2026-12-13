@@ -1,15 +1,8 @@
 "use client";
 
 import { motion } from "motion/react";
-import type { ReactNode } from "react";
 import { EASE_UI, VIEWPORT_ONCE } from "@/lib/motion";
-
-type SectionProps = {
-  id: string;
-  immediate?: boolean;
-  className?: string;
-  children: ReactNode;
-};
+import type { SectionProps } from "@/types/ui";
 
 /** Page section with sticky-header anchor offset and smooth entrance. */
 export function Section({

@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { Icon } from "@/components/ui/Icon";
-import { getPortfolioContent, useLocale } from "@/lib/i18n";
+import { useLocale } from "@/hooks/useLocale";
+import { getPortfolioContent } from "@/lib/i18n";
 
 export function CopyEmailButton({ email }: { email: string }) {
   const [copied, setCopied] = useState(false);

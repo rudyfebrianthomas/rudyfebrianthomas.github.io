@@ -5,8 +5,9 @@ import { BentoCard } from "@/components/ui/BentoCard";
 import { Icon } from "@/components/ui/Icon";
 import { Section } from "@/components/ui/Section";
 import { SocialLinks } from "@/components/ui/SocialLinks";
+import { useLocale } from "@/hooks/useLocale";
 import { profile } from "@/lib/data";
-import { getPortfolioContent, useLocale } from "@/lib/i18n";
+import { getPortfolioContent } from "@/lib/i18n";
 
 export function Profile() {
   const [locale] = useLocale();

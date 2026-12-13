@@ -2,7 +2,8 @@
 
 import { useSyncExternalStore } from "react";
 import { Icon } from "@/components/ui/Icon";
-import { getPortfolioContent, useLocale } from "@/lib/i18n";
+import { useLocale } from "@/hooks/useLocale";
+import { getPortfolioContent } from "@/lib/i18n";
 
 function subscribe(callback: () => void) {
   const observer = new MutationObserver(callback);

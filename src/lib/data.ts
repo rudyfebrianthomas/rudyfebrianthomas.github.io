@@ -1,4 +1,12 @@
-import type { IconName } from "@/components/ui/Icon";
+import type {
+  EducationItem,
+  ExperienceItem,
+  NavLink,
+  ProjectItem,
+  SocialLink,
+  TechFilter,
+  TechItem,
+} from "@/types/portfolio";
 
 export const profile = {
   name: "Rudy Febrian Thomas",
@@ -20,13 +28,6 @@ export const profile = {
   resumeUrl: "https://drive.google.com/uc?export=download&id=1KLzxsuzFp-kzC2-HlqaYeKcFy6Le0esp",
 } as const;
 
-export type SocialLink = {
-  href: string;
-  icon: IconName;
-  label: string;
-  external?: boolean;
-};
-
 export const socialLinks: readonly SocialLink[] = [
   { href: profile.github, icon: "github", label: "GitHub", external: true },
   { href: profile.linkedin, icon: "linkedin", label: "LinkedIn", external: true },
@@ -36,11 +37,6 @@ export const socialLinks: readonly SocialLink[] = [
   { href: profile.whatsapp, icon: "whatsapp", label: "WhatsApp", external: true },
 ];
 
-export type NavLink = {
-  href: string;
-  label: string;
-};
-
 export const navLinks: readonly NavLink[] = [
   { href: "#profile", label: "Profile" },
   { href: "#experience", label: "Experience" },
@@ -49,16 +45,6 @@ export const navLinks: readonly NavLink[] = [
   { href: "#projects", label: "Projects" },
   { href: "#contact", label: "Contact" },
 ];
-
-export type ExperienceItem = {
-  title: string;
-  tenure: string;
-  company: string;
-  period: string;
-  description: string;
-  highlights: readonly string[];
-  tags: readonly string[];
-};
 
 export const experience: ExperienceItem = {
   title: "Frontend Web Developer",
@@ -84,14 +70,6 @@ export const experience: ExperienceItem = {
   ],
 };
 
-export type EducationItem = {
-  degree: string;
-  school: string;
-  period: string;
-  description: string;
-  tags: readonly string[];
-};
-
 export const education: EducationItem = {
   degree: "Bachelor's Degree in Computer Science / Informatics",
   school: "Universitas Indraprasta PGRI (UNINDRA) · Jakarta, Indonesia",
@@ -106,26 +84,12 @@ export const education: EducationItem = {
   ],
 };
 
-export type TechCategory = "languages" | "frameworks" | "databases" | "tools";
-
-export type TechFilter = {
-  id: TechCategory;
-  label: string;
-};
-
 export const techFilters: readonly TechFilter[] = [
   { id: "languages", label: "Languages" },
   { id: "frameworks", label: "Frameworks & Libraries" },
   { id: "databases", label: "Databases & ORM" },
   { id: "tools", label: "Tools & Environment" },
 ];
-
-type TechItemBase = {
-  abbr: string;
-  name: string;
-  detail: string;
-  category: TechCategory;
-};
 
 export const techItems = [
   {
@@ -289,21 +253,7 @@ export const techItems = [
       "Google Antigravity agentic development environment for planning, building, and verifying apps.",
     category: "tools",
   },
-] as const satisfies readonly TechItemBase[];
-
-export type TechAbbr = (typeof techItems)[number]["abbr"];
-export type TechItem = Omit<TechItemBase, "abbr"> & { abbr: TechAbbr };
-
-type ProjectItemBase = {
-  id: string;
-  name: string;
-  image: string;
-  imageAlt: string;
-  description: string;
-  stack: readonly string[];
-  repoUrl?: string | null;
-  demoUrl?: string | null;
-};
+] as const satisfies readonly TechItem[];
 
 export const professionalProjects = [
   {
@@ -324,7 +274,7 @@ export const professionalProjects = [
     repoUrl: null,
     demoUrl: "https://www.cimbocto.co.id/",
   },
-] as const satisfies readonly ProjectItemBase[];
+] as const satisfies readonly ProjectItem[];
 
 export const personalProjects = [
   {
@@ -465,10 +415,5 @@ export const personalProjects = [
     repoUrl: "https://github.com/rudyfebrianthomas/rft-compress",
     demoUrl: "https://rft-compress.vercel.app/",
   },
-] as const satisfies readonly ProjectItemBase[];
-
-export type ProjectId =
-  | (typeof professionalProjects)[number]["id"]
-  | (typeof personalProjects)[number]["id"];
-export type ProjectItem = Omit<ProjectItemBase, "id"> & { id: ProjectId };
+] as const satisfies readonly ProjectItem[];
 

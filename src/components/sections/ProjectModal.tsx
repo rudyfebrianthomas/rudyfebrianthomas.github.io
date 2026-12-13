@@ -2,14 +2,15 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import Image from "next/image";
-import { useEffect, useId, useRef } from "react";
+import { useId, useRef } from "react";
 import { createPortal } from "react-dom";
 import { Icon } from "@/components/ui/Icon";
 import { TagList } from "@/components/ui/Tag";
 import { useIsClient } from "@/hooks/useIsClient";
-import type { ProjectItem } from "@/lib/data";
+import { useModalBehavior } from "@/hooks/useModalBehavior";
 import { EASE_UI, MODAL_SPRING } from "@/lib/motion";
 import { externalLinkProps, getHostname } from "@/lib/url";
+import type { ProjectModalProps } from "@/types/ui";
 
 export function ProjectModal({
   project,
@@ -25,75 +26,20 @@ export function ProjectModal({
   onPrev,
   onNext,
   onClose,
-}: {
-  project: ProjectItem | null;
-  currentIndex: number;
-  totalCount: number;
-  repoLabel: string;
-  visitLabel: string;
-  codeLabel: string;
-  liveLabel: string;
-  closeLabel: string;
-  prevLabel: string;
-  nextLabel: string;
-  onPrev: () => void;
-  onNext: () => void;
-  onClose: () => void;
-}) {
+}: ProjectModalProps) {
   const titleId = useId();
   const isClient = useIsClient();
   const isOpen = project !== null;
   const closeButtonRef = useRef<HTMLButtonElement>(null);
 
-  useEffect(() => {
-    if (!isOpen) return;
-
-    const previouslyFocused =
-      document.activeElement instanceof HTMLElement
-        ? document.activeElement
-        : null;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-
-    const raf = requestAnimationFrame(() => {
-      closeButtonRef.current?.focus({ preventScroll: true });
-    });
-
-    return () => {
-      cancelAnimationFrame(raf);
-      document.body.style.overflow = previousOverflow;
-      previouslyFocused?.focus({ preventScroll: true });
-    };
-  }, [isOpen]);
-
-  useEffect(() => {
-    if (!isOpen) return;
-
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        onClose();
-      } else if (
-        e.key === "ArrowLeft" &&
-        totalCount > 1 &&
-        !e.altKey &&
-        !e.ctrlKey &&
-        !e.metaKey
-      ) {
-        onPrev();
-      } else if (
-        e.key === "ArrowRight" &&
-        totalCount > 1 &&
-        !e.altKey &&
-        !e.ctrlKey &&
-        !e.metaKey
-      ) {
-        onNext();
-      }
-    };
-
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [isOpen, totalCount, onClose, onPrev, onNext]);
+  useModalBehavior({
+    isOpen,
+    totalCount,
+    closeButtonRef,
+    onPrev,
+    onNext,
+    onClose,
+  });
 
   if (!isClient) return null;
 

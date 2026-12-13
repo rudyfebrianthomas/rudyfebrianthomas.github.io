@@ -1,6 +1,7 @@
 "use client";
 
-import { getPortfolioContent, useLocale } from "@/lib/i18n";
+import { useLocale } from "@/hooks/useLocale";
+import { getPortfolioContent } from "@/lib/i18n";
 
 export function LanguageToggle() {
   const [locale, setLocale] = useLocale();
