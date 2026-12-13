@@ -1,44 +1,14 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
 import { Icon } from "@/components/ui/Icon";
 import { useLocale } from "@/hooks/useLocale";
+import { useTheme } from "@/hooks/useTheme";
 import { getPortfolioContent } from "@/lib/i18n";
-
-function subscribe(callback: () => void) {
-  const observer = new MutationObserver(callback);
-  observer.observe(document.documentElement, {
-    attributes: true,
-    attributeFilter: ["class"],
-  });
-  return () => observer.disconnect();
-}
-
-function getSnapshot() {
-  return document.documentElement.classList.contains("dark");
-}
-
-function getServerSnapshot() {
-  return true;
-}
 
 export function ThemeToggle() {
   const [locale] = useLocale();
+  const [isDark, toggleTheme] = useTheme();
   const content = getPortfolioContent(locale);
-  const isDark = useSyncExternalStore(
-    subscribe,
-    getSnapshot,
-    getServerSnapshot,
-  );
-
-  function toggleTheme() {
-    const nextDark = document.documentElement.classList.toggle("dark");
-    try {
-      localStorage.setItem("theme", nextDark ? "dark" : "light");
-    } catch {
-      // Ignore storage errors in restricted environments.
-    }
-  }
 
   return (
     <button
