@@ -38,5 +38,7 @@ if (typeof globalThis.IntersectionObserver === "undefined") {
 afterEach(() => {
   cleanup();
   localStorage.clear();
+  document.documentElement.lang = "en";
+  document.documentElement.classList.remove("dark");
   vi.restoreAllMocks();
 });

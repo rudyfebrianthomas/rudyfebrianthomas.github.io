@@ -1,13 +1,21 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { Contact } from "@/components/sections/Contact";
+import { ContactForm } from "@/components/sections/ContactForm";
+import { CopyEmailButton } from "@/components/sections/CopyEmailButton";
 import { profile } from "@/lib/data";
-import { ContactForm } from "./ContactForm";
-import { CopyEmailButton } from "./CopyEmailButton";
 
 describe("CopyEmailButton", () => {
-  it("copies email address and announces copied state", async () => {
-    const user = userEvent.setup();
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it("copies email address, announces copied state, and resets after 1.8s", async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    const user = userEvent.setup({
+      advanceTimers: vi.advanceTimersByTime,
+    });
     const writeText = vi
       .spyOn(navigator.clipboard, "writeText")
       .mockResolvedValue(undefined);
@@ -24,6 +32,13 @@ describe("CopyEmailButton", () => {
         screen.getByRole("button", { name: "Email address copied" }),
       ).toBeInTheDocument();
     });
+
+    act(() => {
+      vi.advanceTimersByTime(1800);
+    });
+    expect(
+      screen.getByRole("button", { name: "Copy email address" }),
+    ).toBeInTheDocument();
   });
 
   it("keeps copy button unchanged if clipboard write fails", async () => {
@@ -75,5 +90,20 @@ describe("ContactForm", () => {
     expect(locationMock.href).toContain("subject=Frontend%20Role");
     expect(locationMock.href).toContain("Jane%20Doe%20(jane%40example.com)");
     expect(screen.getByRole("status")).toBeInTheDocument();
+  });
+});
+
+describe("Contact section", () => {
+  it("renders direct contact rows (email, WhatsApp, location) and localized copy", () => {
+    localStorage.setItem("locale", "id");
+    render(<Contact />);
+
+    expect(
+      screen.getByRole("heading", { level: 2, name: "Kontak" }),
+    ).toBeInTheDocument();
+    expect(screen.getByText(profile.email)).toBeInTheDocument();
+    expect(screen.getByText(profile.phone)).toBeInTheDocument();
+    expect(screen.getByText(profile.location)).toBeInTheDocument();
+    expect(screen.getByText("Zona Waktu WIB (UTC+7)")).toBeInTheDocument();
   });
 });

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { externalLinkProps, getHostname } from "./url";
+import { externalLinkProps, getHostname } from "@/lib/url";
 
 describe("getHostname", () => {
   it("strips leading www. from valid URLs", () => {
@@ -8,7 +8,7 @@ describe("getHostname", () => {
     );
   });
 
-  it("preserves non-www subdomains and paths omitted", () => {
+  it("preserves non-www subdomains and omits paths", () => {
     expect(getHostname("https://education-aid.vercel.app/preview.webp")).toBe(
       "education-aid.vercel.app",
     );

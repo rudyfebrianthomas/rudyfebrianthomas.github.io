@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { beforeEach, describe, expect, it } from "vitest";
-import { ThemeToggle } from "./ThemeToggle";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { ThemeToggle } from "@/components/layout/ThemeToggle";
 
 describe("ThemeToggle", () => {
   beforeEach(() => {
@@ -27,5 +27,19 @@ describe("ThemeToggle", () => {
 
     expect(document.documentElement.classList.contains("dark")).toBe(true);
     expect(localStorage.getItem("theme")).toBe("dark");
+  });
+
+  it("still toggles DOM class when localStorage throws", async () => {
+    const user = userEvent.setup();
+    vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
+      throw new Error("storage blocked");
+    });
+
+    render(<ThemeToggle />);
+    await user.click(
+      screen.getByRole("button", { name: "Switch to light mode" }),
+    );
+
+    expect(document.documentElement.classList.contains("dark")).toBe(false);
   });
 });

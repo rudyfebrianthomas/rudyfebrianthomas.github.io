@@ -51,7 +51,7 @@ flowchart LR
 | Icons | `lucide-react` (`^1.91.0`), `simple-icons` (`^16.40.0`) | Accessible inline SVG UI icons and brand marks |
 | Fonts | `next/font/google` (`Geist`, `JetBrains Mono`) | Sans and monospace typography |
 | Linting | ESLint (`^9`), `eslint-config-next` (`16.4.5`) | Static lint and Next.js / React Compiler checks |
-| Testing | Vitest (`^5.1.2`), Testing Library (`@testing-library/react`), `jsdom` | Unit and DOM integration suites for helpers, i18n, theme, contact, and modal flows |
+| Testing | Vitest (`^5.1.2`), `@vitest/coverage-v8`, Testing Library (`@testing-library/react`), `jsdom` | Unit, DOM integration, and V8 coverage suites across app, components, hooks, and helpers |
 
 ## 🚀 Getting Started
 
@@ -72,20 +72,22 @@ Open `http://localhost:3000` in your browser.
 ```bash
 npm run dev      # Start Next.js development server
 npm run build    # Generate static export in out/
-npm run lint     # Run ESLint across the repository
-npm test         # Run Vitest in interactive watch mode
-npm run test:run # Run all Vitest test suites once
+npm run lint          # Run ESLint across the repository
+npm test              # Run Vitest in interactive watch mode
+npm run test:run      # Run all Vitest test suites once
+npm run test:coverage # Run all Vitest suites with V8 coverage
 ```
 
 ## 🧪 Testing
 
-Configured in `vitest.config.mts` with `resolve.tsconfigPaths`, `jsdom`, and `vitest.setup.ts` (`matchMedia`, `IntersectionObserver`, and `localStorage` reset):
+Configured in `vitest.config.mts` with `resolve.tsconfigPaths`, `jsdom`, V8 coverage (`src/**/*.{ts,tsx}`), and `tests/setup.ts` (`matchMedia`, `IntersectionObserver`, `localStorage`, and `<html>` state reset):
 
-- `src/lib/url.test.ts`: `getHostname` `www.` stripping, subdomain handling, malformed input fallback, and `externalLinkProps`.
-- `src/lib/i18n.test.ts`: EN/ID translation completeness, `useLocale` persistence, and `localStorage` error fallback.
-- `src/components/layout/ThemeToggle.test.tsx`: `.dark` class toggling, storage persistence, and accessible labels.
-- `src/components/sections/Contact.test.tsx`: Clipboard copy/failure handling on `CopyEmailButton` and `mailto:` draft generation on `ContactForm`.
-- `src/components/sections/Projects.test.tsx`: Full modal open/close flow, `ArrowRight` and footer Prev/Next wrap-around, live locale updates, and focus restoration.
+- `tests/app/`: `RootLayout` OpenGraph/Twitter metadata & HTML shell rendering (`layout.test.tsx`), and full `Home` landmark/section composition (`page.test.tsx`).
+- `tests/components/layout/`: `AmbientBackground`, `Footer` / `CurrentYear`, `Header` (skip link, desktop nav, mobile drawer & `Escape`), `LanguageToggle`, `MotionProvider`, `SmoothScroll` (Lenis offset & cleanup), and `ThemeToggle`.
+- `tests/components/sections/`: `Profile`, `Experience`, `Education`, `TechStack`, `Contact` / `ContactForm` / `CopyEmailButton`, and `Projects` / `ProjectCard` / `ProjectModal` flows.
+- `tests/components/ui/`: `Icon`, `SocialLinks`, and UI primitives (`BentoCard`, `PeriodBadge`, `Section`, `SectionHeading`, `Tag`, `TagList`).
+- `tests/hooks/`: `useActiveSection` (`IntersectionObserver` sorting & cleanup) and `useIsClient`.
+- `tests/lib/`: `ambient-wave`, `data` integrity, `i18n` (`getPortfolioContent`, `useLocale`), `motion`, and `url`.
 
 ## 📦 Deployment
 
@@ -105,7 +107,6 @@ Configured in `vitest.config.mts` with `resolve.tsconfigPaths`, `jsdom`, and `vi
 ├── postcss.config.mjs
 ├── tsconfig.json
 ├── vitest.config.mts
-├── vitest.setup.ts
 ├── public/
 │   ├── .nojekyll
 │   ├── preview.webp
@@ -113,25 +114,34 @@ Configured in `vitest.config.mts` with `resolve.tsconfigPaths`, `jsdom`, and `vi
 │       ├── avatar.webp
 │       └── projects/
 │           └── project-octo-web.webp
-└── src/
-    ├── app/
-    │   ├── favicon.ico
-    │   ├── globals.css
-    │   ├── layout.tsx
-    │   └── page.tsx
+├── src/
+│   ├── app/
+│   │   ├── favicon.ico
+│   │   ├── globals.css
+│   │   ├── layout.tsx
+│   │   └── page.tsx
+│   ├── components/
+│   │   ├── layout/          # AmbientBackground, CurrentYear, Footer, Header, LanguageToggle, MotionProvider, SmoothScroll, ThemeToggle
+│   │   ├── sections/        # Contact, ContactForm, CopyEmailButton, Education, Experience, Profile, ProjectCard, ProjectModal, Projects, TechStack
+│   │   └── ui/              # BentoCard, Icon, PeriodBadge, Section, SectionHeading, SocialLinks, Tag
+│   ├── hooks/
+│   │   ├── useActiveSection.ts
+│   │   └── useIsClient.ts
+│   └── lib/
+│       ├── ambient-wave.ts  # Centered 2D canvas wave renderer
+│       ├── data.ts          # Typed portfolio data, TechAbbr & ProjectId unions
+│       ├── i18n.ts          # EN/ID localization hook and copy
+│       ├── motion.ts        # Shared easing, spring, and viewport constants
+│       └── url.ts           # Hostname formatting and external link helpers
+└── tests/
+    ├── setup.ts             # Testing Library cleanup, DOM polyfills, and storage/html reset
+    ├── app/                 # layout.test.tsx, page.test.tsx
     ├── components/
-    │   ├── layout/          # AmbientBackground, CurrentYear, Footer, Header, LanguageToggle, MotionProvider, SmoothScroll, ThemeToggle (+ ThemeToggle.test.tsx)
-    │   ├── sections/        # Contact, ContactForm, CopyEmailButton, Education, Experience, Profile, ProjectCard, ProjectModal, Projects, TechStack (+ Contact.test.tsx, Projects.test.tsx)
-    │   └── ui/              # BentoCard, Icon, PeriodBadge, Section, SectionHeading, SocialLinks, Tag
-    ├── hooks/
-    │   ├── useActiveSection.ts
-    │   └── useIsClient.ts
-    └── lib/
-        ├── ambient-wave.ts  # Centered 2D canvas wave renderer
-        ├── data.ts          # Typed portfolio data, TechAbbr & ProjectId unions
-        ├── i18n.ts          # EN/ID localization hook and copy (+ i18n.test.ts)
-        ├── motion.ts        # Shared easing, spring, and viewport constants
-        └── url.ts           # Hostname formatting and external link helpers (+ url.test.ts)
+    │   ├── layout/          # AmbientBackground, Footer, Header, LanguageToggle, MotionProvider, SmoothScroll, ThemeToggle tests
+    │   ├── sections/        # Contact, Education, Experience, Profile, Projects, TechStack tests
+    │   └── ui/              # Icon, SocialLinks, primitives tests
+    ├── hooks/               # useActiveSection, useIsClient tests
+    └── lib/                 # ambient-wave, data, i18n, motion, url tests
 ```
 
 ## 📄 License
