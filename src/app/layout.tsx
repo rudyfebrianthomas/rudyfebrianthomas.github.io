@@ -1,6 +1,16 @@
 import type { Metadata } from "next";
 import { Geist, JetBrains_Mono } from "next/font/google";
 import { MotionProvider } from "@/components/layout/MotionProvider";
+import { LOCALE_KEY } from "@/constants/i18n";
+import {
+  PREVIEW_IMAGE_ALT,
+  PREVIEW_IMAGE_PATH,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_TITLE,
+  SITE_URL,
+} from "@/constants/site";
+import { THEME_KEY } from "@/constants/theme";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -13,40 +23,36 @@ const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
 });
 
-const siteTitle = "Rudy Febrian Thomas — Frontend Web Developer";
-const siteDescription =
-  "Portfolio and resume of Rudy Febrian Thomas, a Frontend Web Developer with 6+ years of experience in React.js, TypeScript and modern frontend architecture.";
-const previewAlt =
-  "Rudy Febrian Thomas — Frontend Web Developer portfolio preview";
+const hydrationScript = `try{var t=localStorage.getItem(${JSON.stringify(THEME_KEY)});if(t==="light")document.documentElement.classList.remove("dark");else if(t==="dark")document.documentElement.classList.add("dark");var l=localStorage.getItem(${JSON.stringify(LOCALE_KEY)});if(l==="id")document.documentElement.lang="id"}catch(e){}`;
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://rudyfebrianthomas.github.io"),
-  title: siteTitle,
-  description: siteDescription,
+  metadataBase: new URL(SITE_URL),
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
   openGraph: {
-    title: siteTitle,
-    description: siteDescription,
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
     url: "/",
-    siteName: "Rudy Febrian Thomas",
+    siteName: SITE_NAME,
     locale: "en_US",
     type: "website",
     images: [
       {
-        url: "/preview.webp",
+        url: PREVIEW_IMAGE_PATH,
         width: 1200,
         height: 630,
-        alt: previewAlt,
+        alt: PREVIEW_IMAGE_ALT,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: siteTitle,
-    description: siteDescription,
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
     images: [
       {
-        url: "/preview.webp",
-        alt: previewAlt,
+        url: PREVIEW_IMAGE_PATH,
+        alt: PREVIEW_IMAGE_ALT,
       },
     ],
   },
@@ -62,7 +68,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{var t=localStorage.getItem("theme");if(t==="light")document.documentElement.classList.remove("dark");else if(t==="dark")document.documentElement.classList.add("dark");var l=localStorage.getItem("locale");if(l==="id")document.documentElement.lang="id"}catch(e){}`,
+            __html: hydrationScript,
           }}
         />
       </head>

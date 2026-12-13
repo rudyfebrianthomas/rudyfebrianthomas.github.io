@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, type RefObject } from "react";
+import { useEffect } from "react";
+import type { UseModalBehaviorOptions } from "@/types/ui";
 
 /**
  * Manages modal body-scroll lock, focus capture/restoration, and
@@ -13,14 +14,7 @@ export function useModalBehavior({
   onPrev,
   onNext,
   onClose,
-}: {
-  isOpen: boolean;
-  totalCount: number;
-  closeButtonRef: RefObject<HTMLButtonElement | null>;
-  onPrev: () => void;
-  onNext: () => void;
-  onClose: () => void;
-}) {
+}: UseModalBehaviorOptions) {
   useEffect(() => {
     if (!isOpen) return;
 

@@ -1,5 +1,6 @@
-import type { ReactNode } from "react";
-import type { ProjectItem } from "./portfolio";
+import type { ReactNode, RefObject } from "react";
+import type { LocalizedPortfolioContent } from "./i18n";
+import type { NavLink, ProjectId, ProjectItem } from "./portfolio";
 
 export type LucideIconName =
   | "arrow-right"
@@ -74,6 +75,51 @@ export type ProjectModalProps = {
   closeLabel: string;
   prevLabel: string;
   nextLabel: string;
+  onPrev: () => void;
+  onNext: () => void;
+  onClose: () => void;
+};
+
+export type ProjectModalContentProps = Omit<
+  ProjectModalProps,
+  "project" | "closeLabel" | "onClose"
+> & {
+  project: ProjectItem;
+  titleId: string;
+};
+
+export type ProjectGroupProps = {
+  title: string;
+  subtitle: string;
+  items: readonly ProjectItem[];
+  labels: LocalizedPortfolioContent["projectsSection"];
+  onSelectProject: (id: ProjectId) => void;
+};
+
+export type MobileNavDrawerProps = {
+  isOpen: boolean;
+  activeId: string;
+  navLinks: readonly NavLink[];
+  menuTitle: string;
+  resumeLabel: string;
+  resumeUrl: string;
+  onClose: () => void;
+};
+
+export type SocialLinksProps = {
+  listClassName?: string;
+  itemClassName?: string;
+};
+
+export type TagListProps = {
+  tags: readonly string[];
+  className?: string;
+};
+
+export type UseModalBehaviorOptions = {
+  isOpen: boolean;
+  totalCount: number;
+  closeButtonRef: RefObject<HTMLButtonElement | null>;
   onPrev: () => void;
   onNext: () => void;
   onClose: () => void;

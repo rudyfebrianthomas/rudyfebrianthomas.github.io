@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { externalLinkProps, getHostname } from "@/lib/url";
+import { buildMailtoUrl, externalLinkProps, getHostname } from "@/lib/url";
 
 describe("getHostname", () => {
   it("strips leading www. from valid URLs", () => {
@@ -30,5 +30,18 @@ describe("externalLinkProps", () => {
   it("returns an empty object for internal or omitted links", () => {
     expect(externalLinkProps(false)).toEqual({});
     expect(externalLinkProps()).toEqual({});
+  });
+});
+
+describe("buildMailtoUrl", () => {
+  it("encodes recipient, subject, and body into a mailto URI", () => {
+    expect(
+      buildMailtoUrl("rudyfebrian6@gmail.com", {
+        subject: "Frontend Role",
+        body: "Hello!\n\n— Jane Doe (jane@example.com)",
+      }),
+    ).toBe(
+      "mailto:rudyfebrian6@gmail.com?subject=Frontend%20Role&body=Hello!%0A%0A%E2%80%94%20Jane%20Doe%20(jane%40example.com)",
+    );
   });
 });

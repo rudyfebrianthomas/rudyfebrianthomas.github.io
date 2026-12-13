@@ -11,3 +11,11 @@ export function getHostname(url: string): string {
 export function externalLinkProps(external?: boolean) {
   return external ? { target: "_blank" as const, rel: "noreferrer" } : {};
 }
+
+/** Build an encoded `mailto:` URL for static contact-form submission. */
+export function buildMailtoUrl(
+  recipient: string,
+  { subject, body }: { subject: string; body: string },
+): string {
+  return `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
