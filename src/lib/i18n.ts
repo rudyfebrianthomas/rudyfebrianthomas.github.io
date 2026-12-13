@@ -230,13 +230,13 @@ const ID_PROJECT_DESCRIPTIONS: Record<ProjectId, string> = {
   portfolio:
     "Portofolio pribadi dan resume interaktif yang menampilkan pengalaman frontend, pendidikan, keahlian, dan proyek. Dilengkapi tata letak Bento monokrom, tampilan teknologi terkelompok, modal detail proyek, pergantian bahasa EN/ID, tema gelap dan terang, gulir halus Lenis, unduhan CV, serta formulir kontak.",
   "education-aid":
-    "Sistem pengajuan bantuan pendidikan full-stack dengan penilaian kelayakan otomatis, deteksi anomali dokumen SKTM, serta alur survei rumah dan keputusan akhir. Menggantikan penyaringan spreadsheet manual dengan validasi Zod, skor pra-survei 0–100, dan filter sisi server untuk 1.000+ data siswa.",
+    "Sistem pengajuan bantuan pendidikan full-stack dengan penilaian kelayakan otomatis, deteksi anomali dokumen SKTM, serta alur survei rumah dan keputusan akhir. Menggantikan penyaringan spreadsheet manual dengan validasi Zod, skor pra-survei 0–100, dan filter sisi server untuk 1.050 data siswa.",
   "tech-career-buddy":
     "Chatbot konsultan karir IT multimodal berbasis Google Gemini. Membantu pengguna merancang peta jalan karir IT, pemrograman, wawancara teknis, portofolio, dan CV, serta mendukung unggahan gambar, PDF, dan audio hingga 20 MB dengan format balasan Markdown.",
   "illustrator-portfolio":
     "Portofolio dan blog dwibahasa EN/ID untuk ilustrator dan animator 2D Febrian Thomas. Didukung Supabase untuk artikel, proyek, autentikasi, dan penyimpanan langsung tanpa build ulang, dilengkapi pencarian tag, editor Tiptap, optimasi WebP/GIF, tema, dan audio.",
   "commission-kanban":
-    "Pelacak antrean komisi, portal permintaan, dan ruang kerja admin untuk febrianthomas. Dilengkapi papan kanban 6 tahap, slot penawaran USD/IDR dengan unggahan referensi WebP/GIF, Auth/RPC Supabase, pengelolaan papan massal, antarmuka EN/ID, dan kontrol audio.",
+    "Pelacak antrean komisi publik 6 tahap dan ruang kerja manajemen Kanban pemilik untuk febrianthomas. Dilengkapi peralihan papan aktif dan selesai, modal kartu deep-link, pengelolaan backlog massal, optimasi gambar WebP/GIF, persistensi Supabase, antarmuka EN/ID, dan kontrol audio.",
   "rft-compress":
     "Kompresor gambar dan audio sisi klien yang berjalan lokal di memori browser dengan WebAssembly tanpa unggahan ke server. Mengonversi gambar raster ke WebP, mengoptimalkan GIF animasi, mengompresi audio ke MP3 beserta pratinjau putar, dan mengekspor batch sebagai ZIP.",
 };

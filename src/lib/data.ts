@@ -344,6 +344,7 @@ export const personalProjects = [
       "Simple Icons",
       "Lenis",
       "Motion",
+      "Vitest",
       "GitHub Pages",
     ],
     repoUrl: "https://github.com/rudyfebrianthomas/rudyfebrianthomas.github.io",
@@ -356,7 +357,7 @@ export const personalProjects = [
     imageAlt:
       "Education Aid student financial aid intake and assessment dashboard preview",
     description:
-      "Full-stack student financial aid intake, automated eligibility scoring, document anomaly detection, and home-survey review workflow. Replaces manual spreadsheet screening with Zod validation, ranked 0–100 pre-survey scoring, and server-side filtering across 1,000+ student records.",
+      "Full-stack student financial aid intake, automated eligibility scoring, document anomaly detection, and home-survey review workflow. Replaces manual spreadsheet screening with Zod validation, ranked 0–100 pre-survey scoring, and server-side filtering across 1,050 seeded student records.",
     stack: [
       "Next.js",
       "React",
@@ -387,6 +388,7 @@ export const personalProjects = [
       "HTML5 & CSS3",
       "Multer",
       "marked.js",
+      "Vitest",
     ],
     repoUrl: "https://github.com/rudyfebrianthomas/final-project-maju-bareng-AI",
     demoUrl: "https://final-project-maju-bareng-ai.vercel.app/",
@@ -410,6 +412,7 @@ export const personalProjects = [
       "Simple Icons",
       "Motion",
       "Lenis",
+      "Vitest",
       "GitHub Pages",
     ],
     repoUrl: "https://github.com/febrianthomas/febrianthomas.github.io",
@@ -421,7 +424,7 @@ export const personalProjects = [
     image: "https://febrianthomas-kanban.vercel.app/preview.webp",
     imageAlt: "Landing hero of the Febrian Thomas Commission Kanban web app",
     description:
-      "Commission queue tracker, request intake portal, and owner admin workspace for febrianthomas. Features a 6-stage kanban board, USD/IDR offer slots with WebP/GIF reference uploads, Supabase Auth/RPCs, bulk board management, EN/ID UI, and audio controls.",
+      "Public 6-stage art commission queue tracker and owner Kanban management workspace for febrianthomas. Features active and completed board switching, deep-linked card modals, bulk backlog management, WebP/GIF image optimization, Supabase persistence, EN/ID UI, and audio controls.",
     stack: [
       "Vue 3",
       "Vue Router",
@@ -434,6 +437,7 @@ export const personalProjects = [
       "Simple Icons",
       "motion-v",
       "Lenis",
+      "Vitest",
     ],
     repoUrl: "https://github.com/rudyfebrianthomas/febrianthomas-kanban",
     demoUrl: "https://febrianthomas-kanban.vercel.app/",
