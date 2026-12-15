@@ -76,7 +76,8 @@ export type ProjectId =
   | "tech-career-buddy"
   | "illustrator-portfolio"
   | "commission-kanban"
-  | "rft-compress";
+  | "rft-compress"
+  | "rft-dex";
 
 export type ProjectItem = {
   id: ProjectId;

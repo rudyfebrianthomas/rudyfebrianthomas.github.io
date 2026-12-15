@@ -415,5 +415,28 @@ export const personalProjects = [
     repoUrl: "https://github.com/rudyfebrianthomas/rft-compress",
     demoUrl: "https://rft-compress.vercel.app/",
   },
+  {
+    id: "rft-dex",
+    name: "RFT Dex — Pokedex & Living Dex Tracker",
+    image: "https://rft-dex.vercel.app/preview.webp",
+    imageAlt:
+      "RFT Dex Pokedex grid and cloud-synced Living Dex box tracker preview",
+    description:
+      "Cross-platform Pokemon Pokedex and cloud-synced Living Dex box tracker for Android, iOS, and Web. Features National and game-scoped regional dexes via PokeAPI, stats, evolutions, and cry playback, plus Supabase-backed trackers with form modes, shiny toggles, and interactive PC boxes.",
+    stack: [
+      "Expo",
+      "React Native",
+      "React",
+      "TypeScript",
+      "NativeWind",
+      "Tailwind CSS",
+      "TanStack Query",
+      "Supabase",
+      "PokeAPI",
+      "Jest",
+    ],
+    repoUrl: "https://github.com/rudyfebrianthomas/rft-dex",
+    demoUrl: "https://rft-dex.vercel.app/",
+  },
 ] as const satisfies readonly ProjectItem[];
 

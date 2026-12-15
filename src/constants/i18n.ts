@@ -101,6 +101,8 @@ const ID_PROJECT_DESCRIPTIONS: Record<ProjectId, string> = {
     "Pelacak antrean komisi publik 6 tahap dan ruang kerja manajemen Kanban pemilik untuk febrianthomas. Dilengkapi peralihan papan aktif dan selesai, modal kartu deep-link, pengelolaan backlog massal, optimasi gambar WebP/GIF, persistensi Supabase, antarmuka EN/ID, dan kontrol audio.",
   "rft-compress":
     "Kompresor gambar dan audio sisi klien yang berjalan lokal di memori browser dengan WebAssembly tanpa unggahan ke server. Mengonversi gambar raster ke WebP, mengoptimalkan GIF animasi, mengompresi audio ke MP3 beserta pratinjau putar, dan mengekspor batch sebagai ZIP.",
+  "rft-dex":
+    "Pokedex Pokemon lintas platform dan pelacak kotak Living Dex tersinkronisasi cloud untuk Android, iOS, dan Web. Menyediakan National Dex dan regional per game via PokeAPI, statistik, evolusi, dan audio cry, serta pelacak Supabase dengan mode form, shiny, dan kotak PC interaktif.",
 };
 
 export const PORTFOLIO_CONTENT: Record<Locale, LocalizedPortfolioContent> = {
